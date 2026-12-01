@@ -15,6 +15,7 @@ import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
@@ -47,6 +48,23 @@ class QrServiceTest {
 
         assertThrows(QrGenerationException.class,
                 () -> servicio.generarCodigoQR("../fuera", 7, "Producto"));
+    }
+
+    @Test
+    @Tag("RF-10")
+    @Tag("RNF-26")
+    @DisplayName("RF-10, RNF-26 · La serie ../x se rechaza y no se escribe ningún archivo")
+    void laSerieConRutaRelativaNoEscribeNingunArchivo(@TempDir Path raiz) throws Exception {
+        QrService servicio = new QrService(raiz.resolve("qr"));
+
+        QrGenerationException error = assertThrows(QrGenerationException.class,
+                () -> servicio.generarCodigoQR("../x", 7, "Producto"));
+
+        assertEquals("El número de serie contiene una ruta no válida", error.getMessage());
+        // Ni dentro del directorio de QR ni en su padre, donde apuntaría ../x.png.
+        try (Stream<Path> archivos = Files.walk(raiz)) {
+            assertEquals(List.of(), archivos.filter(Files::isRegularFile).toList());
+        }
     }
 
     @Test
