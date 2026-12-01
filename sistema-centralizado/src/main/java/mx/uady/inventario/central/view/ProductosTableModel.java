@@ -8,14 +8,22 @@ import javax.swing.table.AbstractTableModel;
 
 import mx.uady.inventario.central.model.ProductoConUnidades;
 
-/** Modelo de la tabla de productos: nombre, descripción, precio actual y unidades. */
+/**
+ * Modelo de la tabla de productos: nombre, descripción, precio actual y unidades.
+ *
+ * @serial exclude Modelo de una tabla de Swing que no se serializa.
+ */
 public class ProductosTableModel extends AbstractTableModel {
 
     private static final long serialVersionUID = 1L;
 
+    /** Columna «Nombre». */
     public static final int COL_NOMBRE = 0;
+    /** Columna «Descripción». */
     public static final int COL_DESCRIPCION = 1;
+    /** Columna «Precio actual». */
     public static final int COL_PRECIO = 2;
+    /** Columna «Unidades»: cantidad de unidades registradas. */
     public static final int COL_UNIDADES = 3;
 
     private static final String[] COLUMNAS = {"Nombre", "Descripción", "Precio actual", "Unidades"};
@@ -23,17 +31,37 @@ public class ProductosTableModel extends AbstractTableModel {
 
     private final List<ProductoConUnidades> filas = new ArrayList<>();
 
+    /** Crea el modelo sin filas. */
+    public ProductosTableModel() {
+    }
+
+    /**
+     * Sustituye todas las filas.
+     *
+     * @param nuevas productos con su número de unidades
+     */
     public void setFilas(List<ProductoConUnidades> nuevas) {
         filas.clear();
         filas.addAll(nuevas);
         fireTableDataChanged();
     }
 
+    /**
+     * Devuelve el producto de una fila del modelo.
+     *
+     * @param fila índice en el modelo (no en la vista ordenada)
+     * @return producto de esa fila con su número de unidades
+     */
     public ProductoConUnidades getFila(int fila) {
         return filas.get(fila);
     }
 
-    /** Índice en el modelo del producto con ese id, o -1 si no está. */
+    /**
+     * Índice en el modelo del producto con ese id, o -1 si no está.
+     *
+     * @param idProducto identificador del producto
+     * @return índice en el modelo, o -1
+     */
     public int indiceDe(int idProducto) {
         for (int i = 0; i < filas.size(); i++) {
             if (filas.get(i).producto().idProducto() == idProducto) {
