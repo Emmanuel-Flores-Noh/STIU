@@ -165,6 +165,29 @@ class ServidorServicioTest {
     }
 
     @Test
+    @Tag("RNF-17")
+    @DisplayName("RNF-17 · Cierra entre 5 y 6 s una conexión que no envía datos")
+    void cierraUnaConexionInactivaEntreCincoYSeisSegundos() throws Exception {
+        // Constructor sin timeout explícito: se prueba el valor por defecto de producción.
+        ServidorServicio servidor = new ServidorServicio(0, 2, despachadorDePrueba());
+        servidor.iniciar();
+        try (Socket socket = new Socket("localhost", servidor.getPuerto())) {
+            // Límite del lado del cliente para que la prueba no se cuelgue si el servidor no cierra.
+            socket.setSoTimeout(10_000);
+            long inicio = System.nanoTime();
+
+            int leido = socket.getInputStream().read();
+
+            long transcurridoMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - inicio);
+            assertEquals(-1, leido, "El servidor debe cerrar la conexión sin enviar datos");
+            assertTrue(transcurridoMs >= 5_000 && transcurridoMs <= 6_000,
+                    "La conexión se cerró a los " + transcurridoMs + " ms; se esperaba entre 5000 y 6000 ms");
+        } finally {
+            servidor.detener();
+        }
+    }
+
+    @Test
     @Tag("RNF-18")
     @DisplayName("RNF-18 · Detener cierra el puerto")
     void detenerCierraElPuerto() throws Exception {
