@@ -14,11 +14,14 @@ import javax.swing.WindowConstants;
 /**
  * Ventana principal del Administrador del Sistema 1.
  * Agrupa en pestañas las pantallas de Productos, Mercancía y Ventas.
+ *
+ * @serial exclude Componente de Swing que no se serializa.
  */
 public class VentanaPrincipal extends JFrame {
 
     private final JTabbedPane pestanas = new JTabbedPane();
 
+    /** Crea la ventana con las pestañas Productos, Mercancía y Ventas aún vacías. */
     public VentanaPrincipal() {
         super("Inventario UADY - Administrador");
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
@@ -34,7 +37,13 @@ public class VentanaPrincipal extends JFrame {
         setLocationRelativeTo(null);
     }
 
-    /** Sustituye el contenido de una pestaña existente por su pantalla real. */
+    /**
+     * Sustituye el contenido de una pestaña existente por su pantalla real.
+     *
+     * @param titulo    título de la pestaña: «Productos», «Mercancía» o «Ventas»
+     * @param contenido pantalla que se muestra en esa pestaña
+     * @throws IllegalArgumentException si no existe una pestaña con ese título
+     */
     public void setPestana(String titulo, JComponent contenido) {
         int indice = pestanas.indexOfTab(titulo);
         if (indice < 0) {

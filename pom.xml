@@ -34,6 +34,7 @@
         <zxing.version>3.5.3</zxing.version>
         <flatlaf.version>3.5.4</flatlaf.version>
         <junit.version>5.11.3</junit.version>
+        <testcontainers.version>2.0.5</testcontainers.version>
 
         <!-- Versiones de plugins de Maven -->
         <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
@@ -45,9 +46,11 @@
         <maven-javadoc-plugin.version>3.11.2</maven-javadoc-plugin.version>
 
         <!-- Pruebas: por defecto solo se ejecutan las unitarias. Las que necesitan
-             MariaDB llevan @Tag("mariadb") y se ejecutan con el perfil integracion.
-             Se definen como propiedades para poder sobrescribirlas con -D. -->
-        <excludedGroups>mariadb</excludedGroups>
+             MariaDB llevan @Tag("mariadb") y se ejecutan con el perfil integracion;
+             las que levantan la pila de Docker llevan @Tag("docker") y se ejecutan
+             con el perfil docker. Se definen como propiedades para poder
+             sobrescribirlas con -D. -->
+        <excludedGroups>mariadb,docker</excludedGroups>
     </properties>
 
     <dependencyManagement>
@@ -90,6 +93,14 @@
                 <groupId>org.junit.jupiter</groupId>
                 <artifactId>junit-jupiter</artifactId>
                 <version>${junit.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <!-- Pruebas con contenedores Docker reales (perfil docker) -->
+            <dependency>
+                <groupId>org.testcontainers</groupId>
+                <artifactId>testcontainers</artifactId>
+                <version>${testcontainers.version}</version>
                 <scope>test</scope>
             </dependency>
 
@@ -199,6 +210,15 @@
             <properties>
                 <excludedGroups>ninguno</excludedGroups>
                 <groups>mariadb</groups>
+            </properties>
+        </profile>
+        <!-- mvn -Pdocker test: ejecuta solo las pruebas que levantan la pila con
+             docker compose (requiere Docker en ejecucion; no usa el .env local). -->
+        <profile>
+            <id>docker</id>
+            <properties>
+                <excludedGroups>ninguno</excludedGroups>
+                <groups>docker</groups>
             </properties>
         </profile>
     </profiles>

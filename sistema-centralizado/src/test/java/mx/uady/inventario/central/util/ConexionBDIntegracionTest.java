@@ -9,6 +9,8 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.Set;
+import java.util.TreeSet;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -46,6 +48,26 @@ class ConexionBDIntegracionTest {
             assertEquals(5, contar(sentencia, "productos"));
             assertEquals(10, contar(sentencia, "mercancia"));
         }
+    }
+
+    @Test
+    @Tag("RNF-14")
+    @DisplayName("RNF-14 · La base de datos tiene exactamente las siete tablas del esquema definido")
+    void laBaseDeDatosTieneLasSieteTablasDelEsquema() throws SQLException {
+        Set<String> esperadas = Set.of("roles", "usuarios", "productos", "historial_precio",
+                "mercancia", "tiendas_almacenes", "ventas");
+        Set<String> encontradas = new TreeSet<>();
+
+        try (Connection conexion = ConexionBD.abrir(ConfiguracionBD.desdeEntorno());
+             Statement sentencia = conexion.createStatement();
+             ResultSet tablas = sentencia.executeQuery(
+                     "SELECT table_name FROM information_schema.tables WHERE table_schema = DATABASE()")) {
+            while (tablas.next()) {
+                encontradas.add(tablas.getString(1).toLowerCase());
+            }
+        }
+
+        assertEquals(new TreeSet<>(esperadas), encontradas);
     }
 
     private static int contar(Statement sentencia, String tabla) throws SQLException {

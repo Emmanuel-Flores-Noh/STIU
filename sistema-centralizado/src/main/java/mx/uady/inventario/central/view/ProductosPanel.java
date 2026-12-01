@@ -34,6 +34,8 @@ import mx.uady.inventario.central.model.ProductoConUnidades;
 /**
  * Pantalla de productos: tabla con búsqueda por nombre y acciones para crear o editar.
  * No contiene lógica de negocio; {@code ProductoController} reacciona a sus eventos.
+ *
+ * @serial exclude Componente de Swing que no se serializa.
  */
 public class ProductosPanel extends JPanel {
 
@@ -52,6 +54,7 @@ public class ProductosPanel extends JPanel {
     private Consumer<ProductoConUnidades> alEditar = fila -> { };
     private boolean cargado;
 
+    /** Crea la pantalla con la búsqueda, los botones y la tabla de productos. */
     public ProductosPanel() {
         super(new BorderLayout(0, 8));
         setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
@@ -155,25 +158,49 @@ public class ProductosPanel extends JPanel {
 
     // ---- API para el controlador ----
 
+    /**
+     * Acción del botón Nuevo.
+     *
+     * @param accion acción que abre el formulario vacío
+     */
     public void alNuevo(Runnable accion) {
         nuevo.addActionListener(e -> accion.run());
     }
 
+    /**
+     * Acción del botón Editar y del doble clic en un producto.
+     *
+     * @param accion recibe el producto seleccionado
+     */
     public void alEditar(Consumer<ProductoConUnidades> accion) {
         this.alEditar = accion;
     }
 
+    /**
+     * Acción del botón Actualizar.
+     *
+     * @param accion acción que recarga el catálogo
+     */
     public void alActualizar(Runnable accion) {
         actualizar.addActionListener(e -> accion.run());
     }
 
+    /**
+     * Muestra los productos en la tabla y actualiza el resumen.
+     *
+     * @param productos productos con su número de unidades
+     */
     public void mostrarProductos(List<ProductoConUnidades> productos) {
         cargado = true;
         modelo.setFilas(productos);
         actualizarResumen();
     }
 
-    /** Selecciona y hace visible el producto indicado, si está entre las filas visibles. */
+    /**
+     * Selecciona y hace visible el producto indicado, si está entre las filas visibles.
+     *
+     * @param idProducto identificador del producto a seleccionar
+     */
     public void seleccionarProducto(int idProducto) {
         int enModelo = modelo.indiceDe(idProducto);
         int enVista = enModelo < 0 ? -1 : tabla.convertRowIndexToView(enModelo);
@@ -183,16 +210,30 @@ public class ProductosPanel extends JPanel {
         }
     }
 
+    /**
+     * Producto seleccionado en la tabla.
+     *
+     * @return el producto con su número de unidades, o vacío si no hay selección
+     */
     public Optional<ProductoConUnidades> seleccionado() {
         int enVista = tabla.getSelectedRow();
         return enVista < 0 ? Optional.empty() : Optional.of(modelo.getFila(tabla.convertRowIndexToModel(enVista)));
     }
 
+    /**
+     * Muestra un texto en la línea de estado de la pantalla.
+     *
+     * @param texto mensaje para el administrador
+     */
     public void setEstado(String texto) {
         estado.setText(texto);
     }
 
-    /** Controles que se bloquean mientras hay una operación en curso. */
+    /**
+     * Controles que se bloquean mientras hay una operación en curso.
+     *
+     * @return botones Nuevo, Editar y Actualizar
+     */
     public Component[] controles() {
         return new Component[] {nuevo, editar, actualizar};
     }

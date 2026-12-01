@@ -19,6 +19,11 @@ import mx.uady.inventario.central.util.ConfiguracionBD;
 /**
  * Único lugar donde se construyen los servicios del Sistema 1.
  * La interfaz y el servidor de red comparten el mismo contexto para trabajar sobre los mismos datos.
+ *
+ * @param productoService  alta, edición y consulta de productos
+ * @param mercanciaService registro de unidades y generación de sus QR
+ * @param ventaService     registro de ventas, desde la interfaz o desde la red
+ * @param consultasVenta   historial de ventas y catálogos de tiendas y usuarios
  */
 public record AppContext(ProductoService productoService, MercanciaService mercanciaService,
         VentaService ventaService, ConsultasVentaService consultasVenta) {
@@ -28,6 +33,11 @@ public record AppContext(ProductoService productoService, MercanciaService merca
     /** Carpeta del contenedor Docker, montada en el volumen {@code qr_storage}. */
     public static final String DIRECTORIO_QR_POR_DEFECTO = "/app/storage/qr";
 
+    /**
+     * Crea el contexto con los servicios indicados.
+     *
+     * @throws NullPointerException si falta algún servicio
+     */
     public AppContext {
         Objects.requireNonNull(productoService, "productoService");
         Objects.requireNonNull(mercanciaService, "mercanciaService");
@@ -35,7 +45,13 @@ public record AppContext(ProductoService productoService, MercanciaService merca
         Objects.requireNonNull(consultasVenta, "consultasVenta");
     }
 
-    /** Servicios sobre MariaDB con la configuración indicada. */
+    /**
+     * Servicios sobre MariaDB con la configuración indicada.
+     *
+     * @param configuracion conexión a MariaDB leída de las variables de entorno
+     * @param directorioQr  carpeta donde se guardan los PNG de los QR
+     * @return contexto con las implementaciones JDBC
+     */
     public static AppContext jdbc(ConfiguracionBD configuracion, Path directorioQr) {
         ProveedorConexion conexiones = ProveedorConexion.de(Objects.requireNonNull(configuracion, "configuracion"));
         QrService qr = new QrService(Objects.requireNonNull(directorioQr, "directorioQr"));
@@ -46,7 +62,12 @@ public record AppContext(ProductoService productoService, MercanciaService merca
                 new ConsultasVentaJdbc(conexiones));
     }
 
-    /** Carpeta de los QR según {@code QR_DIR}, o {@value #DIRECTORIO_QR_POR_DEFECTO} si no está definida. */
+    /**
+     * Carpeta de los QR según {@code QR_DIR}, o {@value #DIRECTORIO_QR_POR_DEFECTO} si no está definida.
+     *
+     * @param entorno variables de entorno, normalmente {@code System.getenv()}
+     * @return carpeta de los PNG, sin espacios al inicio ni al final
+     */
     public static Path directorioQr(Map<String, String> entorno) {
         String valor = entorno.get(VAR_DIRECTORIO_QR);
         return Path.of(valor == null || valor.isBlank() ? DIRECTORIO_QR_POR_DEFECTO : valor.strip());

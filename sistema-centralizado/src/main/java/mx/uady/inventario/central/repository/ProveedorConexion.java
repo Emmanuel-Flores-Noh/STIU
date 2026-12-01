@@ -10,10 +10,20 @@ import mx.uady.inventario.central.util.ConfiguracionBD;
 @FunctionalInterface
 public interface ProveedorConexion {
 
-    /** @return una conexión abierta que el llamador debe cerrar */
+    /**
+     * Abre una conexión nueva.
+     *
+     * @return una conexión abierta que el llamador debe cerrar
+     * @throws SQLException si no se puede conectar
+     */
     Connection abrir() throws SQLException;
 
-    /** Conexiones a MariaDB con la configuración indicada. */
+    /**
+     * Conexiones a MariaDB con la configuración indicada.
+     *
+     * @param configuracion host, puerto, base de datos y credenciales leídos del entorno
+     * @return proveedor que abre una conexión nueva en cada llamada
+     */
     static ProveedorConexion de(ConfiguracionBD configuracion) {
         return () -> ConexionBD.abrir(configuracion);
     }

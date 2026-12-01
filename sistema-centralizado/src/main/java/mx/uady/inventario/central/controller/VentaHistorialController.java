@@ -22,6 +22,10 @@ public final class VentaHistorialController {
     private boolean recargaPendiente;
 
     /**
+     * Conecta la pestaña Historial con sus fuentes de datos.
+     *
+     * @param cargarVentas obtiene el historial de ventas
+     * @param vista        panel del historial cuyas acciones atiende el controlador
      * @param asegurarQr genera el PNG de la unidad si falta (p. ej. {@code MercanciaService::asegurarQr})
      * @param mostrarQr  abre la vista previa con la venta y la unidad que ya tiene su QR
      */
@@ -77,13 +81,28 @@ public final class VentaHistorialController {
         }
     }
 
+    /** Fuente del historial de ventas; se ejecuta fuera del hilo de Swing. */
     @FunctionalInterface
     public interface VentasCargador {
+        /**
+         * Lee las ventas registradas.
+         *
+         * @return ventas de la más reciente a la más antigua
+         * @throws Exception si falla la consulta; se muestra al administrador
+         */
         List<VentaHistorial> cargar() throws Exception;
     }
 
+    /** Garantiza que la unidad vendida tenga su PNG antes de abrir el QR. */
     @FunctionalInterface
     public interface QrAsegurador {
+        /**
+         * Genera el PNG de la unidad si falta.
+         *
+         * @param numeroSerie serie de la unidad vendida
+         * @return la unidad con una ruta de QR válida
+         * @throws Exception si la unidad no existe o no se pudo generar el PNG
+         */
         Mercancia asegurar(String numeroSerie) throws Exception;
     }
 }

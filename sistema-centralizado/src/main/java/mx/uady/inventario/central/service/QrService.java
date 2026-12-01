@@ -50,11 +50,15 @@ public class QrService {
     public String generarCodigoQR(String numeroSerie, int idProducto, String nombreProducto) throws QrGenerationException {
         validarDatos(numeroSerie, idProducto, nombreProducto);
 
+        // La serie se usa como nombre de archivo. normalize() resuelve los "..", así que si el
+        // padre del destino no es el directorio de QR la serie intentaba salir de él (../x) o
+        // crear subcarpetas (a/b); ambas se rechazan antes de escribir nada (RNF-26).
         Path destino = storageDirectory.resolve(numeroSerie + ".png").normalize();
         if (!destino.getParent().equals(storageDirectory.normalize())) {
             throw new QrGenerationException("El número de serie contiene una ruta no válida");
         }
 
+        // Formato del contenido definido en RF-10: ID, producto y número de serie.
         String payload = "ID: " + idProducto + " | Producto: " + nombreProducto + " | SN: " + numeroSerie;
 
         try {

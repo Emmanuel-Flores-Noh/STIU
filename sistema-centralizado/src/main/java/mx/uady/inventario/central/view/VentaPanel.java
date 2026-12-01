@@ -31,6 +31,8 @@ import mx.uady.inventario.common.modelo.Usuario;
 /**
  * Pantalla visual para seleccionar una mercancía y preparar una venta.
  * La carga de datos y el registro de la venta pertenecen al controlador.
+ *
+ * @serial exclude Componente de Swing que no se serializa.
  */
 public final class VentaPanel extends JPanel {
 
@@ -54,6 +56,7 @@ public final class VentaPanel extends JPanel {
     private Runnable alActualizar = () -> { };
     private Runnable alVender = () -> { };
 
+    /** Crea la pantalla de registro de ventas: búsqueda, tabla de unidades, tienda y usuario. */
     public VentaPanel() {
         super(new BorderLayout(0, 10));
         setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
@@ -144,54 +147,117 @@ public final class VentaPanel extends JPanel {
 
     // ---- API para el controlador ----
 
+    /**
+     * Acción del botón Actualizar.
+     *
+     * @param accion acción que recarga unidades, tiendas y usuarios
+     */
     public void alActualizar(Runnable accion) {
         alActualizar = accion;
     }
 
+    /**
+     * Acción del botón Registrar venta.
+     *
+     * @param accion acción que vende la unidad seleccionada
+     */
     public void alVender(Runnable accion) {
         alVender = accion;
     }
 
+    /**
+     * Muestra las unidades disponibles y actualiza el resumen y el botón de venta.
+     *
+     * @param mercancias      unidades en estado En almacén
+     * @param nombresProducto nombre de cada producto por su identificador
+     */
     public void mostrarMercancias(List<Mercancia> mercancias, Map<Integer, String> nombresProducto) {
         modelo.setFilas(mercancias, nombresProducto);
         actualizarResumen();
         actualizarDisponibilidad();
     }
 
+    /**
+     * Rellena el combo de tiendas conservando la tienda elegida si sigue existiendo.
+     *
+     * @param tiendas tiendas del catálogo
+     */
     public void mostrarTiendas(List<TiendaAlmacen> tiendas) {
         Combos.rellenarConservando(tienda, tiendas, TiendaAlmacen::idTienda);
         actualizarDisponibilidad();
     }
 
+    /**
+     * Rellena el combo de usuarios conservando el usuario elegido si sigue existiendo.
+     *
+     * @param usuarios usuarios del catálogo
+     */
     public void mostrarUsuarios(List<Usuario> usuarios) {
         Combos.rellenarConservando(usuario, usuarios, Usuario::idUsuario);
         actualizarDisponibilidad();
     }
 
+    /**
+     * Unidad seleccionada en la tabla.
+     *
+     * @return la unidad, o vacío si no hay selección
+     */
     public Optional<Mercancia> seleccionada() {
         return tablaFiltrable.seleccionada();
     }
 
+    /**
+     * Selecciona la unidad en la tabla.
+     *
+     * @param numeroSerie serie de la unidad, sin distinguir mayúsculas
+     * @return {@code true} si la unidad está visible y quedó seleccionada
+     */
     public boolean seleccionarMercancia(String numeroSerie) {
         return tablaFiltrable.seleccionarFilaDelModelo(modelo.indiceDe(numeroSerie));
     }
 
+    /**
+     * Tienda elegida en el combo.
+     *
+     * @return la tienda, o vacío si no hay tiendas
+     */
     public Optional<TiendaAlmacen> tiendaSeleccionada() {
         return Optional.ofNullable((TiendaAlmacen) tienda.getSelectedItem());
     }
 
+    /**
+     * Nombre de un producto según los datos cargados en la tabla.
+     *
+     * @param idProducto identificador del producto
+     * @return su nombre, o «Producto #id» si no se conoce
+     */
     public String nombreProducto(int idProducto) {
         return modelo.nombreProducto(idProducto);
     }
 
+    /**
+     * Usuario elegido en el combo.
+     *
+     * @return el usuario, o vacío si no hay usuarios
+     */
     public Optional<Usuario> usuarioSeleccionado() {
         return Optional.ofNullable((Usuario) usuario.getSelectedItem());
     }
 
+    /**
+     * Muestra un texto en la línea de estado de la pantalla.
+     *
+     * @param texto mensaje para el administrador
+     */
     public void setEstado(String texto) {
         estado.setText(texto);
     }
 
+    /**
+     * Controles que se bloquean mientras hay una operación en curso.
+     *
+     * @return búsqueda, combos, botones y tabla
+     */
     public Component[] controles() {
         return new Component[] {busqueda, tienda, usuario, actualizar, vender, tabla};
     }

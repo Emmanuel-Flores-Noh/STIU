@@ -12,6 +12,12 @@ import mx.uady.inventario.common.modelo.Producto;
  */
 public record ProductoConUnidades(Producto producto, int unidades) {
 
+    /**
+     * Valida los datos de la fila.
+     *
+     * @throws NullPointerException     si falta el producto
+     * @throws IllegalArgumentException si {@code unidades} es negativo
+     */
     public ProductoConUnidades {
         Objects.requireNonNull(producto, "producto");
         if (unidades < 0) {
