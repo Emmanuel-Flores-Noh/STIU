@@ -76,7 +76,7 @@ public class RegistroVentaFrame extends JFrame implements VistaController {
         JPanel principal = new JPanel(new BorderLayout(15, 15));
         principal.setBorder(new EmptyBorder(20, 20, 20, 20));
         principal.add(norte, BorderLayout.NORTH);
-        principal.add(tabla.getTabla(), BorderLayout.CENTER);
+        principal.add(tabla, BorderLayout.CENTER);
         principal.add(formulario, BorderLayout.SOUTH);
         return principal;
     }
