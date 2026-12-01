@@ -30,12 +30,19 @@ import mx.uady.inventario.central.view.Mensajes;
  * </pre>
  *
  * Si no se indica {@link #alFallar}, el error se muestra con {@link Mensajes#mostrarError}.
+ *
+ * @param <T> tipo del resultado de la operación
  */
 public final class TareaAsync<T> {
 
     /** Operación sin resultado que puede lanzar excepciones. */
     @FunctionalInterface
     public interface Accion {
+        /**
+         * Ejecuta la operación fuera del hilo de Swing.
+         *
+         * @throws Exception cualquier error; se entrega al callback de error
+         */
         void ejecutar() throws Exception;
     }
 
@@ -48,12 +55,23 @@ public final class TareaAsync<T> {
         this.operacion = Objects.requireNonNull(operacion, "operacion");
     }
 
-    /** Crea una tarea que produce un resultado. */
+    /**
+     * Crea una tarea que produce un resultado.
+     *
+     * @param <T>       tipo del resultado
+     * @param operacion trabajo lento que se ejecuta en segundo plano
+     * @return la tarea, lista para configurarse y ejecutarse
+     */
     public static <T> TareaAsync<T> de(Callable<T> operacion) {
         return new TareaAsync<>(operacion);
     }
 
-    /** Crea una tarea sin resultado (guardar, registrar, etc.). */
+    /**
+     * Crea una tarea sin resultado (guardar, registrar, etc.).
+     *
+     * @param accion trabajo lento que se ejecuta en segundo plano
+     * @return la tarea, lista para configurarse y ejecutarse
+     */
     public static TareaAsync<Void> deAccion(Accion accion) {
         Objects.requireNonNull(accion, "accion");
         return new TareaAsync<>(() -> {
@@ -62,19 +80,34 @@ public final class TareaAsync<T> {
         });
     }
 
-    /** Controles que se deshabilitan mientras la tarea está en curso. */
+    /**
+     * Controles que se deshabilitan mientras la tarea está en curso.
+     *
+     * @param componentes controles a bloquear; al terminar recuperan su estado previo
+     * @return esta misma tarea, para encadenar la configuración
+     */
     public TareaAsync<T> bloqueando(Component... componentes) {
         bloqueados.addAll(Arrays.asList(componentes));
         return this;
     }
 
-    /** Callback en el hilo de Swing cuando la operación termina bien. */
+    /**
+     * Callback en el hilo de Swing cuando la operación termina bien.
+     *
+     * @param callback recibe el resultado de la operación
+     * @return esta misma tarea, para encadenar la configuración
+     */
     public TareaAsync<T> alTerminar(Consumer<? super T> callback) {
         this.alExito = Objects.requireNonNull(callback, "callback");
         return this;
     }
 
-    /** Callback en el hilo de Swing cuando la operación falla (sustituye al diálogo por defecto). */
+    /**
+     * Callback en el hilo de Swing cuando la operación falla (sustituye al diálogo por defecto).
+     *
+     * @param callback recibe el error lanzado por la operación
+     * @return esta misma tarea, para encadenar la configuración
+     */
     public TareaAsync<T> alFallar(Consumer<Throwable> callback) {
         this.alError = Objects.requireNonNull(callback, "callback");
         return this;
@@ -84,6 +117,8 @@ public final class TareaAsync<T> {
      * Inicia la tarea. Debe llamarse desde el hilo de Swing.
      *
      * @param origen componente desde el que se lanza; se usa para el cursor y para centrar los diálogos.
+     * @return el {@link SwingWorker} ya iniciado
+     * @throws IllegalStateException si no se llama desde el hilo de Swing
      */
     public SwingWorker<T, Void> ejecutar(Component origen) {
         if (!SwingUtilities.isEventDispatchThread()) {

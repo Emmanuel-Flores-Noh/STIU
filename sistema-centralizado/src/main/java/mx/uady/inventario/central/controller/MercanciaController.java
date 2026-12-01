@@ -33,6 +33,13 @@ public final class MercanciaController {
 
     private record Datos(List<Producto> productos, List<Mercancia> unidades) { }
 
+    /**
+     * Conecta la pantalla de Mercancía con sus servicios.
+     *
+     * @param mercancia servicio de unidades y QR
+     * @param productos servicio de productos, para el combo de producto
+     * @param vista     panel de Mercancía cuyas acciones atiende el controlador
+     */
     public MercanciaController(MercanciaService mercancia, ProductoService productos, MercanciaPanel vista) {
         this.mercancia = Objects.requireNonNull(mercancia, "mercancia");
         this.productos = Objects.requireNonNull(productos, "productos");
@@ -43,7 +50,11 @@ public final class MercanciaController {
         vista.alVerQr(this::verQr);
     }
 
-    /** Se invoca tras registrar una unidad (p. ej. para refrescar las unidades en Productos). */
+    /**
+     * Se invoca tras registrar una unidad (p. ej. para refrescar las unidades en Productos).
+     *
+     * @param accion acción que se ejecuta en el hilo de Swing después de cada registro
+     */
     public void setAlCambiarUnidades(Runnable accion) {
         this.alCambiarUnidades = Objects.requireNonNull(accion, "accion");
     }
