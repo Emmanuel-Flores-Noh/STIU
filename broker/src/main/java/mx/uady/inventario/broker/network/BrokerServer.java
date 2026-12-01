@@ -118,16 +118,21 @@ public class BrokerServer {
     }
 
     /**
-     * Metodo que maneja las peticiones
-     * Las ingresa a una pool de peticiones.
+     * Bucle aceptor de conexiones TCP entrantes.
+     *
+     * <p>Cada conexion aceptada se envia al pool fijo de hilos ({@link #pool}). Si todos
+     * los hilos estan ocupados, la tarea queda en la cola interna del ejecutor en espera
+     * de un hilo libre sin rechazar la conexion (RF-54).</p>
      */
     private void aceptarConexiones() {
         while (activo) {
             try {
                 Socket cliente = serverSocket.accept();
-                // Sube las peticiones a la pool. Si un threads esta disponible manejara esa peticion
+                // Cada conexion se encola en el pool fijo para atenderse en paralelo.
                 pool.submit(new ManejadorConexion(cliente, registro, enrutador, timeoutMillis, bitacora));
             } catch (IOException e) {
+                // Al llamar a detener() se cierra el ServerSocket y accept() lanza IOException;
+                // si activo ya es false, es la salida esperada del bucle.
                 if (!activo) {
                     break;
                 }
@@ -136,8 +141,9 @@ public class BrokerServer {
     }
 
     /**
-     * Detiene el broker de manera segura
-     * Cierra el server socket y finaliza las transacciones
+     * Detiene el broker de forma ordenada: cierra el {@link ServerSocket} para dejar de
+     * aceptar nuevas conexiones y concede hasta 5 segundos a las solicitudes en curso antes
+     * de interrumpir los hilos restantes (RF-58).
      */
     public void detener() {
         activo = false;
@@ -149,10 +155,7 @@ public class BrokerServer {
         }
         pool.shutdown();
 
-        /*
-        // Le da 5 segundo a los threads para que terminen sus operaciones.
-        // Si no han terminado despues de 5 segundos el broker fuerza su apagado
-         */
+        // Concede hasta 5 s para concluir solicitudes en curso; si vencen, fuerza la interrupcion.
         try {
             if (!pool.awaitTermination(5, TimeUnit.SECONDS)) {
                 pool.shutdownNow();

@@ -152,15 +152,17 @@ public class RegistroServicios {
             return;
         }
         long ahora = reloj.getAsLong();
+        // compute garantiza lectura y actualizacion atomicas por clave bajo fallos concurrentes.
         salud.compute(servicio, (clave, anterior) -> {
             int fallosPrevios = anterior == null ? 0 : anterior.fallos();
-            // Un enfriamiento vencido reinicia el conteo: la marca se gana de nuevo.
+            // Si el enfriamiento previo ya vencio, el conteo se reinicia para exigir de nuevo el umbral completo.
             if (anterior != null && anterior.indisponibleHasta() > 0 && anterior.indisponibleHasta() <= ahora) {
                 fallosPrevios = 0;
             }
             int fallos = fallosPrevios + 1;
             long indisponibleHasta = 0;
             if (fallos >= fallosParaIndisponible) {
+                // Al alcanzar el umbral se activa la ventana de enfriamiento (RF-52).
                 indisponibleHasta = ahora + tiempoIndisponibleMillis;
             }
             return new Salud(fallos, indisponibleHasta);
