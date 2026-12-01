@@ -4,8 +4,11 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Configuración de red del cliente. Define el parámetro CLIENT_TIMEOUT_MS garantizando
- * que supere el tiempo de respuesta en el peor caso del Broker (~15s) (documentado en README y docker-compose.yml).
+ * Configuracion de red del cliente. Define el parametro {@code CLIENT_TIMEOUT_MS} garantizando
+ * que supere el tiempo de respuesta en el peor caso del Broker (~15 s) (documentado en README y
+ * {@code docker-compose.yml}): por ello {@link #TIMEOUT_MINIMO_RECOMENDADO_MS} se fija en 22 000 ms,
+ * dejando un margen de ~7 s sobre esos ~15 s para absorber la apertura de conexión TCP, el
+ * enrutamiento interno y la serialización sin cortar prematuramente respuestas válidas.
  *
  * @param brokerHost   host o dirección IP del Broker
  * @param brokerPuerto puerto del Broker
@@ -23,7 +26,10 @@ public record ConfiguracionNetwork(
     /** Nombre de la variable de entorno con el tiempo límite del cliente. */
     public static final String VAR_CLIENT_TIMEOUT = "CLIENT_TIMEOUT_MS";
 
-    /** Tiempo mínimo (ms) para recibir siempre la respuesta del Broker con su configuración por defecto. */
+    /**
+     * Tiempo minimo (ms) para recibir siempre la respuesta del Broker con su configuracion por defecto
+     * (15 segundos de timeout interno del Broker más 7 segundos de margen para red y procesamiento).
+     */
     public static final int TIMEOUT_MINIMO_RECOMENDADO_MS = 22_000;
 
     private static final String HOST_POR_DEFECTO = "localhost";

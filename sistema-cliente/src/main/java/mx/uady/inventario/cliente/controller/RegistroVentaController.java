@@ -88,6 +88,8 @@ public class RegistroVentaController implements VentaOperaciones {
             vista.mostrarMensajeError(PantallaTipo.ERROR_DATOS_INCOMPLETOS.getMensaje());
             return;
         }
+        // garantiza que solo exista una operación de venta en vuelo a la vez, evitando envios duplicados
+        // si el usuario hace doble clic o dispara el evento repetidamente mientras la solicitud sigue en tránsito.
         if (!ventaEnCurso.compareAndSet(false, true)) {
             return; // ya hay una venta enviándose: nunca se envía dos veces la misma
         }
@@ -95,10 +97,13 @@ public class RegistroVentaController implements VentaOperaciones {
         ejecutor.ejecutar(
                 () -> servicio.registrarVenta(unidad.getNumeroSerie(), tienda.getIdTienda(), usuario.getIdUsuario()),
                 fechaVenta -> {
+                    // Se libera en el callback de exito para habilitar más ventas una vez terminada la actual y antes de limpiar/recargar la vista.
                     ventaEnCurso.set(false);
                     alVenderConExito(unidad, tienda, fechaVenta);
                 },
                 error -> {
+                    // Tambien debe liberarse en el callback de error para no dejar bloqueado sin fin el formulario
+                    // y permitir reintentos manuales si el usuario acepta.
                     ventaEnCurso.set(false);
                     vista.mostrarIndicadorCarga("No se registró la venta.", false);
                     errores.informar(PantallaTipo.ERROR_VENTA.getMensaje(), error, () -> registrarVenta(unidad, tienda, usuario));
@@ -115,7 +120,13 @@ public class RegistroVentaController implements VentaOperaciones {
         productos.consultarHistorialPrecios(idProducto);
     }
 
-    /** Tras una venta exitosa: confirma al encargado, limpia el formulario y recarga las listas. */
+    /**
+     * Tras una venta exitosa: confirma al encargado, limpia el formulario y recarga las listas.
+     *
+     * @param unidad     unidad vendida
+     * @param tienda     tienda a la que se asignó la venta
+     * @param fechaVenta fecha y hora de la venta devuelta por el servidor
+     */
     private void alVenderConExito(MercanciaDTO unidad, TiendaDTO tienda, String fechaVenta) {
         vista.mostrarIndicadorCarga("Venta registrada", false);
         vista.mostrarMensajeExito("Venta registrada con éxito"

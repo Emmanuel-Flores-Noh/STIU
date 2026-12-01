@@ -39,6 +39,8 @@ public class VentaService {
      * @param cliente cliente TCP del Broker
      */
     public VentaService(ClienteTCP cliente) {
+        // Pool fijo de 3 hilos para las consultas necesarias en el catalogo con 'cargarCatalogos' (tiendas, usuarios e inventario)
+        // para que corran en paralelo sin quedar en cola y sin impedir que la JVM cierre al salir de la aplicación.
         this(cliente, Executors.newFixedThreadPool(3, tarea -> {
             Thread hilo = new Thread(tarea, "venta-service");
             hilo.setDaemon(true);
@@ -113,6 +115,8 @@ public class VentaService {
         try {
             return new Catalogos(esperar(tiendas), esperar(usuarios), esperar(inventario));
         } finally {
+            // Si una consulta falla antes, esperar(...) lanza una excepcion y el bloque finally cancela e
+            // interrumpe las tareas restantes para no dejar hilos o sockets trabajando en segundo plano; si ya terminaron, cancel es no-op.
             tiendas.cancel(true);
             usuarios.cancel(true);
             inventario.cancel(true);
@@ -172,6 +176,13 @@ public class VentaService {
 
     /**
      * Consulta una operación que devuelve un arreglo; un resultado vacío se interpreta como lista vacía.
+     *
+     * @param servicio  nombre del servicio destino
+     * @param operacion nombre de la operación a invocar
+     * @param tipo tipo genérico de la lista esperada
+     * @param <T> tipo de elemento de la lista
+     * @return lista deserializada, o lista vacía si el resultado es nulo
+     * @throws ComunicacionException si falla la comunicación o el JSON no corresponde a la lista esperada
      */
     private <T> List<T> consultarLista(String servicio, String operacion, Type tipo) throws ComunicacionException {
         JsonElement resultado = cliente.invocar(servicio, operacion, null);
@@ -219,6 +230,9 @@ public class VentaService {
             return null;
         }
         JsonObject objeto = resultado.getAsJsonObject();
+        // Acepta tanto snake_case ("fecha_venta", convención de parámetros y BD del contrato)
+        // como camelCase ("fechaVenta", convención de propiedades Java/DTO) para tolerar
+        // variaciones de serialización entre implementaciones del servicio proveedor.
         for (String clave : new String[]{"fecha_venta", "fechaVenta"}) {
             if (objeto.has(clave) && objeto.get(clave).isJsonPrimitive()) {
                 return objeto.get(clave).getAsString();
@@ -231,7 +245,7 @@ public class VentaService {
      * Espera el resultado de una tarea asíncrona y propaga o traduce sus excepciones.
      *
      * @param consulta futuro asociado a la consulta en segundo plano
-     * @param <T> tipo del resultado esperado
+     * @param <T>      tipo del resultado esperado
      * @return resultado obtenido al completarse la tarea
      * @throws ComunicacionException si la espera es interrumpida o la consulta falla
      */
@@ -242,6 +256,9 @@ public class VentaService {
             Thread.currentThread().interrupt();
             throw new ComunicacionException(ComunicacionError.CONEXION_INTERRUMPIDA, "Consulta interrumpida.", e);
         } catch (ExecutionException e) {
+            // Future.get() envuelve cualquier fallo de la tarea en ExecutionException;
+            // se desempaqueta e.getCause() para conservar el tipo y código ComunicacionException (o RuntimeException)
+            // para que TraductorErrores los clasifique bien.
             if (e.getCause() instanceof ComunicacionException original) {
                 throw original;
             }

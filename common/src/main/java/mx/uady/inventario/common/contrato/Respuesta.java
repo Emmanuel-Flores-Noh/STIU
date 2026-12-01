@@ -73,7 +73,7 @@ public class Respuesta {
      * @param idSolicitud El id de la solicitud a quien se le enviara la respuesta
      * @param codigoError El codigo de error
      * @param mensajeError El mensaje de error
-     * @return
+     * @return la respuesta de error generada
      */
     public static Respuesta error(String idSolicitud, CodigoError codigoError, String mensajeError) {
         String mensaje;
