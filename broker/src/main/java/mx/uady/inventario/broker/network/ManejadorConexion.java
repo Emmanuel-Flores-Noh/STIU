@@ -133,14 +133,24 @@ public class ManejadorConexion implements Runnable {
     }
 
     /**
-     * Atiende una solicitud ya interpretada: la resuelve el propio broker o la enruta al proveedor.
+     * Atiende una solicitud ya interpretada: valida los campos obligatorios del contrato
+     * y la resuelve en el propio broker o la enruta al proveedor (RF-45, RF-47).
+     *
      * @param solicitud La solicitud interpretada; puede ser nula si el JSON estaba vacio
      * @return La respuesta para el cliente
-     * @throws IllegalArgumentException si la solicitud no tiene id, servicio u operacion
      */
     private Respuesta atenderSolicitud(Solicitud solicitud) {
         if ( solicitud == null ) {
             return Respuesta.error(null, CodigoError.PARAMETROS_INVALIDOS, "JSON malformado");
+        }
+
+        // RF-47: toda solicitud debe incluir idSolicitud, nombreServicio y nombreOperacion.
+        if (esVacio(solicitud.getIdSolicitud())
+                || esVacio(solicitud.getNombreServicio())
+                || esVacio(solicitud.getNombreOperacion())) {
+            String id = esVacio(solicitud.getIdSolicitud()) ? null : solicitud.getIdSolicitud();
+            return Respuesta.error(id, CodigoError.PARAMETROS_INVALIDOS,
+                    "La solicitud debe incluir idSolicitud, nombreServicio y nombreOperacion");
         }
 
         // Hacer una operacion del broker
@@ -149,6 +159,10 @@ public class ManejadorConexion implements Runnable {
         }
 
         return enrutador.enrutar(solicitud, registro);
+    }
+
+    private static boolean esVacio(String valor) {
+        return valor == null || valor.isBlank();
     }
 
     /**
