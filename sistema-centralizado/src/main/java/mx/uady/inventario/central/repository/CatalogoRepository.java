@@ -24,6 +24,17 @@ public class CatalogoRepository {
                     + "WHERE r.nombre_rol = ? "
                     + "ORDER BY u.nombres, u.apellido_paterno, u.id_usuario";
 
+    /** Crea el repositorio; no guarda estado, cada método recibe la conexión a usar. */
+    public CatalogoRepository() {
+    }
+
+    /**
+     * Lista las tiendas ordenadas por nombre.
+     *
+     * @param conexion conexión abierta a MariaDB
+     * @return tiendas del catálogo; lista vacía si no hay ninguna
+     * @throws SQLException si la consulta falla
+     */
     public List<TiendaAlmacen> listarTiendas(Connection conexion) throws SQLException {
         try (PreparedStatement sentencia = conexion.prepareStatement(TIENDAS);
              ResultSet filas = sentencia.executeQuery()) {
@@ -36,6 +47,13 @@ public class CatalogoRepository {
         }
     }
 
+    /**
+     * Lista todos los usuarios ordenados por nombre.
+     *
+     * @param conexion conexión abierta a MariaDB
+     * @return usuarios del catálogo; lista vacía si no hay ninguno
+     * @throws SQLException si la consulta falla
+     */
     public List<Usuario> listarUsuarios(Connection conexion) throws SQLException {
         try (PreparedStatement sentencia = conexion.prepareStatement(USUARIOS);
              ResultSet filas = sentencia.executeQuery()) {

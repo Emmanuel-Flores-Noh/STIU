@@ -191,6 +191,10 @@ public class VentaRepository {
     /**
      * Historial de ventas con el producto, la tienda y el usuario de cada una,
      * de la más reciente a la más antigua.
+     *
+     * @param conexion conexión abierta a MariaDB
+     * @return ventas registradas; lista vacía si no hay ninguna
+     * @throws SQLException si la consulta falla
      */
     public List<VentaHistorial> listarHistorial(Connection conexion) throws SQLException {
         try (PreparedStatement sentencia = conexion.prepareStatement(LISTAR_HISTORIAL);
