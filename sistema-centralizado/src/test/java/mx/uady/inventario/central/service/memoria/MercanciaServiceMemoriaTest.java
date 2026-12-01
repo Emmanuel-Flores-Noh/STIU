@@ -70,6 +70,7 @@ class MercanciaServiceMemoriaTest {
         SerieDuplicadaException e = assertThrows(SerieDuplicadaException.class,
                 () -> servicio.registrar(1, "sn-uady-0001"));
         assertEquals("sn-uady-0001", e.getNumeroSerie());
+        assertEquals("Ya existe una unidad con el número de serie ‘sn-uady-0001’.", e.getMessage());
         assertEquals(10, servicio.listar(null, null).size());
     }
 

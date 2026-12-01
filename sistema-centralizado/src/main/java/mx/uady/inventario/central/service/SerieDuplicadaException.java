@@ -22,7 +22,7 @@ public class SerieDuplicadaException extends NegocioException {
      * @param causa       error de la base de datos por clave duplicada, o {@code null}
      */
     public SerieDuplicadaException(String numeroSerie, Throwable causa) {
-        super("Ya existe una unidad con el número de serie \"" + numeroSerie + "\".", causa);
+        super("Ya existe una unidad con el número de serie ‘" + numeroSerie + "’.", causa);
         this.numeroSerie = numeroSerie;
     }
 

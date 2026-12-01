@@ -96,7 +96,9 @@ class MercanciaControllerTest {
             componente("serie", JTextField.class).setText("SN-UADY-0001");
             componente("registrar", JButton.class).doClick();
         });
-        esperar(() -> enEdt(() -> componente("errorSerie", JLabel.class).getText().contains("Ya existe")));
+        // Texto exacto de RF-07, con comillas tipográficas simples.
+        esperar(() -> enEdt(() -> componente("errorSerie", JLabel.class).getText()
+                .equals("Ya existe una unidad con el número de serie ‘SN-UADY-0001’.")));
 
         assertEquals(10, filas());
         assertEquals("SN-UADY-0001", enEdt(() -> componente("serie", JTextField.class).getText()));
