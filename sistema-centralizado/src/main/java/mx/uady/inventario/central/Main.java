@@ -20,6 +20,10 @@ import mx.uady.inventario.central.util.ConfiguracionServicio;
  */
 public class Main {
 
+    /** Solo se usa el método {@link #main}; la clase no se instancia. */
+    private Main() {
+    }
+
     /**
      * Arranca el servidor TCP, registra el proveedor en el Broker y mantiene
      * vivo el proceso hasta recibir una interrupción.
