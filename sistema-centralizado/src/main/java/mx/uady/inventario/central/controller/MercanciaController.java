@@ -66,6 +66,8 @@ public final class MercanciaController {
             return;
         }
         cargando = true;
+        // Los filtros se leen aquí, en el hilo de Swing; la consulta en segundo plano solo usa
+        // estas copias y no toca los combos.
         Integer idProducto = vista.filtroProductoSeleccionado();
         EstadoMercancia estado = vista.filtroEstadoSeleccionado();
         vista.setEstado("Cargando unidades…");

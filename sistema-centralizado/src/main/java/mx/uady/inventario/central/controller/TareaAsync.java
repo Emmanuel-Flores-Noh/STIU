@@ -125,6 +125,8 @@ public final class TareaAsync<T> {
             throw new IllegalStateException("TareaAsync.ejecutar debe llamarse desde el hilo de Swing");
         }
 
+        // Se guarda el estado de cada control para restaurarlo tal cual: uno que ya estaba
+        // deshabilitado (p. ej. Editar sin selección) no debe habilitarse al terminar.
         boolean[] estadoPrevio = new boolean[bloqueados.size()];
         for (int i = 0; i < bloqueados.size(); i++) {
             estadoPrevio[i] = bloqueados.get(i).isEnabled();
@@ -137,11 +139,13 @@ public final class TareaAsync<T> {
         }
 
         SwingWorker<T, Void> worker = new SwingWorker<>() {
+            // Hilo de fondo: aquí corre la consulta lenta; no debe tocar componentes de Swing.
             @Override
             protected T doInBackground() throws Exception {
                 return operacion.call();
             }
 
+            // Hilo de Swing: se restaura la interfaz y se entrega el resultado o el error.
             @Override
             protected void done() {
                 for (int i = 0; i < bloqueados.size(); i++) {
@@ -160,6 +164,8 @@ public final class TareaAsync<T> {
                     Thread.currentThread().interrupt();
                     return;
                 } catch (ExecutionException e) {
+                    // get() envuelve la excepción de la operación; se entrega la original para
+                    // que Mensajes reconozca NegocioException, SQLException, etc.
                     notificarError(origen, e.getCause() != null ? e.getCause() : e);
                     return;
                 }
