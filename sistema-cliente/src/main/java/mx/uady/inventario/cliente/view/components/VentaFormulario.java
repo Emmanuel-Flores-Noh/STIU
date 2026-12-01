@@ -161,6 +161,13 @@ public class VentaFormulario extends JPanel {
         comboUsuarios.setEnabled(habilitado);
     }
 
+    /**
+     * Reemplaza las operaciones del formulario con una nueva
+     * @param combo componente desplegable cuyas opciones se van a reemplazar
+     * @param opciones nueva lista de opciones a mostrar
+     * @param id función que obtiene el identificador único de cada opción
+     * @param <T> tipo de los elementos contenidos en el combo
+     */
     private static <T> void reemplazarOpciones(JComboBox<T> combo, List<T> opciones, Function<T, Object> id) {
         int indicePrevio = combo.getSelectedIndex();
         T previo = indicePrevio >= 0 ? combo.getItemAt(indicePrevio) : null;

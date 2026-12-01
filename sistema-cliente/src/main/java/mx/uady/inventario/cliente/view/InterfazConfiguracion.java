@@ -7,7 +7,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Aplica el aspecto visual (FlatLaf) de la aplicación. Si no puede aplicarse, la interfaz sigue
+ * Aplica el aspecto visual (FlatLaf) de la aplicación. Si no puede aplicarse, la interfaz sigue sin utilizar este ultimo
+ * En caso de fallo, la ventana se abre de igual forma pero sin las configuraciones preestablecidas
  */
 public final class InterfazConfiguracion {
     private static final Logger LOGGER = Logger.getLogger(InterfazConfiguracion.class.getName());

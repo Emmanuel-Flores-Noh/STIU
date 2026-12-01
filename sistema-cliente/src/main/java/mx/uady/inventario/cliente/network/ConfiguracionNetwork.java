@@ -31,11 +31,10 @@ public record ConfiguracionNetwork(
     private static final String TIMEOUT_POR_DEFECTO = String.valueOf(TIMEOUT_MINIMO_RECOMENDADO_MS);
 
     /**
-     * Valida los valores recibidos.
+     * Valida los valores recibidos para la configuración de red.
      *
      * <p>Requisitos: RF-39, RF-40.</p>
-     * @throws IllegalArgumentException si el host está vacío, el puerto está fuera de 1-65535
-     *                                  o el tiempo límite no es positivo
+     * @throws IllegalArgumentException si el host está vacío, el puerto está fuera de 1-65535 o el tiempo límite no es positivo
      */
     public ConfiguracionNetwork {
         brokerHost = requerirTexto(brokerHost, "host del broker");
@@ -88,6 +87,7 @@ public record ConfiguracionNetwork(
      *
      * @param puerto   número de puerto
      * @param variable nombre de la variable de entorno
+     * @throws IllegalArgumentException si el puerto está fuera del rango 1-65535
      */
     private static void validarPuerto(int puerto, String variable) {
         if (puerto <= 0 || puerto > 65535) {
@@ -95,11 +95,26 @@ public record ConfiguracionNetwork(
         }
     }
 
+    /**
+     * Devuelve el valor recortado si no es nulo ni blanco, o el valor por defecto en caso contrario.
+     *
+     * @param valor   valor crudo de entrada
+     * @param defecto valor de respaldo a usar si {@code valor} es nulo o está en blanco
+     * @return cadena recortada o valor por defecto
+     */
     private static String valorODefecto(String valor, String defecto) {
         boolean esValorVacio = valor == null || valor.isBlank();
         return esValorVacio ? defecto : valor.trim();
     }
 
+    /**
+     * Verifica que una cadena no sea nula ni esté en blanco y la devuelve recortada.
+     *
+     * @param valor cadena a validar
+     * @param campo nombre del campo para el mensaje de error
+     * @return cadena recortada
+     * @throws IllegalArgumentException si {@code valor} es nulo o está en blanco
+     */
     private static String requerirTexto(String valor, String campo) {
         if (valor == null || valor.isBlank()) {
             throw new IllegalArgumentException("El campo " + campo + " no puede ser nulo o vacío");
@@ -107,6 +122,14 @@ public record ConfiguracionNetwork(
         return valor.trim();
     }
 
+    /**
+     * Convierte una cadena a entero con signo.
+     *
+     * @param valor    representación textual del entero
+     * @param variable nombre de la variable para el mensaje de error
+     * @return valor entero parseado
+     * @throws IllegalArgumentException si la cadena no representa un entero válido
+     */
     private static int parseEntero(String valor, String variable) {
         try {
             return Integer.parseInt(valor);

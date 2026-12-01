@@ -21,14 +21,15 @@ public class Respuesta {
     final private LocalDateTime fechaHora;
 
     /**
-     * Constructor de respuesta
-     * Se encapsula para que se generen las respuestas con sus respectivos metodos
-     * @param idSolicitud
-     * @param resultado
-     * @param estado
-     * @param codigoError
-     * @param mensajeError
-     * @param fechaHora
+     * Constructor privado de respuesta.
+     * Se encapsula para forzar la creación de instancias mediante los métodos de fábrica
+     *
+     * @param idSolicitud  identificador de la solicitud asociada a esta respuesta
+     * @param resultado    contenido JSON resultante de la operación exitosa, o {@code null} si hubo error
+     * @param estado       estado final de la respuesta
+     * @param codigoError  código de error en caso de fallo, o {@code null} si la operación fue exitosa
+     * @param mensajeError mensaje descriptivo del error, o {@code null} si no aplica
+     * @param fechaHora    marca de tiempo en la que se generó la respuesta
      */
     private Respuesta(String idSolicitud, JsonElement resultado, EstadoRespuesta estado, CodigoError codigoError, String mensajeError, LocalDateTime fechaHora) {
         this.idSolicitud = idSolicitud;
@@ -88,26 +89,55 @@ public class Respuesta {
         return new Respuesta(idSolicitud, null, EstadoRespuesta.ERROR, codigoError, mensaje, LocalDateTime.now());
     }
 
+    /**
+     * Obtiene el identificador de la solicitud asociada a la respuesta.
+     *
+     * @return el ID de la solicitud
+     */
     public String getIdSolicitud() {
         return idSolicitud;
     }
 
+    /**
+     * Obtiene el resultado de la operación en formato JSON.
+     *
+     * @return el elemento JSON del resultado, o {@code null} si la respuesta es de error
+     */
     public JsonElement getResultado() {
         return resultado;
     }
 
+    /**
+     * Obtiene el estado de la respuesta
+     * @return estado de respuesta
+     */
     public EstadoRespuesta getEstado() {
         return estado;
     }
 
+    /**
+     * Obtiene el código de error de la respuesta.
+     *
+     * @return el código de error, o {@code null} si no hubo error
+     */
     public CodigoError getCodigoError() {
         return codigoError;
     }
 
+    /**
+     * Obtiene el mensaje de error de la respuesta.
+     *
+     * @return el mensaje de error, o {@code null} si no aplica
+     */
     public String getMensajeError() {
         return mensajeError;
     }
 
+    /**
+     * Obtiene la fecha y hora en que se creó la respuesta.
+     *
+     * @return la fecha y hora de generación
+     */
     public LocalDateTime getFechaHora() {
         return fechaHora;
     }

@@ -89,7 +89,9 @@ public class ClienteTCP {
         }
     }
 
-    /** Rechaza una respuesta cuyo idSolicitud sea distinto al de la solicitud enviada. */
+    /**
+     * Rechaza una respuesta cuyo idSolicitud sea distinto al de la solicitud enviada.
+     */
     private static void validarCorrelacion(Solicitud solicitud, Respuesta respuesta) throws ComunicacionException {
         String esperado = solicitud.getIdSolicitud();
         String recibido = respuesta.getIdSolicitud();

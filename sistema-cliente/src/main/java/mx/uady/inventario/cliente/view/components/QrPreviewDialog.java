@@ -68,6 +68,10 @@ public class QrPreviewDialog extends JDialog {
         add(principal);
     }
 
+    /**
+     * Crea un panel con la información obtenida del producto al que se busco su QR
+     * @return panel con datos del QR
+     */
     private JPanel crearPanelInfo() {
         JPanel info = new JPanel(new GridLayout(2, 1, 5, 5));
         JLabel lblSerie = new JLabel("Número de serie: " + qr.getNumeroSerie());
@@ -77,6 +81,10 @@ public class QrPreviewDialog extends JDialog {
         return info;
     }
 
+    /**
+     * Muestran los datos relacionados con el producto al que se hizo doble click
+     * @return detalles del producto
+     */
     private String textoProducto() {
         boolean hayNombre = qr.getNombreProducto() != null && !qr.getNombreProducto().isBlank();
         String id = qr.getIdProducto() != null ? "ID " + qr.getIdProducto() : null;
@@ -86,6 +94,11 @@ public class QrPreviewDialog extends JDialog {
         return id != null ? id : "N/D";
     }
 
+    /**
+     * Crea un panel para cargar la imagen decodificada del QR
+     * @param imagen imagen decodificada del qr
+     * @return panel con imagen de QR
+     */
     private JPanel crearPanelImagen(BufferedImage imagen) {
         JPanel panel = new JPanel(new GridBagLayout());
         panel.putClientProperty(FlatClientProperties.STYLE, "arc: 12; background: #FFFFFF;");
@@ -102,6 +115,11 @@ public class QrPreviewDialog extends JDialog {
         return panel;
     }
 
+    /**
+     * Crea un panel de botones para las opciones guardar qr como png y cerrar modal
+     * @param puedeGuardar si es posible que se pueda guardar el qr
+     * @return panel de botones de QR
+     */
     private JPanel crearPanelBotones(boolean puedeGuardar) {
         JButton btnGuardar = new JButton("Guardar png como");
         btnGuardar.setName("btnGuardarPng");

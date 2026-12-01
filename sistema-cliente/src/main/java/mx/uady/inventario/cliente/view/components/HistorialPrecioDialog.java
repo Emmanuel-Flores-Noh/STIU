@@ -108,6 +108,10 @@ public class HistorialPrecioDialog extends JDialog {
         return new JScrollPane(tabla);
     }
 
+    /**
+     * Crea un panel con el boton para cerrar modal
+     * @return panel de botones
+     */
     private JPanel crearPanelBotones() {
         JButton btnCerrar = new JButton("Cerrar");
         btnCerrar.addActionListener(e -> dispose());

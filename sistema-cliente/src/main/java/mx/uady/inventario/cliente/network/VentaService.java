@@ -170,7 +170,9 @@ public class VentaService {
         return convertirObjeto(resultado, PrecioHistorialDTO.class, "El servidor no devolvió el historial de precios.");
     }
 
-    /** Consulta una operación que devuelve un arreglo; un resultado vacío se interpreta como lista vacía. */
+    /**
+     * Consulta una operación que devuelve un arreglo; un resultado vacío se interpreta como lista vacía.
+     */
     private <T> List<T> consultarLista(String servicio, String operacion, Type tipo) throws ComunicacionException {
         JsonElement resultado = cliente.invocar(servicio, operacion, null);
         if (resultado == null || resultado.isJsonNull()) {
@@ -184,6 +186,16 @@ public class VentaService {
         }
     }
 
+    /**
+     * Convierte un {@link JsonElement} en una instancia del tipo indicado.
+     *
+     * @param resultado elemento JSON devuelto por el servicio
+     * @param clase clase destino para la deserialización
+     * @param mensajeSiFalta mensaje descriptivo cuando el objeto no viene o es inválido
+     * @param <T> tipo del objeto resultante
+     * @return instancia deserializada del tipo {@code T}
+     * @throws ComunicacionException si la respuesta no es un objeto JSON o no puede deserializarse
+     */
     private <T> T convertirObjeto(JsonElement resultado, Class<T> clase, String mensajeSiFalta)
             throws ComunicacionException {
         if (resultado == null || !resultado.isJsonObject()) {
@@ -196,6 +208,12 @@ public class VentaService {
         }
     }
 
+    /**
+     * Extrae la fecha de venta en formato texto desde la respuesta JSON, si está presente.
+     *
+     * @param resultado elemento JSON devuelto al registrar la venta
+     * @return fecha de venta en texto o {@code null} si no viene incluida
+     */
     private static String extraerFechaVenta(JsonElement resultado) {
         if (resultado == null || !resultado.isJsonObject()) {
             return null;
@@ -209,6 +227,14 @@ public class VentaService {
         return null;
     }
 
+    /**
+     * Espera el resultado de una tarea asíncrona y propaga o traduce sus excepciones.
+     *
+     * @param consulta futuro asociado a la consulta en segundo plano
+     * @param <T> tipo del resultado esperado
+     * @return resultado obtenido al completarse la tarea
+     * @throws ComunicacionException si la espera es interrumpida o la consulta falla
+     */
     private static <T> T esperar(Future<T> consulta) throws ComunicacionException {
         try {
             return consulta.get();

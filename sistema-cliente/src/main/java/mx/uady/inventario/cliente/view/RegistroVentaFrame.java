@@ -81,6 +81,10 @@ public class RegistroVentaFrame extends JFrame implements VistaController {
         return principal;
     }
 
+    /**
+     * Crea el panel que contiene el titulo principal y subtitulo
+     * @return Panel con el titulo y subtitulo
+     */
     private JPanel crearPanelTitulo() {
         JLabel titulo = new JLabel("Módulo de Proveedor - Registro y Trazabilidad de Ventas");
         titulo.setFont(titulo.getFont().deriveFont(Font.BOLD, 18f));
