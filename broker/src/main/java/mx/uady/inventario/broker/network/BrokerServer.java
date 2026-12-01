@@ -163,26 +163,48 @@ public class BrokerServer {
         }
     }
 
+    /**
+     * Devuelve el registro en memoria de proveedores del broker.
+     *
+     * @return el registro de servicios
+     */
     public RegistroServicios getRegistro() {
         return registro;
     }
 
+    /**
+     * Devuelve el enrutador encargado de reenviar solicitudes a los proveedores.
+     *
+     * @return el enrutador del broker
+     */
     public Enrutador getEnrutador() {
         return enrutador;
     }
 
+    /**
+     * Devuelve la configuracion de red y resiliencia con la que se creo el broker.
+     *
+     * @return la configuracion del broker
+     */
     public ConfiguracionBroker getConfiguracion() {
         return configuracion;
     }
 
     /**
      * Bitacora donde el broker anota las solicitudes atendidas y los cambios del registro.
+     *
      * @return la bitacora del broker
      */
     public BitacoraBroker getBitacora() {
         return bitacora;
     }
 
+    /**
+     * Devuelve el puerto TCP en el que escucha el broker.
+     * Si el servidor ya inicio con puerto efimero ({@code 0}), retorna el puerto asignado por el sistema operativo.
+     *
+     * @return puerto de escucha activo o configurado
+     */
     public int getPuerto() {
         if (serverSocket != null && serverSocket.isBound() && !serverSocket.isClosed()) {
             return serverSocket.getLocalPort();
@@ -190,14 +212,29 @@ public class BrokerServer {
         return puerto;
     }
 
+    /**
+     * Indica si el servidor esta aceptando conexiones TCP.
+     *
+     * @return {@code true} si el broker se encuentra iniciado y activo
+     */
     public boolean isActivo() {
         return activo;
     }
 
+    /**
+     * Alias de {@link #getRegistro()} mantenido por compatibilidad.
+     *
+     * @return el registro de servicios del broker
+     */
     public RegistroServicios getRegistry() {
         return getRegistro();
     }
 
+    /**
+     * Alias de {@link #getEnrutador()} mantenido por compatibilidad.
+     *
+     * @return el enrutador del broker
+     */
     public Enrutador getRouter() {
         return getEnrutador();
     }

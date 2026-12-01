@@ -88,9 +88,11 @@ public class RegistroServicios {
     }
 
     /**
-     * Sustituye un proveedor existente. Devuelve true si existia previamente.
+     * Sustituye un proveedor existente. Devuelve {@code true} si existia previamente.
      * La sustitucion reactiva al proveedor igual que un registro nuevo.
+     *
      * @param nuevoProveedor El proveedor con los nuevos datos
+     * @return {@code true} si el servicio existia y fue sustituido; {@code false} en caso contrario
      */
     public boolean sustituir(Proveedor nuevoProveedor) {
         Objects.requireNonNull(nuevoProveedor, "El proveedor es requerido");

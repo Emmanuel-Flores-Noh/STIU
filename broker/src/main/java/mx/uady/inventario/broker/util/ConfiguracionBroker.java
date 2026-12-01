@@ -34,13 +34,21 @@ public record ConfiguracionBroker(
         int fallosParaIndisponible,
         long tiempoIndisponibleMillis) {
 
+    /** Variable de entorno para el puerto TCP de escucha del broker ({@code BROKER_PORT}). */
     public static final String VAR_PUERTO = "BROKER_PORT";
+    /** Variable de entorno para el tamano del pool de hilos ({@code BROKER_POOL_SIZE}). */
     public static final String VAR_TAMANO_POOL = "BROKER_POOL_SIZE";
+    /** Variable de entorno para el timeout de conexion hacia el proveedor en ms ({@code BROKER_TIMEOUT_CONEXION_MS}). */
     public static final String VAR_TIMEOUT_CONEXION = "BROKER_TIMEOUT_CONEXION_MS";
+    /** Variable de entorno para el timeout de lectura hacia el proveedor en ms ({@code BROKER_TIMEOUT_LECTURA_MS}). */
     public static final String VAR_TIMEOUT_LECTURA = "BROKER_TIMEOUT_LECTURA_MS";
+    /** Variable de entorno para la cantidad de reintentos adicionales por solicitud ({@code BROKER_REINTENTOS}). */
     public static final String VAR_REINTENTOS = "BROKER_REINTENTOS";
+    /** Variable de entorno para el tiempo de espera entre reintentos en ms ({@code BROKER_ESPERA_REINTENTO_MS}). */
     public static final String VAR_ESPERA_REINTENTO = "BROKER_ESPERA_REINTENTO_MS";
+    /** Variable de entorno para el umbral de fallos consecutivos ({@code BROKER_FALLOS_PARA_INDISPONIBLE}). */
     public static final String VAR_FALLOS_PARA_INDISPONIBLE = "BROKER_FALLOS_PARA_INDISPONIBLE";
+    /** Variable de entorno para la duracion de la marca de no disponible en ms ({@code BROKER_INDISPONIBLE_MS}). */
     public static final String VAR_TIEMPO_INDISPONIBLE = "BROKER_INDISPONIBLE_MS";
 
     private static final String PUERTO_POR_DEFECTO = "5000";
@@ -52,6 +60,11 @@ public record ConfiguracionBroker(
     private static final String FALLOS_PARA_INDISPONIBLE_POR_DEFECTO = "3";
     private static final String TIEMPO_INDISPONIBLE_POR_DEFECTO = "30000";
 
+    /**
+     * Valida que todos los parametros de red y resiliencia se encuentren dentro de sus rangos permitidos.
+     *
+     * @throws IllegalArgumentException si algun parametro es negativo, no positivo cuando debe serlo o fuera de rango
+     */
     public ConfiguracionBroker {
         validarPuerto(puerto, VAR_PUERTO);
         if (tamanoPool <= 0) {
