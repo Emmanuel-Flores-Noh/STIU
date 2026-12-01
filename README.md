@@ -1,80 +1,113 @@
 # Sistema de Trazabilidad e Inventarios UADY (STIU)
 
-Integración distribuida de dos sistemas de inventario de los almacenes de la UADY mediante el **patrón Broker**.
+Integración de dos sistemas de inventario de los almacenes de la UADY mediante el **patrón Broker**.
 
-- **Sistema 1 (centralizado / proveedor):** registra productos y unidades, genera un código QR por unidad, registra ventas y persiste en MariaDB.
-- **Sistema 2 (cliente):** aplicación de escritorio (Swing + FlatLaf) con la que un proveedor registra ventas a tiendas y consulta los QR.
-- **Broker:** registra los servicios disponibles y enruta cada solicitud al proveedor correspondiente. El cliente solo conoce la dirección del Broker.
+- **Sistema 1 (centralizado / proveedor):** registra productos y unidades, genera un QR por unidad, registra ventas y guarda todo en MariaDB.
+- **Sistema 2 (cliente):** aplicación de escritorio con la que un proveedor consulta inventario, precios y QR, y registra ventas a tiendas.
+- **Broker:** registra los servicios disponibles y envía cada solicitud al proveedor que la atiende.
 
-La comunicación usa Sockets TCP con mensajes JSON (Gson), atención concurrente con hilos, registro dinámico de servicios, timeouts y reintentos.
-
-## Documentación
-
-Se separan por etapas de desarrollo.
-
-### [Documentación inicial](./docs/01_documentacion_inicial/)
-La documentación inicial requerida para iniciar el proyecto
-
-contiene:
-* Diagrama entidad relacion
-* Diagrama de interacciones
-* Definicion inicial del proyecto
-* Requisitos iniciales
-* Casos de uso
-* Definicion de tecnologias
-* Contrato de interacciones
-
-### [Entrega arquitectura](./docs/02_entrega_arquitectura/)
-La documentación para la entrega de la asignatura arquitectura de software contiene lo siguiente:
-
-* Diagrama de componentes
-* Diagramas de secuencia
-* Estructura y despligue del proyecto
-
-### [Entrega construccion de software](./docs/03_entrega_construccion/)
-La documentacion formal del proyecto.
-
-
-## Estructura
-
-```text
-common/                 Contrato compartido (solicitudes, respuestas, códigos de error, Gson)
-broker/                 Broker: registro de servicios y enrutamiento
-sistema-centralizado/   Sistema 1: lógica de negocio, QR y persistencia
-sistema-cliente/        Sistema 2: interfaz de escritorio
-docker/mariadb/init/    Esquema y datos iniciales de la base de datos
-docs/                   Documentación (Markdown, diagramas Mermaid y PDFs)
+```mermaid
+flowchart LR
+    C[Sistema 2<br/>cliente] -- TCP / JSON --> B[Broker<br/>:5000]
+    B -- TCP / JSON --> S[Sistema 1<br/>:6000]
+    S -. registrarProveedor .-> B
+    S -- JDBC --> D[(MariaDB<br/>:3306)]
 ```
 
-## Tecnologías
+[Documentación formato javadoc](https://emmanuel-flores-noh.github.io/STIU/)
 
-Java 21 · Maven multimódulo · Gson · Swing + FlatLaf · ZXing · MariaDB (JDBC) · Docker Compose
+## Requerimientos
+
+- Docker y Docker Compose
+- Puertos libres:
+    - 3306 (MariaDB)
+    - 5000 (Broker)
+    - 6000 (Sistema 1)
+- Java 21 (JDK 21) y Maven 3.9 o superior, para compilar y probar
+- Entorno gráfico para las interfaces Swing
+
+## Instalación
+
+```bash
+git clone https://github.com/Emmanuel-Flores-Noh/STIU.git
+cd STIU
+cp .env.example .env
+```
+
+En `.env` define `DB_ROOT_PASSWORD` y `DB_PASSWORD`, que son obligatorias. La primera vez que arranca, MariaDB ejecuta los scripts de [docker/mariadb/init/](docker/mariadb/init/), que crean las tablas y cargan datos de ejemplo. Para reiniciar la base desde cero usa `docker compose down -v`.
+
+## Compilación
+
+```bash
+mvn clean package
+```
+
+Cada módulo genera su jar con todas sus dependencias en `target/`: `broker.jar`, `sistema-centralizado.jar` y `sistema-cliente.jar`.
 
 ## Ejecución
 
-Requisitos: Docker y Docker Compose.
+Levanta MariaDB, el Broker y el Sistema 1:
 
 ```bash
-cp .env.example .env    # definir DB_ROOT_PASSWORD y DB_PASSWORD
 docker compose up --build
 ```
 
-| Componente | Puerto |
-|---|---|
-| MariaDB | 3306 |
-| Broker | 5000 |
-| Sistema 1 | 6000 |
-
-**Zona horaria.** Todos los contenedores usan la variable `TZ` (por defecto `America/Merida`), de modo que la bitácora del Broker, `fecha_venta` y la `fechaHora` de los mensajes muestran la hora local. Para cambiarla, define `TZ` en `.env` con un identificador IANA (por ejemplo `TZ=America/Mexico_City`). Las interfaces que se ejecutan fuera de Docker (Sistema 2 y la interfaz del Sistema 1 desde el IDE) usan la zona horaria del equipo.
-
-El **Sistema 2** se ejecuta desde el IDE o como jar; también puede levantarse en Docker con un servidor X11:
+Ejecuta el Sistema 2 en tu equipo (se conecta a `localhost:5000`):
 
 ```bash
-docker compose --profile client up --build
+java -jar sistema-cliente/target/sistema-cliente.jar
 ```
+
+También puede correr en Docker con `docker compose --profile client up --build` si tienes un servidor X11.
+
+**Desde el IDE:** usa las configuraciones de [.run/](.run/) con JDK 21. Levanta solo la base con `docker compose up -d mariadb` y, como los servicios corren fuera de Docker, cambia en `.env` `DB_HOST`, `BROKER_HOST` y `SERVICE_HOST` a `localhost`, y define `QR_DIR=storage/qr`.
+
+Todas las variables (puertos, timeouts, reintentos, zona horaria) están explicadas en [.env.example](.env.example).
 
 ## Pruebas
 
 ```bash
 mvn test
 ```
+
+Ejecuta las pruebas unitarias, que no necesitan base de datos. Las pruebas contra MariaDB están marcadas con `@Tag("mariadb")` y se ejecutan con el perfil `integracion`:
+
+```bash
+docker compose up -d mariadb
+DB_HOST=localhost DB_PASSWORD=<tu contraseña> mvn -Pintegracion test
+```
+
+El nombre de cada prueba empieza con el requisito del ERS que cubre, por ejemplo `RF-07`.
+
+## Estructura
+
+```text
+common/                 Contrato compartido: mensajes, códigos de error, modelos y Gson
+broker/                 Registro de servicios, enrutamiento y reintentos
+sistema-centralizado/   Sistema 1: servidor TCP, lógica de negocio, QR, JDBC e interfaz
+sistema-cliente/        Sistema 2: cliente TCP e interfaz
+docker/mariadb/init/    Esquema y datos iniciales de la base de datos
+docs/                   Documentación por etapa
+.github/workflows/      CI: validación de commits y publicación del Javadoc
+```
+
+Dentro de cada módulo el código se separa en los paquetes `network`, `service`, `repository`, `controller`, `view`, `model` y `util`.
+
+## Decisiones técnicas
+
+- **Patrón Broker:** el cliente solo conoce al Broker y le pide un servicio y una operación. El Sistema 1 se registra al arrancar, así que puede cambiar de ubicación sin tocar el cliente.
+- **Sockets TCP con JSON:** cada mensaje es un JSON en una sola línea. Gson se configura en un solo lugar para que los tres componentes lo usen igual.
+- **Módulo common:** el formato de los mensajes y los nombres de servicios y operaciones se comparten como constantes, no como texto suelto.
+- **Concurrencia:** el Broker y el Sistema 1 atienden varias conexiones con pools de hilos. Las interfaces hacen las llamadas de red y de base de datos en segundo plano para no congelarse.
+- **Tolerancia a fallos:** el Broker tiene timeouts de conexión y de lectura, reintenta un número limitado de veces y deja de usar por un tiempo a un proveedor que falla varias veces seguidas.
+- **Capas en el Sistema 1:** red, servicios y repositorios. Los servicios tienen una versión con JDBC y otra en memoria para las pruebas.
+- **JDBC sin ORM:** control directo del SQL. Las escrituras usan transacciones que se deshacen si algo falla.
+- **MVC con Swing y FlatLaf:** los controladores se prueban con vistas y servicios falsos.
+- **Configuración por variables de entorno:** se valida al arrancar y las contraseñas solo están en `.env`.
+- **Docker en dos etapas:** se compila con Maven y solo se copia el jar a una imagen ligera de Java. Los healthchecks controlan el orden de arranque.
+
+## Documentación
+
+- [Documentación inicial](docs/01_documentacion_inicial/): requisitos, casos de uso, base de datos y contrato de interacciones.
+- [Entrega de arquitectura](docs/02_entrega_arquitectura/): diagramas de componentes, de secuencia y de despliegue.
+- [Entrega de construcción](docs/03_entrega_construccion/): propuesta, ERS y diagramas de clases.
