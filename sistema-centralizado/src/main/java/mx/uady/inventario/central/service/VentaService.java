@@ -96,8 +96,18 @@ public class VentaService {
         }
     }
 
+    /** Componente que persiste la venta; en producción, {@code VentaRepository::registrarVenta}. */
     @FunctionalInterface
     public interface VentaRegistrador {
+        /**
+         * Registra la venta de la unidad y la marca como vendida.
+         *
+         * @param numeroSerie serie de la unidad, que debe estar en almacén
+         * @param idTienda    tienda donde se vende
+         * @param idUsuario   encargado que registra la venta
+         * @return serie, tienda y fecha de la venta registrada
+         * @throws VentaRepositoryException si falla la base de datos
+         */
         VentaResultado registrar(String numeroSerie, int idTienda, int idUsuario)
                 throws VentaRepositoryException;
     }

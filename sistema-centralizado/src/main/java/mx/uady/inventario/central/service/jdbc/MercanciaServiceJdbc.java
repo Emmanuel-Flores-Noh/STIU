@@ -27,6 +27,12 @@ public final class MercanciaServiceJdbc implements MercanciaService {
     private final MercanciaRepository mercancia = new MercanciaRepository();
     private final ProductoRepository productos = new ProductoRepository();
 
+    /**
+     * Crea el servicio sobre MariaDB.
+     *
+     * @param conexiones proveedor de conexiones a la base de datos
+     * @param qrService  genera los PNG de los QR en su directorio de almacenamiento
+     */
     public MercanciaServiceJdbc(ProveedorConexion conexiones, QrService qrService) {
         this.transacciones = new Transacciones(conexiones);
         this.qrService = Objects.requireNonNull(qrService, "qrService");
