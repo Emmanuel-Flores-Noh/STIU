@@ -86,12 +86,14 @@ public class VentaService {
             throw new IllegalArgumentException("Falta el parámetro " + nombre);
         }
         try {
-            int valor = parametros.get(nombre).getAsInt();
+            // getAsInt() truncaría 1.5 a 1 y daría la vuelta con 4294967297; intValueExact()
+            // rechaza ambos con ArithmeticException.
+            int valor = parametros.get(nombre).getAsBigDecimal().intValueExact();
             if (valor <= 0) {
                 throw new IllegalArgumentException("El parámetro " + nombre + " debe ser positivo");
             }
             return valor;
-        } catch (NumberFormatException | UnsupportedOperationException error) {
+        } catch (NumberFormatException | ArithmeticException | UnsupportedOperationException error) {
             throw new IllegalArgumentException("El parámetro " + nombre + " debe ser un entero", error);
         }
     }

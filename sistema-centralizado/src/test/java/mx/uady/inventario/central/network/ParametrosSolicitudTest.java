@@ -6,6 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
+import java.math.BigDecimal;
 
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
@@ -120,6 +124,16 @@ class ParametrosSolicitudTest {
     void enteroConTexto_lanzaExcepcion() {
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> ParametrosSolicitud.enteroPositivo(con("id_producto", "abc"), "id_producto"));
+        assertEquals("El parámetro id_producto debe ser un entero", error.getMessage());
+    }
+
+    @ParameterizedTest(name = "id_producto = {0}")
+    @ValueSource(strings = {"1.5", "4294967297"})
+    @Tag("RF-23")
+    @DisplayName("RF-23: un id_producto con decimales o fuera del rango de int se rechaza por no ser entero")
+    void enteroConDecimalesOFueraDeRango_lanzaExcepcion(String valor) {
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> ParametrosSolicitud.enteroPositivo(con("id_producto", new BigDecimal(valor)), "id_producto"));
         assertEquals("El parámetro id_producto debe ser un entero", error.getMessage());
     }
 

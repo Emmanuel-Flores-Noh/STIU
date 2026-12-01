@@ -8,6 +8,10 @@ import mx.uady.inventario.central.service.memoria.VentasMemoria;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
+import java.math.BigDecimal;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -21,6 +25,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -187,6 +192,22 @@ class VentaServiceTest {
         usuarioTexto.addProperty("id_usuario", "abc");
         assertEquals("El parámetro id_usuario debe ser un entero",
                 assertThrows(IllegalArgumentException.class, () -> servicio.registrarVenta(usuarioTexto)).getMessage());
+    }
+
+    @ParameterizedTest(name = "id_tienda = {0}")
+    @ValueSource(strings = {"1.5", "4294967297"})
+    @Tag("RF-17")
+    @DisplayName("RF-17 · Rechaza un identificador con decimales o fuera del rango de int sin registrar la venta")
+    void rechazaUnIdentificadorConDecimalesOFueraDeRango(String idTienda) {
+        VentaService servicio = conVentasEnMemoria(Duration.ZERO);
+        JsonObject venta = parametros(DISPONIBLE, 1, 2);
+        // 1.5 se truncaría a 1 y 4294967297 (2^32 + 1) daría la vuelta a 1: ambos venderían en la tienda 1.
+        venta.addProperty("id_tienda", new BigDecimal(idTienda));
+
+        assertEquals("El parámetro id_tienda debe ser un entero",
+                assertThrows(IllegalArgumentException.class, () -> servicio.registrarVenta(venta)).getMessage());
+        // La unidad sigue disponible: una venta válida posterior se registra.
+        assertDoesNotThrow(() -> servicio.registrarVenta(parametros(DISPONIBLE, 1, 2)));
     }
 
     @Test
