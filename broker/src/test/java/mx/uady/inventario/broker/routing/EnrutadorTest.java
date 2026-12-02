@@ -23,7 +23,9 @@ import java.net.SocketTimeoutException;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -476,6 +478,39 @@ class EnrutadorTest {
         assertEquals("ei-1", respuesta.getIdSolicitud());
         assertTrue(respuesta.getMensajeError().contains("Connection refused"), respuesta.getMensajeError());
         assertEquals(2, conector.llamadas);
+    }
+
+    @Test
+    @Tag("RNF-37")
+    @Tag("RF-53")
+    @DisplayName("RNF-37 · Los fallos de red de la JDK se informan en español, sin su mensaje en inglés")
+    void losFallosDeRedDeLaJdkSeInformanEnEspanol() {
+        Map<Exception, String> casos = new LinkedHashMap<>();
+        casos.put(new java.net.ConnectException("Connection refused"), "el proveedor rechazo la conexion");
+        casos.put(new java.net.NoRouteToHostException("No route to host"), "no hay ruta hacia el host del proveedor");
+        casos.put(new java.net.UnknownHostException("sistema-centralizado"), "no se encontro el host del proveedor");
+        casos.put(new java.net.SocketException("Connection reset"), "la conexion con el proveedor se interrumpio");
+        casos.put(new com.google.gson.JsonSyntaxException("Expected BEGIN_OBJECT"), "la respuesta del proveedor no es JSON valido");
+        casos.put(new IllegalStateException("Unexpected state"), "fallo inesperado al contactar al proveedor");
+        casos.put(new IOException("El proveedor no devolvio respuesta"), "El proveedor no devolvio respuesta");
+
+        int n = 0;
+        for (Map.Entry<Exception, String> caso : casos.entrySet()) {
+            bitacora.clear();
+            ConectorFalso conector = new ConectorFalso(caso.getKey());
+            Respuesta respuesta = enrutadorCon(conector, 0)
+                    .enrutar(solicitudInventario("es-" + n++), registroConInventario(10));
+
+            String esperado = "Error de comunicacion con el proveedor: " + caso.getValue();
+            assertEquals(CodigoError.ERROR_INTERNO, respuesta.getCodigoError());
+            assertEquals(esperado, respuesta.getMensajeError());
+            String lineas = String.join("\n", bitacora);
+            assertTrue(lineas.contains(esperado), lineas);
+            if (!(caso.getKey().getClass() == IOException.class)) {
+                assertFalse(lineas.contains(caso.getKey().getMessage()),
+                        "La bitácora no debe repetir el mensaje en inglés: " + lineas);
+            }
+        }
     }
 
     @Test
