@@ -21,6 +21,7 @@ public class Modelo extends AbstractTableModel {
 
     private static final String[] COLUMNAS = {"Número de serie", "Producto", "Estado"};
 
+    /** Unidades que muestra la tabla, en el orden en que se recibieron. */
     private final List<MercanciaDTO> unidades = new ArrayList<>();
 
     /** Crea un modelo vacío para las unidades de mercancía. */
