@@ -41,6 +41,9 @@ public class MercanciaRepository {
      */
     public List<Mercancia> listar(Connection conexion, Integer idProducto, EstadoMercancia estado)
             throws SQLException {
+        // WHERE 1 = 1 permite agregar cada filtro con AND sin revisar si es el primero. Los valores van
+        // siempre como parámetros (?), nunca concatenados, y se asignan en el mismo orden en que se
+        // agregaron las condiciones.
         StringBuilder sql = new StringBuilder("SELECT " + COLUMNAS + " FROM mercancia WHERE 1 = 1");
         if (idProducto != null) {
             sql.append(" AND id_producto = ?");
@@ -128,6 +131,9 @@ public class MercanciaRepository {
      * @return {@code true} si alguna lleva el código {@value #ERROR_CLAVE_DUPLICADA}
      */
     public static boolean esClaveDuplicada(SQLException error) {
+        // numero_serie es la clave primaria y la base usa la intercalación utf8mb4_unicode_ci, que no
+        // distingue mayúsculas: por eso "sn-1" y "SN-1" chocan aquí (RF-07). El driver puede encadenar
+        // el error original detrás de otro, así que se revisa toda la cadena.
         for (SQLException actual = error; actual != null; actual = actual.getNextException()) {
             if (actual.getErrorCode() == ERROR_CLAVE_DUPLICADA) {
                 return true;
