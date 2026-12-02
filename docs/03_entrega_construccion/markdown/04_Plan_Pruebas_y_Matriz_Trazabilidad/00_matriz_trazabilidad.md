@@ -24,7 +24,7 @@ que lo implementan y con los casos de prueba que lo verifican.
 | RF-15 | VentaController, VentaPanel, Mensajes, VentaService, VentaRepository | `VentaController.vender`, `VentaPanel.alVender`, `Mensajes.confirmar`, `VentaService.registrarVenta`, `VentaRepository.registrarVenta` | CP-20 | Cumplido |
 | RF-16 | RegistradorBroker, ConfiguracionServicio, Main | `RegistradorBroker.registrarConReintentos`, `RegistradorBroker.registrarUnaVez`, `RegistradorBroker.iniciarEnSegundoPlano`, `RegistradorBroker.serviciosDelSistema`, `ConfiguracionServicio.desdeEntorno` | CP-21 | Cumplido |
 | RF-17 | ActualizarTiendaVentaManejador, VentaService, ParametrosSolicitud, VentaRepository | `ActualizarTiendaVentaManejador.ejecutar`, `VentaService.registrarVenta`, `ParametrosSolicitud.enteroPositivo`, `VentaRepository.registrarVenta` | CP-22, CP-23 | Cumplido |
-| RF-18 | VentaRepository, VentaService, ActualizarTiendaVentaManejador | `VentaRepository.registrarVenta` (lectura con `SELECT ... FOR UPDATE`), `VentaService.registrarVenta` | CP-24 | Cumplido |
+| RF-18 | VentaRepository, VentaService, ActualizarTiendaVentaManejador | `VentaRepository.registrarVenta` (lectura con `SELECT ... FOR UPDATE`), `VentaService.registrarVenta` | CP-24, CP-101 | Cumplido |
 | RF-19 | ListarTiendasManejador, CatalogoRepository | `ListarTiendasManejador.ejecutar`, `CatalogoRepository.listarTiendas` | CP-25 | Cumplido |
 | RF-20 | ListarUsuariosManejador, ConsultasVentaJdbc, CatalogoRepository | `ListarUsuariosManejador.ejecutar`, `ConsultasVentaJdbc.listarUsuariosProveedores`, `CatalogoRepository.listarUsuariosPorRol` | CP-26 | Cumplido |
 | RF-21 | ListarInventarioManejador, MercanciaServiceJdbc, MercanciaRepository | `ListarInventarioManejador.ejecutar`, `MercanciaServiceJdbc.listar`, `MercanciaRepository.listar` | CP-27 | Cumplido |
@@ -81,18 +81,18 @@ que lo implementan y con los casos de prueba que lo verifican.
 | Requisito | Clase(s) | Método(s) o archivo | Casos de prueba | Estado |
 |---|---|---|---|---|
 | RNF-01 | ListarInventarioManejador, MercanciaRepository | `ListarInventarioManejador.ejecutar`, `MercanciaRepository.listar` | CP-31 | Cumplido |
-| RNF-02 | | | | |
+| RNF-02 | ServidorServicio, ConfiguracionServicio (Sistema 1); BrokerServer, ConfiguracionBroker (Broker) | `ServidorServicio.iniciar`, `BrokerServer.iniciar`; archivo `docker-compose.yml` (`SERVICE_POOL_SIZE`, `BROKER_POOL_SIZE`) | CP-100, CP-101 | Cumplido |
 | RNF-03 | Enrutador, ConectorProveedor | `Enrutador.enrutar`, `ConectorProveedor.enviar` | CP-94 | Cumplido |
 | RNF-04 | Enrutador, ConectorProveedor | `Enrutador.enrutar`, `ConectorProveedor.enviar` | CP-95 | Cumplido |
 | RNF-05 | ConexionTCP, ConfiguracionNetwork (Sistema 2) | `ConexionTCP.intercambiar`, `ConfiguracionNetwork.desdeEntorno` | CP-62, CP-64 | Cumplido |
 | RNF-06 | RegistroVentaController, VentaService (Sistema 2) | `RegistroVentaController.cargarListas`, `VentaService.cargarCatalogos` | CP-65 | Cumplido |
 | RNF-07 | MercanciaFiltro, MercanciaTabla (Sistema 2) | `MercanciaFiltro.crearFiltro`, `MercanciaTabla.reemplazarUnidades` | CP-65 | Cumplido |
 | RNF-08 | TareaAsync, UiLauncher (Sistema 1); EjecutorAsincrono (Sistema 2) | `TareaAsync.ejecutar`, `UiLauncher.iniciar`, `EjecutorAsincrono.ejecutar` | CP-32, CP-66 | Cumplido |
-| RNF-09 | | | | |
+| RNF-09 | RegistradorBroker (Sistema 1); Enrutador (Broker); ClienteTCP, ConexionTCP (Sistema 2) | `RegistradorBroker.registrarConReintentos`, `Enrutador.enrutar`, `ClienteTCP.enviarSolicitud`, `ConexionTCP.intercambiar` | CP-102, CP-103 | Cumplido |
 | RNF-10 | Paquetes `model`, `network`, `registry`, `routing` y `util` del Broker | Módulo `broker`; archivo `broker/pom.xml` | CP-96 | Cumplido |
-| RNF-11 | | | | |
-| RNF-12 | | | | |
-| RNF-13 | | | | |
+| RNF-11 | Solicitud, Respuesta, CodigoError, Servicios, Operaciones, GsonFactory (Common) | Módulo `common` | CP-104, CP-105 | Cumplido |
+| RNF-12 | TareaAsync (Sistema 1); EjecutorAsincrono (Sistema 2) | `TareaAsync.ejecutar`, `EjecutorAsincrono.ejecutar`; paquetes `model`, `controller`, `view`, `service`, `repository` y `network` | CP-106, CP-107 | Cumplido |
+| RNF-13 | ConfiguracionBD, ConfiguracionServicio (Sistema 1); ConfiguracionBroker (Broker); ConfiguracionNetwork (Sistema 2) | `ConfiguracionBD.desdeEntorno`, `ConfiguracionServicio.desdeEntorno`, `ConfiguracionBroker.desdeEntorno`, `ConfiguracionNetwork.desdeEntorno`; archivos `.env.example` y `docker-compose.yml` | CP-108, CP-109 | Cumplido |
 | RNF-14 | ConexionBD, ConfiguracionBD | `ConexionBD.abrir`; archivo `docker/mariadb/init/01_schema.sql` | CP-33 | Cumplido |
 | RNF-15 | VentaRepository, VentaService | `VentaRepository.registrarVenta`, `VentaService.registrarVenta` | CP-34 | Cumplido |
 | RNF-16 | Transacciones, ProductoServiceJdbc, MercanciaServiceJdbc, QrUnidades | `Transacciones.escribir`, `ProductoServiceJdbc.guardar`, `MercanciaServiceJdbc.registrar`, `QrUnidades.borrarSilenciosamente` | CP-35 | Cumplido |
@@ -101,10 +101,10 @@ que lo implementan y con los casos de prueba que lo verifican.
 | RNF-19 | Enrutador, AdministradorRegistro, RegistroServicios | `Enrutador.enrutar`, `AdministradorRegistro.atender`, `RegistroServicios.marcarFallo` | CP-97 | Cumplido |
 | RNF-20 | ManejadorConexion, JsonBroker | `ManejadorConexion.run`, `JsonBroker.deserializarSolicitud` | CP-98 | Cumplido |
 | RNF-21 | RegistroVentaController, PresentadorErrores (Sistema 2) | `RegistroVentaController.registrarVenta`, `PresentadorErrores.informar` | CP-51, CP-60, CP-67 | Cumplido |
-| RNF-22 | | | | |
+| RNF-22 | RegistradorBroker (Sistema 1); AdministradorRegistro, RegistroServicios (Broker) | `RegistradorBroker.registrarConReintentos`, `AdministradorRegistro.atender`, `RegistroServicios.registrar` | CP-110, CP-111 | Cumplido |
 | RNF-23 | Paquete `view` del Sistema 2 | Paquete `mx.uady.inventario.cliente.view` | CP-68 | Cumplido |
-| RNF-24 | | | | |
-| RNF-25 | | | | |
+| RNF-24 | Todos los módulos | Pruebas de `src/test` de cada módulo; Javadoc de las clases y métodos públicos | CP-112, CP-113 | Cumplido |
+| RNF-25 | Todos los módulos | Archivos `README.md`, `docker-compose.yml`, `broker/Dockerfile`, `sistema-centralizado/Dockerfile` y `sistema-cliente/Dockerfile` | CP-114, CP-115 | Cumplido |
 | RNF-26 | QrService, MercanciaServiceJdbc | `QrService.generarCodigoQR`, `MercanciaServiceJdbc.registrar` | CP-14 | Cumplido |
 | RNF-27 | ConfiguracionBD, ListarInventarioManejador, ObtenerQrManejador, DespachadorSolicitudes | `ConfiguracionBD.desdeEntorno`, `ListarInventarioManejador.ejecutar`, `ObtenerQrManejador.ejecutar`, `DespachadorSolicitudes.despachar` | CP-38 | Cumplido |
 | RNF-28 | ConectorProveedor, Enrutador | `ConectorProveedor.enviar`, `Enrutador.enrutar` | CP-99 | Cumplido |
@@ -114,9 +114,9 @@ que lo implementan y con los casos de prueba que lo verifican.
 | RNF-32 | RegistroVentaFrame, VentaFormulario, MercanciaTabla (Sistema 2) | `RegistroVentaFrame.actualizarHabilitacion`, `VentaFormulario.setAlRegistrar`, `MercanciaTabla.setAlCambiarSeleccion` | CP-50 | Cumplido |
 | RNF-33 | TraductorErrores, PresentadorErrores, OperacionDialog (Sistema 2) | `TraductorErrores.traducir`, `PresentadorErrores.informar`, `OperacionDialog.error` | CP-42, CP-46, CP-52, CP-57, CP-64, CP-69 | Cumplido |
 | RNF-34 | ConexionBD | Archivo `docker/mariadb/init/02_seed.sql` | CP-33 | Cumplido |
-| RNF-35 | | | | |
+| RNF-35 | — | Archivo `docker-compose.yml` (`depends_on` con `condition: service_healthy` y `healthcheck`) | CP-116, CP-117 | Cumplido |
 | RNF-36 | AppContext, QrService | `AppContext.directorioQr`; archivo `docker-compose.yml` (volumen `qr_storage`) | CP-39 | Cumplido |
-| RNF-37 | | | | |
+| RNF-37 | CodigoError (Common); Enrutador, BitacoraBroker (Broker); TraductorErrores (Sistema 2) | `Enrutador.enrutar`, `BitacoraBroker.registrarSolicitud`, `TraductorErrores.traducir` | CP-111, CP-118, CP-119 | Cumplido |
 
 ## Nota sobre RF-05
 
