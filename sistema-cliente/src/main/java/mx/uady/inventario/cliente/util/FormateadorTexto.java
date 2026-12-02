@@ -30,7 +30,7 @@ public final class FormateadorTexto {
     }
 
     /**
-     * Convierte el texto a minúsculas y le quita los acentos
+     * Convierte el texto a minúsculas y le quita los acentos.
      *
      * <p>Requisitos: RF-27.</p>
      * @param texto texto original; puede ser nulo
@@ -45,7 +45,7 @@ public final class FormateadorTexto {
     }
 
     /**
-     * Indica si el estado equivale a «En almacén», sin importar mayúsculas, acentos ni guiones bajos
+     * Indica si el estado equivale a «En almacén», sin importar mayúsculas, acentos ni guiones bajos.
      *
      * <p>Requisitos: RF-26.</p>
      *
@@ -57,7 +57,7 @@ public final class FormateadorTexto {
     }
 
     /**
-     * Da al estado un texto legible para la tabla
+     * Da al estado un texto legible para la tabla.
      *
      * @param estado estado recibido; puede ser nulo
      * @return texto para mostrar; cadena vacía si no hay estado
@@ -84,7 +84,7 @@ public final class FormateadorTexto {
     }
 
     /**
-     * Da formato a una fecha ISO 8601. Si trae zona horaria
+     * Da formato a una fecha ISO 8601. Si trae zona horaria, la convierte a {@code zona}.
      *
      * <p>Requisitos: RF-32.</p>
      * @param texto fecha en texto; puede ser nulo
@@ -95,8 +95,12 @@ public final class FormateadorTexto {
         if (texto == null || texto.isBlank()) {
             return SIN_DATO;
         }
+        // El regex sustituye solo el primer espacio entre la fecha (YYYY-MM-DD) y la hora por 'T'
+        // para aceptar tanto formato SQL/BD ("2026-11-12 09:30:00") como ISO-8601 ("2026-11-12T09:30:00").
         String limpio = texto.trim().replaceFirst("^(\\d{4}-\\d{2}-\\d{2}) (\\d)", "$1T$2");
         try {
+            // parseBest intenta primero OffsetDateTime (si la cadena incluye desplazamiento/zona horaria)
+            // y, si no lo trae, hace fallback a LocalDateTime en una sola pasada de análisis.
             TemporalAccessor fecha = DateTimeFormatter.ISO_DATE_TIME.parseBest(limpio, OffsetDateTime::from, LocalDateTime::from);
             if (fecha instanceof OffsetDateTime conZona) {
                 return conZona.atZoneSameInstant(zona).format(FECHA_HORA);
@@ -117,6 +121,14 @@ public final class FormateadorTexto {
         return precio == null ? SIN_DATO : NumberFormat.getCurrencyInstance(LOCALE_MX).format(precio);
     }
 
+    /**
+     * Intenta interpretar una cadena como fecha sin hora ({@code yyyy-MM-dd}) y formatearla como
+     * {@code dd/MM/yyyy}; si falla, devuelve el texto original sin modificar.
+     *
+     * @param limpio   texto recortado y preprocesado
+     * @param original texto original recibido como respaldo
+     * @return fecha formateada como {@code dd/MM/yyyy} o {@code original} si no es una fecha válida
+     */
     private static String formatearSoloFecha(String limpio, String original) {
         try {
             return LocalDate.parse(limpio).format(SOLO_FECHA);

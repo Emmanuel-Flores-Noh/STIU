@@ -18,6 +18,9 @@ public class PrecioHistorialDTO {
     @SerializedName("historial")
     private List<PrecioDTO> historialPrecios;
 
+    /**
+     * Crea un DTO del historial de precios sin parametros
+     */
     public PrecioHistorialDTO(){};
 
     /**

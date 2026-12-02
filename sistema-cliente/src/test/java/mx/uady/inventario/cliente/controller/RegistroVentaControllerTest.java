@@ -13,15 +13,18 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Suite de pruebas unitarias para {@link RegistroVentaController}.
- * Valida la orquestación de la carga de listas (RF-25, RF-30), validación de venta completa (RF-31), * registro de ventas exitoso (RF-32), rechazo sin reintento (RF-33) y manejo de reintentos (RF-38). */class RegistroVentaControllerTest {
+ * Valida la orquestación de la carga de listas (RF-25, RF-30), validación de venta completa (RF-31), * registro de ventas exitoso (RF-32), rechazo sin reintento (RF-33) y manejo de reintentos (RF-38). */
+class RegistroVentaControllerTest {
 
     private VistaFalsa vista;
     private ServicioFalso servicio;
@@ -182,5 +185,62 @@ import static org.junit.jupiter.api.Assertions.*;
         assertTrue(vista.eventos.stream().anyMatch(e -> e.startsWith("reintentar:")),
                 "Fallo de red en venta debe ofrecer diálogo interactivo de reintento (RF-38)");
         assertNotNull(vista.reintentoOfrecido);
+    }
+
+    @Test
+    @Tag("RF-33")
+    @DisplayName("RF-33 · Caso Error: Rechazo recibido como ComunicacionException.servidor (ruta real de ClienteTCP) no ofrece reintento")
+    void registrarVenta_CasoError_RechazoServidorViaComunicacionExceptionSinReintento() {
+        servicio.falloVenta = ComunicacionException.servidor(
+                CodigoError.PARAMETROS_INVALIDOS, "La mercancía ya fue vendida");
+
+        controlador.registrarVenta(LAPTOP, TIENDA, USUARIO);
+
+        assertTrue(vista.eventos.contains("error"));
+        assertFalse(vista.eventos.stream().anyMatch(e -> e.startsWith("reintentar:")),
+                "No debe ofrecerse reintento ante un rechazo de negocio (RF-33)");
+        assertTrue(vista.mensajes.stream().anyMatch(m -> m.contains("ya fue vendida")));
+    }
+
+    @Test
+    @Tag("RF-32")
+    @Tag("RNF-21")
+    @DisplayName("RNF-21 · Caso Límite: Doble clic rápido envía una sola solicitud de venta (bandera ventaEnCurso)")
+    void registrarVenta_CasoLimite_DobleClicEnviaUnaSolaSolicitud() throws Exception {
+        AtomicInteger envios = new AtomicInteger();
+        List<Runnable> terminaciones = new ArrayList<>();
+        EjecutorAsincrono ejecutorDiferido = new EjecutorAsincrono() {
+            @Override
+            public <T> void ejecutar(Callable<T> trabajo, Consumer<T> alTerminar, Consumer<Throwable> alFallar) {
+                // Contar únicamente los envíos originados por registrarVenta
+                boolean esVenta = java.util.Arrays.stream(Thread.currentThread().getStackTrace())
+                        .anyMatch(el -> el.getMethodName().equals("registrarVenta"));
+                if (esVenta) {
+                    envios.incrementAndGet();
+                }
+
+                terminaciones.add(() -> {
+                    try {
+                        alTerminar.accept(trabajo.call());
+                    } catch (Throwable t) {
+                        alFallar.accept(t);
+                    }
+                });
+            }
+        };
+        RegistroVentaController controladorDiferido =
+                new RegistroVentaController(vista, servicio, ejecutorDiferido);
+
+        controladorDiferido.registrarVenta(LAPTOP, TIENDA, USUARIO);
+        controladorDiferido.registrarVenta(LAPTOP, TIENDA, USUARIO); // segundo clic con la primera en vuelo
+
+        assertEquals(1, envios.get(), "El segundo clic no debe lanzar otra operación de venta");
+
+        terminaciones.get(0).run(); // termina la primera venta y libera la bandera
+
+        assertEquals(1, servicio.ventas.get(), "Solo debe registrarse una venta");
+
+        controladorDiferido.registrarVenta(LAPTOP, TIENDA, USUARIO);
+        assertEquals(2, envios.get(), "Terminada la venta, la bandera se libera y se permite otra operación");
     }
 }

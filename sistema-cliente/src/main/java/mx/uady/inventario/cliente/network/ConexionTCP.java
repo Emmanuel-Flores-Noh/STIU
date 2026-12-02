@@ -43,20 +43,24 @@ public class ConexionTCP {
 
     /**
      * Envía una línea y espera la línea de respuesta.
-     *
+     * Plazo único calculado con System.nanoTime() (reloj monotónico, inmune a ajustes del reloj del sistema)
      * <p>Requisitos: RF-39, RF-40, RF-37.</p>
      * @param linea texto a enviar (sin salto de línea)
      * @return línea recibida, sin salto de línea
      * @throws ComunicacionException si no hay conexión, se agota el tiempo o se cierra la conexión
      */
     public String intercambiar(String linea) throws ComunicacionException {
+        // cubre toda la operación y lo consumido al conectar se descuenta del tiempo restante de lectura
         long limite = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(timeoutMs);
+        // se abre un socket nuevo por cada solicitud (try-with-resources) y no se realizan reintentos.
         try (Socket socket = new Socket()) {
             conectar(socket);
             socket.setSoTimeout(milisRestantes(limite));
             enviar(socket, linea);
             return recibir(socket);
         } catch (ComunicacionException e) {
+            // primero para propagar tal cual las ComunicacionException ya clasificadas
+            // (p. ej. tiempo agotado en milisRestantes o conexión cerrada en recibir) sin reclasificarlas.
             throw e;
         } catch (SocketTimeoutException e) {
             throw new ComunicacionException(ComunicacionError.TIEMPO_AGOTADO,
@@ -133,8 +137,12 @@ public class ConexionTCP {
     private int milisRestantes(long limiteNanos) throws ComunicacionException {
         long restante = TimeUnit.NANOSECONDS.toMillis(limiteNanos - System.nanoTime());
         if (restante <= 0) {
+            /*
+                Aunque el mensaje mencione 'al contectar' este se invoca despues de contectar, cuando el tiempo transcurrido en la conexion
+                ya paso del tiempo de espera
+             */
             throw new ComunicacionException(ComunicacionError.TIEMPO_AGOTADO,
-                                            "Se agotó el tiempo (" + timeoutMs + " ms) al conectar con el Broker.", null);
+                    "Se agotó el tiempo (" + timeoutMs + " ms) al conectar con el Broker.", null);
         }
         return (int) Math.min(restante, Integer.MAX_VALUE);
     }

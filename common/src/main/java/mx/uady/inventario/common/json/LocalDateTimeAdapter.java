@@ -8,6 +8,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 
 /**
  * Adaptador Gson para java.time.LocalDateTime (formato ISO-8601).
@@ -20,6 +21,11 @@ public class LocalDateTimeAdapter extends TypeAdapter<LocalDateTime> {
 
     /** Formato ISO-8601 sin zona horaria, p. ej. {@code 2026-11-12T09:30:00}. */
     public static final DateTimeFormatter FORMATO_ISO = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
+
+    /** Crea el adaptador con el formato ISO-8601 predeterminado. */
+    public LocalDateTimeAdapter(){
+
+    }
 
     /**
      * Convierte una fecha y hora al formato ISO-8601 del contrato. Los segundos siempre se incluyen.
@@ -36,7 +42,7 @@ public class LocalDateTimeAdapter extends TypeAdapter<LocalDateTime> {
      *
      * @param texto fecha y hora en formato ISO-8601
      * @return la fecha y hora
-     * @throws java.time.format.DateTimeParseException si el texto no tiene el formato esperado
+     * @throws DateTimeParseException si el texto no tiene el formato esperado
      */
     public static LocalDateTime parsear(String texto) {
         return LocalDateTime.parse(texto, FORMATO_ISO);
@@ -46,7 +52,7 @@ public class LocalDateTimeAdapter extends TypeAdapter<LocalDateTime> {
      * Escribir un LocalDateTime al formato ISO-8601
      * @param out El json de salida
      * @param value the Java object to write. May be null.
-     * @throws IOException
+     * @throws IOException si ocurre un error al escribir en el flujo JSON
      */
     @Override
     public void write(JsonWriter out, LocalDateTime value) throws IOException {
@@ -61,7 +67,7 @@ public class LocalDateTimeAdapter extends TypeAdapter<LocalDateTime> {
      * Leer una fecha en formato ISO-8601 y transformarla en un LocalDateTime
      * @param in El JSON que se lee
      * @return La fecha transformada
-     * @throws IOException
+     * @throws DateTimeParseException si el texto leído no cumple con {@link #FORMATO_ISO}
      */
     @Override
     public LocalDateTime read(JsonReader in) throws IOException {

@@ -86,22 +86,47 @@ public class Solicitud {
         return new Solicitud(idSolicitud, nombreServicio, nombreOperacion, parametros, fecha);
     }
 
+    /**
+     * Obtiene el identificador de la solicitud.
+     *
+     * @return el ID de la solicitud
+     */
     public String getIdSolicitud() {
         return idSolicitud;
     }
 
+    /**
+     * Obtiene el nombre del servicio en la solicitud.
+     *
+     * @return el nombre del servicio
+     */
     public String getNombreServicio() {
         return nombreServicio;
     }
 
+    /**
+     * Obtiene el nombre de la operación solicitada.
+     *
+     * @return el nombre de la operación
+     */
     public String getNombreOperacion() {
         return nombreOperacion;
     }
 
+    /**
+     * Obtiene los parámetros de la solicitud en formato JSON.
+     *
+     * @return el {@link JsonObject} con los parámetros de la solicitud, o {@code null} si no tiene
+     */
     public JsonObject getParametros() {
         return parametros;
     }
 
+    /**
+     * Obtiene la fecha y hora en que se creó la solicitud.
+     *
+     * @return la fecha y hora de generación
+     */
     public LocalDateTime getFechaHora() {
         return fechaHora;
     }
