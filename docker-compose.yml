@@ -56,6 +56,11 @@ services:
       timeout: 3s
       retries: 10
       start_period: 5s
+    # Orden de arranque (RNF-35): MariaDB, el Broker y, por ultimo, el Sistema 1.
+    # El Broker no usa la base de datos; solo espera a que este lista para respetar el orden.
+    depends_on:
+      mariadb:
+        condition: service_healthy
     networks:
       - uady-net
 
@@ -106,6 +111,7 @@ services:
     environment:
       BROKER_HOST: ${BROKER_HOST:-broker}
       BROKER_PORT: ${BROKER_PORT:-5000}
+      CLIENT_TIMEOUT_MS: ${CLIENT_TIMEOUT_MS:-22000}
       DISPLAY: ${DISPLAY:-:0}
       TZ: ${TZ:-America/Merida}
     volumes:

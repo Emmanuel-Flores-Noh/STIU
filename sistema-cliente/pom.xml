@@ -47,6 +47,14 @@
             <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
+
+        <!-- Solo pruebas: levanta MariaDB, el Broker y el Sistema 1 reales con docker compose
+             para las pruebas de todo el sistema (perfil docker) -->
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>

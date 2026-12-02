@@ -8,8 +8,14 @@ import mx.uady.inventario.common.contrato.Respuesta;
 import mx.uady.inventario.common.contrato.Solicitud;
 import mx.uady.inventario.common.error.CodigoError;
 
+import com.google.gson.JsonParseException;
+
 import java.io.IOException;
+import java.net.ConnectException;
+import java.net.NoRouteToHostException;
+import java.net.SocketException;
 import java.net.SocketTimeoutException;
+import java.net.UnknownHostException;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -194,6 +200,40 @@ public class Enrutador {
         if (error instanceof SocketTimeoutException) {
             return "Tiempo de espera agotado al contactar al proveedor";
         }
-        return "Error de comunicacion con el proveedor: " + error.getMessage();
+        return "Error de comunicacion con el proveedor: " + detalleDe(error);
+    }
+
+    /**
+     * Detalle en español de un fallo de comunicacion (RNF-37).
+     *
+     * <p>Las excepciones de red de la JDK traen su mensaje en ingles (por ejemplo
+     * "Connection refused"), que llegaria a la bitacora y, a traves de la respuesta,
+     * a la interfaz del Sistema 2. Por eso se traducen por tipo; solo se conserva el
+     * mensaje de las {@link IOException} propias de {@link ConectorProveedor}, que ya
+     * esta en español.</p>
+     *
+     * @param error el fallo de un intento
+     * @return el detalle del fallo en español
+     */
+    private static String detalleDe(Exception error) {
+        if (error instanceof ConnectException) {
+            return "el proveedor rechazo la conexion";
+        }
+        if (error instanceof NoRouteToHostException) {
+            return "no hay ruta hacia el host del proveedor";
+        }
+        if (error instanceof UnknownHostException) {
+            return "no se encontro el host del proveedor";
+        }
+        if (error instanceof SocketException) {
+            return "la conexion con el proveedor se interrumpio";
+        }
+        if (error instanceof JsonParseException) {
+            return "la respuesta del proveedor no es JSON valido";
+        }
+        if (error.getClass() == IOException.class && error.getMessage() != null) {
+            return error.getMessage();
+        }
+        return "fallo inesperado al contactar al proveedor";
     }
 }
