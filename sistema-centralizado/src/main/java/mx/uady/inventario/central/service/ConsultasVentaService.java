@@ -13,13 +13,25 @@ import mx.uady.inventario.common.modelo.Usuario;
  */
 public interface ConsultasVentaService {
 
-    /** Ventas con producto, tienda y usuario, de la más reciente a la más antigua. */
+    /**
+     * Ventas con producto, tienda y usuario, de la más reciente a la más antigua.
+     *
+     * @return historial de ventas; lista vacía si no hay ventas
+     */
     List<VentaHistorial> listarHistorial();
 
-    /** Tiendas ordenadas por nombre. */
+    /**
+     * Tiendas ordenadas por nombre.
+     *
+     * @return catálogo de tiendas cargado en la base de datos
+     */
     List<TiendaAlmacen> listarTiendas();
 
-    /** Usuarios ordenados por nombre. */
+    /**
+     * Usuarios ordenados por nombre.
+     *
+     * @return catálogo de usuarios cargado en la base de datos
+     */
     List<Usuario> listarUsuarios();
 
     /** Nombre del rol (tabla {@code roles}) de los usuarios que operan el Sistema 2. */
@@ -38,7 +50,12 @@ public interface ConsultasVentaService {
         throw new UnsupportedOperationException("Consulta de usuarios proveedores no disponible");
     }
 
-    /** Nombre para mostrar: nombres y apellidos sin espacios de más. */
+    /**
+     * Nombre para mostrar: nombres y apellidos sin espacios de más.
+     *
+     * @param usuario usuario del catálogo; los apellidos vacíos o nulos se omiten
+     * @return nombres seguidos de los apellidos presentes
+     */
     static String nombreCompleto(Usuario usuario) {
         StringBuilder nombre = new StringBuilder(usuario.nombres());
         for (String apellido : new String[] {usuario.apellidoPaterno(), usuario.apellidoMaterno()}) {

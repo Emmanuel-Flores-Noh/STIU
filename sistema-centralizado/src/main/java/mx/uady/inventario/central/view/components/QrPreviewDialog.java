@@ -23,6 +23,8 @@ import java.nio.file.Path;
 
 /**
  * Diálogo modal reutilizable para visualizar y guardar un código QR.
+ *
+ * @serial exclude Componente de Swing que no se serializa.
  */
 public class QrPreviewDialog extends JDialog {
 

@@ -25,6 +25,12 @@ public final class ProductoController {
     private boolean recargaPendiente;
     private Integer idASeleccionar;
 
+    /**
+     * Conecta la pantalla de Productos con su servicio.
+     *
+     * @param servicio servicio de productos
+     * @param vista    panel de Productos cuyas acciones atiende el controlador
+     */
     public ProductoController(ProductoService servicio, ProductosPanel vista) {
         this.servicio = Objects.requireNonNull(servicio, "servicio");
         this.vista = Objects.requireNonNull(vista, "vista");
@@ -34,7 +40,11 @@ public final class ProductoController {
         vista.alActualizar(this::cargar);
     }
 
-    /** Se invoca tras crear o editar un producto (p. ej. para refrescar la pantalla de mercancía). */
+    /**
+     * Se invoca tras crear o editar un producto (p. ej. para refrescar la pantalla de mercancía).
+     *
+     * @param accion acción que se ejecuta en el hilo de Swing después de cada guardado
+     */
     public void setAlCambiarProductos(Runnable accion) {
         this.alCambiarProductos = Objects.requireNonNull(accion, "accion");
     }

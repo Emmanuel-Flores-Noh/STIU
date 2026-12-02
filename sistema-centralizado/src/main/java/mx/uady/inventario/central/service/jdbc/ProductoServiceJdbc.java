@@ -20,11 +20,22 @@ public final class ProductoServiceJdbc implements ProductoService {
     private final ProductoRepository productos;
     private final HistorialPrecioRepository historial;
 
+    /**
+     * Crea el servicio sobre MariaDB con los repositorios reales.
+     *
+     * @param conexiones proveedor de conexiones a la base de datos
+     */
     public ProductoServiceJdbc(ProveedorConexion conexiones) {
         this(conexiones, new ProductoRepository(), new HistorialPrecioRepository());
     }
 
-    /** Permite sustituir los repositorios en pruebas (p. ej. para forzar un fallo a mitad de la transacción). */
+    /**
+     * Permite sustituir los repositorios en pruebas (p. ej. para forzar un fallo a mitad de la transacción).
+     *
+     * @param conexiones proveedor de conexiones a la base de datos
+     * @param productos  repositorio de la tabla {@code productos}
+     * @param historial  repositorio de la tabla {@code historial_precio}
+     */
     public ProductoServiceJdbc(ProveedorConexion conexiones, ProductoRepository productos,
             HistorialPrecioRepository historial) {
         this.transacciones = new Transacciones(conexiones);

@@ -1,0 +1,52 @@
+# Pila mínima para la prueba RNF-36 (QrStoragePersistenciaDockerTest).
+#
+# Reproduce los servicios mariadb y sistema-centralizado de docker-compose.yml con la
+# misma imagen, el mismo script de inicialización y el mismo volumen qr_storage, pero
+# sin container_name ni puertos fijos del host: así Testcontainers puede levantarla con
+# un nombre de proyecto aleatorio sin chocar con la pila local del desarrollador.
+# Las contraseñas las genera la prueba en cada ejecución; no se escriben aquí (RNF-27).
+# Las rutas relativas parten de esta carpeta (sistema-centralizado/src/test/resources/docker).
+services:
+  mariadb:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?la prueba define DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: almacenes_uady
+      MARIADB_USER: uady_user
+      MARIADB_PASSWORD: ${DB_PASSWORD:?la prueba define DB_PASSWORD}
+      TZ: America/Merida
+    volumes:
+      - ../../../../../docker/mariadb/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -uroot -p\"$${MARIADB_ROOT_PASSWORD}\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  sistema-centralizado:
+    build:
+      context: ../../../../..
+      dockerfile: sistema-centralizado/Dockerfile
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: 3306
+      DB_NAME: almacenes_uady
+      DB_USER: uady_user
+      DB_PASSWORD: ${DB_PASSWORD:?la prueba define DB_PASSWORD}
+      # Sin broker en esta pila: un solo intento de registro y el servicio sigue escuchando (RF-16).
+      BROKER_HOST: broker-inexistente
+      BROKER_PORT: 5000
+      REGISTRO_INTENTOS: 1
+      REGISTRO_ESPERA_MS: 100
+      SERVICE_PORT: 6000
+      QR_DIR: /app/storage/qr
+      TZ: America/Merida
+    volumes:
+      - qr_storage:/app/storage/qr
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+volumes:
+  qr_storage:

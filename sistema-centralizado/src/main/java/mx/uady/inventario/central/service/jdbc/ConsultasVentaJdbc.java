@@ -17,6 +17,11 @@ public final class ConsultasVentaJdbc implements ConsultasVentaService {
     private final VentaRepository ventas;
     private final CatalogoRepository catalogo = new CatalogoRepository();
 
+    /**
+     * Crea el servicio sobre MariaDB.
+     *
+     * @param conexiones proveedor de conexiones a la base de datos
+     */
     public ConsultasVentaJdbc(ProveedorConexion conexiones) {
         this.transacciones = new Transacciones(conexiones);
         this.ventas = new VentaRepository(conexiones);
