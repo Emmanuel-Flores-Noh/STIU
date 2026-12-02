@@ -152,10 +152,8 @@ public final class TraductorErrores {
      * @return línea con el detalle precedida de salto de línea, o cadena vacía si no hay texto útil
      */
     private static String detalle(String mensaje) {
-        // El nombre esMensajeVacio tiene el sentido invertido respecto a su valor;
-        // es true cuando el mensaje SÍ existe (no es null ni está en blanco).
-        boolean esMensajeVacio = mensaje != null && !mensaje.isBlank();
-        return esMensajeVacio ? "\nDetalle: " + mensaje : "";
+        boolean hayMensaje = mensaje != null && !mensaje.isBlank();
+        return hayMensaje ? "\nDetalle: " + mensaje : "";
     }
 
     /**
