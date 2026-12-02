@@ -15,8 +15,16 @@ Facultad de matemáticas
     <br>
     Mtro. Daniel Fernando Bass Colonia
     <br>
-    Implementacion Broker
+    Proyecto final · Entrega 3
 </h2>
+
+<h3 style="text-align: center;">
+    Matriz de trazabilidad y Plan de pruebas de caja negra
+    <br>
+    Sistema de Trazabilidad e Inventarios UADY (STIU)
+</h3>
+
+<p style="text-align: center;"><strong>Equipo 2</strong><br>Fecha de entrega: 3 de diciembre de 2026</p>
 
 Alumnos:
 

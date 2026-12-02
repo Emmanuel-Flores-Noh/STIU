@@ -136,4 +136,4 @@ Dentro de cada módulo el código se separa en los paquetes `network`, `service`
 - [Documentación inicial](docs/01_documentacion_inicial/): requisitos, casos de uso, base de datos y contrato de interacciones.
 - [Entrega de arquitectura](docs/02_entrega_arquitectura/): diagramas de componentes, de secuencia y de despliegue.
 - [Entrega de construcción](docs/03_entrega_construccion/): propuesta, ERS y diagramas de clases.
-- [Entrega final](docs/04_entrega_final/): planes de pruebas de caja negra (CP-01 a CP-119) y manuales.
+- [Entrega final](docs/04_entrega_final/): planes de pruebas de caja negra (CP-01 a CP-127) y manuales.
