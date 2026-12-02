@@ -1,3 +1,21 @@
+<style>
+@page { size: letter landscape; margin: 0.6in; }
+table { width: 100%; margin-left: 0; table-layout: auto; font-size: 8.5pt; line-height: 1.35; }
+th, td { padding: 4pt 5pt; }
+td code, th code { font-size: 7.5pt; padding: 1px 2px; overflow-wrap: anywhere; }
+tr { page-break-inside: avoid; }
+/* Tablas de casos de prueba (9 columnas): ancho de cada columna */
+th:nth-child(1):nth-last-child(9) { width: 5%; }
+th:nth-child(2):nth-last-child(8) { width: 6%; }
+th:nth-child(3):nth-last-child(7) { width: 11%; }
+th:nth-child(4):nth-last-child(6) { width: 19%; }
+th:nth-child(5):nth-last-child(5) { width: 19%; }
+th:nth-child(6):nth-last-child(4) { width: 19%; }
+th:nth-child(7):nth-last-child(3) { width: 6%; }
+th:nth-child(8):nth-last-child(2) { width: 8%; }
+th:nth-child(9):nth-last-child(1) { width: 7%; }
+</style>
+
 # Matriz de trazabilidad
 
 Relaciona cada requisito del ERS (RF-01 a RF-58 y RNF-01 a RNF-37) con las clases y los métodos
