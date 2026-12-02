@@ -45,7 +45,7 @@ class BrokerRendimientoTest {
 
     private static final int SOLICITUDES = 1000;
     private static final int CLIENTES_CONCURRENTES = 20;
-    private static final int CALENTAMIENTO = 50;
+    private static final int CALENTAMIENTO = 150;
 
     private static JsonArray catalogoTiendasEjemplo() {
         JsonArray tiendas = new JsonArray();
