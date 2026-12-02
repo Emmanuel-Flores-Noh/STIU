@@ -60,7 +60,9 @@ java -jar sistema-cliente/target/sistema-cliente.jar
 
 También puede correr en Docker con `docker compose --profile client up --build` si tienes un servidor X11.
 
-**Desde el IDE:** usa las configuraciones de [.run/](.run/) con JDK 21. Levanta solo la base con `docker compose up -d mariadb` y, como los servicios corren fuera de Docker, cambia en `.env` `DB_HOST`, `BROKER_HOST` y `SERVICE_HOST` a `localhost`, y define `QR_DIR=storage/qr`.
+**Desde el IDE:** usa las configuraciones de [.run/](.run/) con JDK 21. Levanta solo la base con `docker compose up -d mariadb` y, como los servicios corren fuera de Docker, cambia en `.env` `DB_HOST`, `BROKER_HOST` y `SERVICE_HOST` a `localhost`, y define `QR_DIR=storage/qr`. El Sistema 1 lee `.env` desde su configuración de ejecución; si lo lanzas con `java -jar`, exporta antes `DB_HOST`, `DB_USER` y `DB_PASSWORD`.
+
+**Orden de arranque:** `docker compose up` inicia MariaDB, espera a que esté lista, inicia el Broker y por último el Sistema 1, que se registra en el Broker al arrancar. El Sistema 2 se abre cuando la pila ya está arriba; si el Sistema 1 aún no se registra, muestra un aviso con la opción de reintentar.
 
 Todas las variables (puertos, timeouts, reintentos, zona horaria) están explicadas en [.env.example](.env.example).
 
@@ -77,7 +79,29 @@ docker compose up -d mariadb
 DB_HOST=localhost DB_PASSWORD=<tu contraseña> mvn -Pintegracion test
 ```
 
-El nombre de cada prueba empieza con el requisito del ERS que cubre, por ejemplo `RF-07`.
+Las pruebas que levantan la pila completa con Docker (MariaDB, Broker y Sistema 1 reales) están marcadas con `@Tag("docker")` y se ejecutan con el perfil `docker`. No usan tu `.env` ni los puertos del host, así que pueden correr con tu pila local encendida:
+
+```bash
+mvn install -DskipTests
+mvn -Pdocker test
+```
+
+La primera ejecución construye las imágenes y tarda unos minutos.
+
+El nombre de cada prueba empieza con el requisito del ERS que cubre, por ejemplo `RF-07`. Los planes de pruebas de caja negra de la entrega final, con el caso `CP-xx` que ejecuta cada prueba, están en [docs/04_entrega_final/](docs/04_entrega_final/).
+
+## Documentación Javadoc
+
+El Javadoc HTML de los cuatro módulos se genera con un solo comando (common debe estar instalado antes):
+
+```bash
+mvn install -DskipTests
+mvn site site:stage -DskipTests
+```
+
+Abre `target/staging/index.html`. El Javadoc conjunto de los cuatro módulos queda en `target/staging/apidocs/` y el de cada módulo en `target/staging/<módulo>/apidocs/`. Para revisar las advertencias de un solo módulo: `mvn -pl broker javadoc:javadoc`.
+
+El mismo sitio se publica en [GitHub Pages](https://emmanuel-flores-noh.github.io/STIU/) en cada push a `main`.
 
 ## Estructura
 
@@ -87,6 +111,7 @@ broker/                 Registro de servicios, enrutamiento y reintentos
 sistema-centralizado/   Sistema 1: servidor TCP, lógica de negocio, QR, JDBC e interfaz
 sistema-cliente/        Sistema 2: cliente TCP e interfaz
 docker/mariadb/init/    Esquema y datos iniciales de la base de datos
+docker/mariadb/pruebas/ Datos de carga (1,000 unidades) que se cargan a mano para las pruebas del Sistema 2
 docs/                   Documentación por etapa
 .github/workflows/      CI: validación de commits y publicación del Javadoc
 ```
@@ -111,3 +136,4 @@ Dentro de cada módulo el código se separa en los paquetes `network`, `service`
 - [Documentación inicial](docs/01_documentacion_inicial/): requisitos, casos de uso, base de datos y contrato de interacciones.
 - [Entrega de arquitectura](docs/02_entrega_arquitectura/): diagramas de componentes, de secuencia y de despliegue.
 - [Entrega de construcción](docs/03_entrega_construccion/): propuesta, ERS y diagramas de clases.
+- [Entrega final](docs/04_entrega_final/): planes de pruebas de caja negra (CP-01 a CP-119) y manuales.
