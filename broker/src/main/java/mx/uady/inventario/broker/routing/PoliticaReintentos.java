@@ -85,6 +85,7 @@ public class PoliticaReintentos {
         int intentosTotales = intentosTotales();
         Exception ultimoError = null;
 
+        // Ejecuta el intento inicial mas los reintentos configurados, conservando el ultimo fallo.
         for (int numero = 1; numero <= intentosTotales; numero++) {
             try {
                 return intento.ejecutar();
@@ -93,6 +94,7 @@ public class PoliticaReintentos {
             }
             observador.alFallar(numero, intentosTotales, ultimoError);
 
+            // Solo se espera si quedan intentos y el hilo no fue interrumpido (p. ej. durante el apagado).
             if (numero < intentosTotales && !esperarAntesDelSiguienteIntento()) {
                 break;
             }

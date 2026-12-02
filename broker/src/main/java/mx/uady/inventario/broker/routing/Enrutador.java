@@ -149,6 +149,7 @@ public class Enrutador {
             return Respuesta.error(solicitud.getIdSolicitud(), CodigoError.SERVICIO_DESCONOCIDO,
                     "Servicio desconocido: " + solicitud.getNombreServicio());
         }
+        // Cortocircuito: si el proveedor esta en enfriamiento, se rechaza sin abrir socket (RF-52).
         if (!registro.estaDisponible(solicitud.getNombreServicio())) {
             return Respuesta.error(solicitud.getIdSolicitud(), CodigoError.PROVEEDOR_NO_REGISTRADO,
                     "Proveedor no disponible: " + solicitud.getNombreServicio());
@@ -160,10 +161,12 @@ public class Enrutador {
             Respuesta respuesta = politica.ejecutar(() -> conector.enviar(solicitud, proveedor),
                     (intento, intentosTotales, error) -> bitacora.registrarIntentoFallido(solicitud, proveedor,
                             intento, intentosTotales, codigoDe(error), mensajeDe(error)));
-            // La comunicacion funciono aunque el proveedor haya respondido con error.
+            // La comunicacion funciono aunque el proveedor haya respondido con un error de negocio;
+            // por eso no se reintenta y se reinicia el contador de fallos.
             registro.marcarExito(servicio);
             return respuesta;
         } catch (IOException | RuntimeException e) {
+            // Se compara el estado antes y despues para anotar la transicion a NO DISPONIBLE una sola vez.
             boolean disponibleAntes = registro.estaDisponible(servicio);
             registro.marcarFallo(servicio);
             if (disponibleAntes && !registro.estaDisponible(servicio)) {
