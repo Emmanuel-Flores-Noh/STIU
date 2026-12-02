@@ -36,22 +36,22 @@ que lo implementan y con los casos de prueba que lo verifican.
 
 | Requisito | Clase(s) | Método(s) o archivo | Casos de prueba | Estado |
 |---|---|---|---|---|
-| RF-25 | | | | |
-| RF-26 | | | | |
-| RF-27 | | | | |
-| RF-28 | | | | |
-| RF-29 | | | | |
-| RF-30 | | | | |
-| RF-31 | | | | |
-| RF-32 | | | | |
-| RF-33 | | | | |
-| RF-34 | | | | |
-| RF-35 | | | | |
-| RF-36 | | | | |
-| RF-37 | | | | |
-| RF-38 | | | | |
-| RF-39 | | | | |
-| RF-40 | | | | |
+| RF-25 | RegistroVentaController, VentaService, EjecutorAsincrono, RegistroVentaFrame | `RegistroVentaController.cargarListas`, `VentaService.cargarCatalogos`, `EjecutorAsincrono.ejecutar`, `RegistroVentaFrame.mostrarIndicadorCarga` | CP-40, CP-41, CP-42 | Cumplido |
+| RF-26 | MercanciaTabla, Modelo, VentaService, FormateadorTexto | `MercanciaTabla.reemplazarUnidades`, `Modelo.reemplazar`, `VentaService.listarInventarioDisponible`, `FormateadorTexto.esEnAlmacen` | CP-43 | Cumplido |
+| RF-27 | MercanciaFiltro, FormateadorTexto | `MercanciaFiltro.crearFiltro`, `FormateadorTexto.normalizar` | CP-44, CP-45, CP-46 | Cumplido |
+| RF-28 | VentaFormulario, TiendaDTO, VentaService | `VentaFormulario.actualizarCatalogos`, `TiendaDTO.toString`, `VentaService.listarTiendas` | CP-43 | Cumplido |
+| RF-29 | VentaFormulario, UsuarioDTO, VentaService | `VentaFormulario.actualizarCatalogos`, `UsuarioDTO.toString`, `VentaService.listarUsuarios` | CP-43 | Cumplido |
+| RF-30 | RegistroVentaFrame, RegistroVentaController | `RegistroVentaController.cargarListas`, `RegistroVentaFrame.mostrarIndicadorCarga` | CP-43 | Cumplido |
+| RF-31 | RegistroVentaController, RegistroVentaFrame, VentaFormulario | `RegistroVentaController.esVentaCompleta`, `RegistroVentaFrame.actualizarHabilitacion`, `VentaFormulario.setRegistrarHabilitado` | CP-47, CP-48, CP-49 | Cumplido |
+| RF-32 | RegistroVentaController, VentaService, RegistroVentaFrame, FormateadorTexto | `RegistroVentaController.registrarVenta`, `VentaService.registrarVenta`, `RegistroVentaFrame.mostrarMensajeExito`, `RegistroVentaFrame.limpiarFormulario`, `FormateadorTexto.fecha` | CP-50, CP-51 | Cumplido |
+| RF-33 | PresentadorErrores, TraductorErrores, OperacionDialog | `PresentadorErrores.informar`, `TraductorErrores.esReintentable`, `OperacionDialog.error` | CP-52, CP-61 | Cumplido |
+| RF-34 | ProductoController, VentaService, QrDTO, RegistroVentaFrame, QrPreviewDialog | `ProductoController.consultarQr`, `VentaService.obtenerQr`, `QrDTO.decodificarPng`, `RegistroVentaFrame.mostrarQr` | CP-53, CP-54 | Cumplido |
+| RF-35 | QrPreviewDialog | `QrPreviewDialog.guardarComoPng` | CP-55, CP-56, CP-57 | Cumplido |
+| RF-36 | ProductoController, VentaService, PrecioHistorialDTO, HistorialPrecioDialog, RegistroVentaFrame | `ProductoController.consultarHistorialPrecios`, `VentaService.obtenerHistorialPrecios`, `RegistroVentaFrame.mostrarHistorialPrecios` | CP-58 | Cumplido |
+| RF-37 | TraductorErrores, DescripcionError, PresentadorErrores | `TraductorErrores.describir`, `TraductorErrores.traducir`, `PresentadorErrores.informar` | CP-42, CP-52, CP-54, CP-69 | Cumplido |
+| RF-38 | PresentadorErrores, TraductorErrores, OperacionDialog, RegistroVentaFrame | `TraductorErrores.esReintentable`, `OperacionDialog.preguntarReintento`, `RegistroVentaFrame.mostrarDialogoReintentar` | CP-42, CP-59, CP-60, CP-61, CP-67 | Cumplido |
+| RF-39 | ClienteTCP, ConfiguracionNetwork | `ClienteTCP.enviarSolicitud`, `ClienteTCP.validarCorrelacion`, `ConfiguracionNetwork.desdeEntorno` | CP-40, CP-63, CP-69 | Cumplido |
+| RF-40 | ConexionTCP, ConfiguracionNetwork, Main | `ConexionTCP.intercambiar`, `ConfiguracionNetwork.desdeEntorno`, `ConfiguracionNetwork.timeoutInferiorAlRecomendado`, `Main.leerConfiguracionOSalir` | CP-62, CP-63, CP-64 | Cumplido |
 
 ## Broker
 
@@ -84,10 +84,10 @@ que lo implementan y con los casos de prueba que lo verifican.
 | RNF-02 | | | | |
 | RNF-03 | Enrutador, ConectorProveedor | `Enrutador.enrutar`, `ConectorProveedor.enviar` | CP-94 | Cumplido |
 | RNF-04 | Enrutador, ConectorProveedor | `Enrutador.enrutar`, `ConectorProveedor.enviar` | CP-95 | Cumplido |
-| RNF-05 | | | | |
-| RNF-06 | | | | |
-| RNF-07 | | | | |
-| RNF-08 | TareaAsync, UiLauncher | `TareaAsync.ejecutar`, `UiLauncher.iniciar` | CP-32 | |
+| RNF-05 | ConexionTCP, ConfiguracionNetwork (Sistema 2) | `ConexionTCP.intercambiar`, `ConfiguracionNetwork.desdeEntorno` | CP-62, CP-64 | Cumplido |
+| RNF-06 | RegistroVentaController, VentaService (Sistema 2) | `RegistroVentaController.cargarListas`, `VentaService.cargarCatalogos` | CP-65 | Cumplido |
+| RNF-07 | MercanciaFiltro, MercanciaTabla (Sistema 2) | `MercanciaFiltro.crearFiltro`, `MercanciaTabla.reemplazarUnidades` | CP-65 | Cumplido |
+| RNF-08 | TareaAsync, UiLauncher (Sistema 1); EjecutorAsincrono (Sistema 2) | `TareaAsync.ejecutar`, `UiLauncher.iniciar`, `EjecutorAsincrono.ejecutar` | CP-32, CP-66 | Cumplido |
 | RNF-09 | | | | |
 | RNF-10 | Paquetes `model`, `network`, `registry`, `routing` y `util` del Broker | Módulo `broker`; archivo `broker/pom.xml` | CP-96 | Cumplido |
 | RNF-11 | | | | |
@@ -100,19 +100,19 @@ que lo implementan y con los casos de prueba que lo verifican.
 | RNF-18 | ServidorServicio, DespachadorSolicitudes, Main | `Main.main`, `DespachadorSolicitudes.despachar` | CP-37 | Cumplido |
 | RNF-19 | Enrutador, AdministradorRegistro, RegistroServicios | `Enrutador.enrutar`, `AdministradorRegistro.atender`, `RegistroServicios.marcarFallo` | CP-97 | Cumplido |
 | RNF-20 | ManejadorConexion, JsonBroker | `ManejadorConexion.run`, `JsonBroker.deserializarSolicitud` | CP-98 | Cumplido |
-| RNF-21 | | | | |
+| RNF-21 | RegistroVentaController, PresentadorErrores (Sistema 2) | `RegistroVentaController.registrarVenta`, `PresentadorErrores.informar` | CP-51, CP-60, CP-67 | Cumplido |
 | RNF-22 | | | | |
-| RNF-23 | | | | |
+| RNF-23 | Paquete `view` del Sistema 2 | Paquete `mx.uady.inventario.cliente.view` | CP-68 | Cumplido |
 | RNF-24 | | | | |
 | RNF-25 | | | | |
 | RNF-26 | QrService, MercanciaServiceJdbc | `QrService.generarCodigoQR`, `MercanciaServiceJdbc.registrar` | CP-14 | Cumplido |
 | RNF-27 | ConfiguracionBD, ListarInventarioManejador, ObtenerQrManejador, DespachadorSolicitudes | `ConfiguracionBD.desdeEntorno`, `ListarInventarioManejador.ejecutar`, `ObtenerQrManejador.ejecutar`, `DespachadorSolicitudes.despachar` | CP-38 | Cumplido |
 | RNF-28 | ConectorProveedor, Enrutador | `ConectorProveedor.enviar`, `Enrutador.enrutar` | CP-99 | Cumplido |
-| RNF-29 | | | | |
+| RNF-29 | Módulo `sistema-cliente` | Archivo `sistema-cliente/pom.xml` | CP-68 | Cumplido |
 | RNF-30 | ProductoDialog, ProductoValidator, MercanciaPanel, RegistroMercanciaForm, Mensajes | `ProductoValidator.errores`, `MercanciaPanel.mostrarErrorSerie`, `Mensajes.mostrarError` | CP-03, CP-09, CP-10, CP-14 | Cumplido |
 | RNF-31 | BitacoraBroker | `BitacoraBroker.registrarSolicitud` | CP-99 | Cumplido |
-| RNF-32 | | | | |
-| RNF-33 | | | | |
+| RNF-32 | RegistroVentaFrame, VentaFormulario, MercanciaTabla (Sistema 2) | `RegistroVentaFrame.actualizarHabilitacion`, `VentaFormulario.setAlRegistrar`, `MercanciaTabla.setAlCambiarSeleccion` | CP-50 | Cumplido |
+| RNF-33 | TraductorErrores, PresentadorErrores, OperacionDialog (Sistema 2) | `TraductorErrores.traducir`, `PresentadorErrores.informar`, `OperacionDialog.error` | CP-42, CP-46, CP-52, CP-57, CP-64, CP-69 | Cumplido |
 | RNF-34 | ConexionBD | Archivo `docker/mariadb/init/02_seed.sql` | CP-33 | Cumplido |
 | RNF-35 | | | | |
 | RNF-36 | AppContext, QrService | `AppContext.directorioQr`; archivo `docker-compose.yml` (volumen `qr_storage`) | CP-39 | Cumplido |
