@@ -8,6 +8,7 @@ import mx.uady.inventario.common.error.CodigoError;
  */
 public class ErrorServicioException extends ComunicacionException {
 
+    /** Código de error devuelto por el servicio. */
     private final CodigoError codigoError;
 
     /**

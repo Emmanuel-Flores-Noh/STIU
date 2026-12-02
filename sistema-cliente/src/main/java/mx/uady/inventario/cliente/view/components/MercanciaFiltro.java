@@ -12,7 +12,6 @@ import javax.swing.table.TableRowSorter;
 
 /**
  * Filtro en tiempo real del inventario sin distinguir mayúsculas ni acentos.
- *
  */
 public class MercanciaFiltro {
 
@@ -48,6 +47,9 @@ public class MercanciaFiltro {
         });
     }
 
+    /**
+     * Reaplica o limpia el filtro de la tabla según el contenido actual del campo de búsqueda.
+     */
     private void actualizar() {
         String texto = campoBusqueda.getText();
         sorter.setRowFilter(texto.isBlank() ? null : crearFiltro(texto));
@@ -58,13 +60,15 @@ public class MercanciaFiltro {
      *
      * <p>Requisito: RF-27 (coincidencia parcial sin mayúsculas ni acentos en serie o producto).</p>
      * @param texto texto buscado; no debe estar vacío
-     * @return filtro que acepta las filas cuyo serie o producto contienen el texto
+     * @return filtro que acepta las filas cuya serie o producto contienen el texto
      */
     public static RowFilter<Modelo, Integer> crearFiltro(String texto) {
         String buscado = FormateadorTexto.normalizar(texto.trim());
         return new RowFilter<>() {
             @Override
             public boolean include(Entry<? extends Modelo, ? extends Integer> fila) {
+                // Normalización por fila al vuelo (RNF-07): evita duplicar columnas ocultas pre-normalizadas en el modelo
+                // y garantiza una búsqueda insensible a acentos y mayúsculas sobre los valores actuales de serie y producto en cada evaluación.
                 return FormateadorTexto.normalizar(fila.getStringValue(Modelo.COLUMNA_SERIE)).contains(buscado)
                         || FormateadorTexto.normalizar(fila.getStringValue(Modelo.COLUMNA_PRODUCTO)).contains(buscado);
             }

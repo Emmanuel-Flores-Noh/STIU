@@ -8,7 +8,9 @@ import mx.uady.inventario.common.error.CodigoError;
  */
 public class ComunicacionException extends Exception {
 
+    /** Clasificación del fallo de comunicación. */
     private final ComunicacionError tipo;
+    /** Código de error devuelto por el contrato, si aplica. */
     private final CodigoError codigoError;
 
     /**

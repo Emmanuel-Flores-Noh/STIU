@@ -23,9 +23,13 @@ import java.util.function.Function;
  */
 public class VentaFormulario extends JPanel {
 
+    /** Selector de tiendas destino. */
     private final JComboBox<TiendaDTO> comboTiendas = new JComboBox<>();
+    /** Selector de usuarios proveedores. */
     private final JComboBox<UsuarioDTO> comboUsuarios = new JComboBox<>();
+    /** Botón para registrar la venta de la unidad seleccionada. */
     private final JButton btnRegistrarVenta = new JButton("Registrar venta de unidad seleccionada");
+    /** Botón para consultar el historial de precios. */
     private final JButton btnHistorialPrecios = new JButton("Ver historial de precios");
 
     /**
@@ -161,6 +165,13 @@ public class VentaFormulario extends JPanel {
         comboUsuarios.setEnabled(habilitado);
     }
 
+    /**
+     * Reemplaza las operaciones del formulario con una nueva
+     * @param combo componente desplegable cuyas opciones se van a reemplazar
+     * @param opciones nueva lista de opciones a mostrar
+     * @param id función que obtiene el identificador único de cada opción
+     * @param <T> tipo de los elementos contenidos en el combo
+     */
     private static <T> void reemplazarOpciones(JComboBox<T> combo, List<T> opciones, Function<T, Object> id) {
         int indicePrevio = combo.getSelectedIndex();
         T previo = indicePrevio >= 0 ? combo.getItemAt(indicePrevio) : null;

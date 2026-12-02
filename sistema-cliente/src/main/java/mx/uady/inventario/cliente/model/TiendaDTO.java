@@ -10,10 +10,10 @@ public class TiendaDTO {
     private String direccion;
 
     /**
-     * Constructor
-     * @param idTienda Id
-     * @param nombre Nombre
-     * @param direccion Direccion
+     * Constructor para el DTO de la tienda
+     * @param idTienda id de la tienda
+     * @param nombre nombre de la tienda
+     * @param direccion direccion de la tienda
      */
     public TiendaDTO(Long idTienda, String nombre, String direccion) {
         this.idTienda = idTienda;
