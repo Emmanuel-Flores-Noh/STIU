@@ -15,6 +15,8 @@ public class HistorialPrecioRepository {
 
     private static final String INSERTAR =
             "INSERT INTO historial_precio (id_producto, precio_historico) VALUES (?, ?)";
+    // fecha_cambio tiene precisión de segundos; id_historial desempata dos cambios en el mismo segundo
+    // para conservar el orden en que ocurrieron (RF-05).
     private static final String LISTAR =
             "SELECT id_historial, id_producto, precio_historico, fecha_cambio FROM historial_precio "
                     + "WHERE id_producto = ? ORDER BY fecha_cambio, id_historial";

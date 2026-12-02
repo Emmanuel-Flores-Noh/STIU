@@ -19,6 +19,9 @@ import java.time.format.DateTimeParseException;
  */
 public class LocalDateTimeAdapter extends TypeAdapter<LocalDateTime> {
 
+    // Sin zona horaria a propósito: los tres componentes se ejecutan con la misma variable TZ
+    // (America/Merida por defecto), así que la hora viaja como hora local y se muestra sin convertir.
+    // Si un componente usara otra TZ, las horas se verían desfasadas.
     /** Formato ISO-8601 sin zona horaria, p. ej. {@code 2026-11-12T09:30:00}. */
     public static final DateTimeFormatter FORMATO_ISO = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
 
@@ -56,6 +59,8 @@ public class LocalDateTimeAdapter extends TypeAdapter<LocalDateTime> {
      */
     @Override
     public void write(JsonWriter out, LocalDateTime value) throws IOException {
+        // GsonFactory registra el adaptador sin nullSafe(), así que Gson le entrega los nulos y aquí
+        // se escriben como null de JSON en lugar de fallar al formatear.
         if (value == null) {
             out.nullValue();
         } else {
@@ -72,6 +77,7 @@ public class LocalDateTimeAdapter extends TypeAdapter<LocalDateTime> {
     @Override
     public LocalDateTime read(JsonReader in) throws IOException {
         if (in.peek() == JsonToken.NULL) {
+            // Hay que consumir el null para que el lector avance al siguiente campo.
             in.nextNull();
             return null;
         }

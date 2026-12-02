@@ -20,6 +20,8 @@ public class ProductoRepository {
 
     private static final String COLUMNAS = "p.id_producto, p.nombre, p.descripcion, p.precio_actual";
 
+    // LEFT JOIN conserva los productos sin unidades, y COUNT(m.numero_serie) cuenta solo filas con
+    // unidad, así que esos productos muestran 0 (COUNT(*) contaría 1 por la fila vacía del JOIN).
     private static final String LISTAR_CON_UNIDADES =
             "SELECT " + COLUMNAS + ", COUNT(m.numero_serie) AS unidades "
                     + "FROM productos p LEFT JOIN mercancia m ON m.id_producto = p.id_producto "
@@ -62,6 +64,8 @@ public class ProductoRepository {
      * @throws SQLException si la consulta falla
      */
     public Optional<Producto> buscar(Connection conexion, int idProducto, boolean bloquear) throws SQLException {
+        // Al editar se lee con bloqueo: así, si dos ediciones llegan a la vez, la segunda ve el precio
+        // que dejó la primera y el historial guarda el precio anterior correcto (RF-03).
         try (PreparedStatement sentencia = conexion.prepareStatement(bloquear ? BUSCAR + " FOR UPDATE" : BUSCAR)) {
             sentencia.setInt(1, idProducto);
             try (ResultSet filas = sentencia.executeQuery()) {
