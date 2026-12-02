@@ -9,7 +9,7 @@ import java.util.Objects;
  * @param numeroSerie El numero de serie del producto vendido
  * @param idTienda El id de la tienda a la que fue vendido
  * @param idUsuario El id del usuario que vendio la pieza
- * @param fechaVenta El precio de la venta
+ * @param fechaVenta La fecha en la cual se realizo la venta
  */
 public record Venta(int idVenta, String numeroSerie, int idTienda, int idUsuario, LocalDateTime fechaVenta) {
 

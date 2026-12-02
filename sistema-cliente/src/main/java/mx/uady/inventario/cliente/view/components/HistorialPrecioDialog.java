@@ -30,7 +30,8 @@ import java.util.List;
  */
 public class HistorialPrecioDialog extends JDialog {
 
-    private final PrecioHistorialDTO historial;
+    /** Datos del historial de precios a mostrar. */
+    private final transient PrecioHistorialDTO historial;
 
     /**
      * Crea la ventana modal.
@@ -108,6 +109,10 @@ public class HistorialPrecioDialog extends JDialog {
         return new JScrollPane(tabla);
     }
 
+    /**
+     * Crea un panel con el boton para cerrar modal
+     * @return panel de botones
+     */
     private JPanel crearPanelBotones() {
         JButton btnCerrar = new JButton("Cerrar");
         btnCerrar.addActionListener(e -> dispose());

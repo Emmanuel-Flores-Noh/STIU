@@ -8,7 +8,13 @@ package mx.uady.inventario.common.modelo;
  * que no deben renombrarse sin migrar la base de datos y el contrato.</p>
  */
 public enum EstadoMercancia {
+    /**
+     * Estado de una unidad que esta en el almacen y no se ha vendido
+     */
     EN_ALMACEN,
+    /**
+     * Estado de una unidad cuando ya se vendio en una transacción
+     */
     VENDIDO;
 
     /**

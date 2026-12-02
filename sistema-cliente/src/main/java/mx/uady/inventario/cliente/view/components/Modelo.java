@@ -21,7 +21,11 @@ public class Modelo extends AbstractTableModel {
 
     private static final String[] COLUMNAS = {"Número de serie", "Producto", "Estado"};
 
+    /** Lista interna que almacena las unidades de mercancía asociadas al modelo. */
     private final List<MercanciaDTO> unidades = new ArrayList<>();
+
+    /** Crea un modelo vacío para las unidades de mercancía. */
+    public Modelo() {}
 
     /**
      * Reemplaza todas las unidades del modelo.

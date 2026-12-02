@@ -28,7 +28,12 @@ public class PresentadorErrores {
     }
 
     /**
-     * Informa un error. El mensaje empieza con la frase que dice qué falló.
+     * Informa un error siguiendo el flujo de presentación sin ejecutar reintentos automáticos.
+     *
+     * <p>Registra el error en la bitácora como advertencia </p>
+     * <p>Obtiene la descripcion del error mediante {@link TraductorErrores#describir(Throwable)} y arma el mensaje anteponiendo {@code contexto}</p>
+     * <p>Muestra el diálogo de reintento si es reintentable o un mensaje simple de error en caso contrario. Nunca reintenta por sí solo;
+     * la acción para reintentar solo se invoca si el encargado lo decide en la vista.</p>
      *
      * <p>Requisitos: RF-33, RF-37, RF-38.</p>
      * @param contexto  frase que indica qué operación falló (p. ej. «No se pudo registrar la venta.»)
@@ -36,9 +41,11 @@ public class PresentadorErrores {
      * @param reintento acción a ejecutar si el encargado elige reintentar
      */
     public void informar(String contexto, Throwable error, Runnable reintento) {
+        // Nunca reintenta automáticamente: solo registra, traduce y delega la decisión a la vista.
         BITACORA.log(Level.WARNING, contexto, error);
         DescripcionError descripcion = TraductorErrores.describir(error);
         String mensaje = contexto + "\n" + descripcion.mensaje();
+
         if (descripcion.reintentable()) {
             vista.mostrarDialogoReintentar(descripcion.titulo(), mensaje, reintento);
         } else {

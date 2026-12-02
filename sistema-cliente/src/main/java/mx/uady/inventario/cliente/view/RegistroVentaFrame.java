@@ -19,15 +19,23 @@ import java.util.List;
  */
 public class RegistroVentaFrame extends JFrame implements VistaController {
 
+    /** Campo de texto para filtrar mercancía por serie o producto. */
     private final JTextField txtBuscarMercancia = new JTextField(20);
+    /** Botón para refrescar los catálogos y el inventario. */
     private final JButton btnRefrescar = new JButton("Actualizar Listas");
+    /** Etiqueta que muestra el estado actual de carga. */
     private final JLabel lblIndicadorCarga = new JLabel("Listo");
+    /** Tabla de mercancía disponible. */
     private final MercanciaTabla tabla = new MercanciaTabla(txtBuscarMercancia);
+    /** Formulario para capturar los datos de la venta. */
     private final VentaFormulario formulario = new VentaFormulario();
-    private final OperacionDialog dialogos = new OperacionDialog(this);
+    /** Gestor de diálogos modales de la vista. */
+    private final transient OperacionDialog dialogos = new OperacionDialog(this);
 
-    private VentaOperaciones operaciones = VentaOperaciones.OPERACIONES_BASE;
-    private boolean cargando;
+    /** Controlador que atiende las acciones de venta. */
+    private transient VentaOperaciones operaciones = VentaOperaciones.OPERACIONES_BASE;
+    /** Indica si hay una operación en curso para bloquear controles. */
+    private transient boolean cargando;
 
     /**
      * Construye la ventana principal e inicializa sus paneles y gestores de eventos.
@@ -76,11 +84,15 @@ public class RegistroVentaFrame extends JFrame implements VistaController {
         JPanel principal = new JPanel(new BorderLayout(15, 15));
         principal.setBorder(new EmptyBorder(20, 20, 20, 20));
         principal.add(norte, BorderLayout.NORTH);
-        principal.add(tabla.getTabla(), BorderLayout.CENTER);
+        principal.add(tabla, BorderLayout.CENTER);
         principal.add(formulario, BorderLayout.SOUTH);
         return principal;
     }
 
+    /**
+     * Crea el panel que contiene el titulo principal y subtitulo
+     * @return Panel con el titulo y subtitulo
+     */
     private JPanel crearPanelTitulo() {
         JLabel titulo = new JLabel("Módulo de Proveedor - Registro y Trazabilidad de Ventas");
         titulo.setFont(titulo.getFont().deriveFont(Font.BOLD, 18f));

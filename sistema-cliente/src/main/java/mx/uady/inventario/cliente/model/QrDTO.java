@@ -12,7 +12,10 @@ public class QrDTO {
     private String nombreProducto;
     private String pngBase64;
 
-    public QrDTO(){}
+    /** Crea un DTO vacío para el objeto QR. */
+    public QrDTO(){
+
+    }
 
     /**
      * Crea el DTO con todos sus datos.
@@ -67,7 +70,7 @@ public class QrDTO {
 
     /**
      * Decodifica la imagen PNG recibida en Base64 (RF-34).
-     *
+     * Cuando ocurre un error al momento de obtener la imagen, se manda null en su lugar
      * <p>Requisitos: RF-34 (renderizado de imagen en diálogo), RF-35 (guardado como PNG local).</p>
      * @return bytes del PNG, o {@code null} si no vino imagen o la codificación es inválida
      */

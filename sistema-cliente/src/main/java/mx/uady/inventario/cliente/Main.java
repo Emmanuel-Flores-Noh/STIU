@@ -34,6 +34,11 @@ public final class Main {
         SwingUtilities.invokeLater(() -> abrirVentana(configuracion));
     }
 
+    /**
+     * Carga la configuración de red desde el entorno y, si es inválida, notifica el error y finaliza el proceso con código {@code 1}.
+     *
+     * @return configuración de red válida
+     */
     private static ConfiguracionNetwork leerConfiguracionOSalir() {
         try {
             return ConfiguracionNetwork.desdeEntorno();
@@ -44,11 +49,13 @@ public final class Main {
                 JOptionPane.showMessageDialog(null, mensaje, "No se pudo iniciar", JOptionPane.ERROR_MESSAGE);
             }
             System.exit(1);
+            // Solo existe para satisfacer al compilador: el método declara retorno
+            // ConfiguracionNetwork y no sabe que System.exit(1) detendrá la JVM antes de llegar aquí.
             throw e;
         }
     }
     /**
-     * Imprime en consola un resumen
+     * Imprime en consola un resumen de la configuración de red cargada.
      *
      * <p>Requisitos: RF-39, RF-40, RNF-05.</p>
      *
