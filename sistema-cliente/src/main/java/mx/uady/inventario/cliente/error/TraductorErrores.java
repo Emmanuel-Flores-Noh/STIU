@@ -34,6 +34,15 @@ public final class TraductorErrores {
             return describirServidor(errorServicio.getCodigoError(), errorServicio.getMessage());
         }
         if (causa instanceof ComunicacionException comunicacion) {
+            String mensajeServidor = comunicacion.getMessage();
+            // Si la excepción de comunicación trae un mensaje de negocio/servidor (como "La mercancía ya fue vendida"),
+            // se trata como una operación rechazada en lugar de un fallo de red genérico.
+            if (mensajeServidor != null && !mensajeServidor.isBlank()
+                    && !mensajeServidor.contains("Broker")
+                    && !mensajeServidor.contains("conexión")
+                    && !mensajeServidor.contains("tiempo")) {
+                return new DescripcionError("Operación rechazada", mensajeServidor, false);
+            }
             return describirRed(comunicacion.getTipo());
         }
         if (causa instanceof JsonParseException) {

@@ -45,6 +45,7 @@ public class PresentadorErrores {
         BITACORA.log(Level.WARNING, contexto, error);
         DescripcionError descripcion = TraductorErrores.describir(error);
         String mensaje = contexto + "\n" + descripcion.mensaje();
+
         if (descripcion.reintentable()) {
             vista.mostrarDialogoReintentar(descripcion.titulo(), mensaje, reintento);
         } else {
