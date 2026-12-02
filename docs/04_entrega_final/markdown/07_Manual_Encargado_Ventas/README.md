@@ -116,7 +116,7 @@ La aplicación se conecta al Broker con valores que normalmente no se cambian. S
 2. Se abre la ventana **Módulo de Proveedor - Registro y Trazabilidad de Ventas**. Mientras se piden los datos al sistema central, el indicador de estado muestra «Cargando...» y los controles de acción permanecen deshabilitados.
 3. Espere a que el indicador de estado cambie a «Listo». En ese momento la tabla muestra las unidades en almacén y las listas **Tienda Destino** y **Usuario Proveedor** ya tienen opciones.
 
-![Ventana principal lista para usarse](../imagenes/Figura%200.png)
+![Ventana principal lista para usarse](Figura%200.png)
 
 _Figura 1. Ventana principal cargada y lista para usarse._
 
@@ -128,7 +128,7 @@ La aplicación consulta tres cosas al sistema central: las tiendas, los usuarios
 
 Si alguna variable de configuración tiene un valor no válido (por ejemplo, `CLIENT_TIMEOUT_MS=-99`), aparece una ventana de error con el motivo y la aplicación se cierra. No intente repetirlo: avise al administrador y dígale lo que dice el mensaje.
 
-![Aviso de configuración inválida al iniciar](../imagenes/Figura%20-%20Configuracion%20invalida.png)
+![Aviso de configuración inválida al iniciar](Figura%20-%20Configuracion%20invalida.png)
 
 _Figura 2. Aviso de configuración de red inválida al iniciar._
 
@@ -142,7 +142,7 @@ Si el indicador de estado muestra «No se pudieron cargar las listas.» y aparec
 
 La ventana principal reúne todo lo necesario para registrar una venta. La figura 3 numera sus zonas y la tabla siguiente explica cada una.
 
-![Zonas de la ventana principal](../imagenes/Figura%204.png)
+![Zonas de la ventana principal](Figura%204.png)
 
 _Figura 3. Zonas de la ventana principal._
 
@@ -191,7 +191,7 @@ Ejemplos de filtrado:
 | `ergonómica` | Unidades de *Silla ergonomica* (como SN-UADY-0005 y SN-UADY-0006) |
 | `thinkpad` | Unidades correspondientes a *Laptop Lenovo ThinkPad E14* |
 
-![Tabla filtrada por producto sin distinguir acentos](../imagenes/Figura%205.png)
+![Tabla filtrada por producto sin distinguir acentos](Figura%205.png)
 
 _Figura 4. Tabla filtrada por producto sin distinguir acentos._
 
@@ -199,7 +199,7 @@ _Figura 4. Tabla filtrada por producto sin distinguir acentos._
 
 Si nada coincide con lo escrito (o si se introducen caracteres sin coincidencia), la tabla queda vacía sin arrojar errores. El filtro solo cambia lo que usted ve y no modifica el inventario. Borre o corrija el texto para volver a ver las unidades.
 
-![Tabla vacía por un filtro sin coincidencias](../imagenes/Figura%206.png)
+![Tabla vacía por un filtro sin coincidencias](Figura%206.png)
 
 _Figura 5. Tabla vacía por un filtro sin coincidencias._
 
@@ -218,25 +218,25 @@ Registrar una venta toma cuatro acciones: elegir la unidad, elegir la tienda, el
 
 **Paso 1. Seleccione la unidad.** Haga clic sobre la fila de la unidad en la tabla. La fila queda resaltada.
 
-![Paso 1: unidad seleccionada](../imagenes/Figura%207.png)
+![Paso 1: unidad seleccionada](Figura%207.png)
 
 _Figura 6. Paso 1: unidad seleccionada (SN-UADY-0003)._
 
 **Paso 2. Elija la tienda.** Abra la lista **Tienda Destino:** y elija la tienda a la que se vende la unidad.
 
-![Paso 2: lista de tiendas desplegada](../imagenes/Figura%208.png)
+![Paso 2: lista de tiendas desplegada](Figura%208.png)
 
 _Figura 7. Paso 2: lista de tiendas desplegada._
 
 **Paso 3. Elija su nombre.** Abra la lista **Usuario Proveedor:** y elija su nombre. La lista muestra nombre y apellido paterno, por ejemplo «Emmanuel Flores».
 
-![Paso 3: lista de usuarios desplegada](../imagenes/Figura%209.png)
+![Paso 3: lista de usuarios desplegada](Figura%209.png)
 
 _Figura 8. Paso 3: lista de usuarios desplegada._
 
 **Paso 4. Pulse el botón de registro.** Cuando los tres datos están elegidos, el botón **Registrar venta de unidad seleccionada** se activa. Haga clic en él una sola vez.
 
-![Paso 4: botón de registro habilitado](../imagenes/Figura%2010.png)
+![Paso 4: botón de registro habilitado](Figura%2010.png)
 
 _Figura 9. Paso 4: botón de registro habilitado._
 
@@ -246,13 +246,13 @@ _Figura 9. Paso 4: botón de registro habilitado._
 
 Aparece una ventana de confirmación con el mensaje «Venta registrada con éxito» y, debajo, la unidad con su producto, la tienda y la fecha y hora con formato `dd/MM/aaaa HH:mm`.
 
-![Confirmación de venta registrada](../imagenes/Figura%2011.png)
+![Confirmación de venta registrada](Figura%2011.png)
 
 _Figura 10. Confirmación de venta registrada._
 
 Al cerrar el mensaje pulsando **Aceptar**, el formulario se limpia y las listas se actualizan automáticamente: la unidad vendida ya no aparece en la tabla.
 
-![Tabla actualizada tras la venta](../imagenes/Figura%2012.png)
+![Tabla actualizada tras la venta](Figura%2012.png)
 
 _Figura 11. Tabla actualizada tras la venta (la unidad SN-UADY-0003 ya no figura en almacén)._
 
@@ -263,11 +263,11 @@ _Figura 11. Tabla actualizada tras la venta (la unidad SN-UADY-0003 ya no figura
 | El sistema central rechaza la venta (por ejemplo, la unidad ya fue vendida desde otro equipo). | Ventana de error que empieza con «No se pudo registrar la venta.» y explica la causa («La mercancía ya fue vendida»). No ofrece reintentar. | Pulse **Actualizar Listas**, elija otra unidad y vuelva a empezar. |
 | Falla la conexión o el sistema central tarda demasiado. | Ventana de advertencia con el motivo y la pregunta «¿Desea reintentar la operación?» (**Sí** / **No**). | Lea la sección 6.5 antes de responder. |
 
-![Venta rechazada por el sistema central](../imagenes/Figura%2013.png)
+![Venta rechazada por el sistema central](Figura%2013.png)
 
 _Figura 12. Venta rechazada por el sistema central._
 
-![Pregunta de reintento tras un fallo de red](../imagenes/Figura%2014.png)
+![Pregunta de reintento tras un fallo de red](Figura%2014.png)
 
 _Figura 13. Pregunta de reintento tras un fallo de conexión con el servidor central._
 
@@ -292,7 +292,7 @@ Cada unidad tiene un código QR que permite seguir su trazabilidad. Puede verlo 
 2. Se abre la ventana del código QR con el número de serie, el nombre del producto y la imagen del código.
 3. Pulse **Cerrar** para volver a la ventana principal.
 
-![Ventana del código QR](../imagenes/Figura%2015.png)
+![Ventana del código QR](Figura%2015.png)
 
 _Figura 14. Ventana del código QR._
 
@@ -303,11 +303,11 @@ _Figura 14. Ventana del código QR._
 3. Confirme pulsando **Guardar**.
 4. Aparece un aviso de confirmación con el texto «Código QR guardado en:» y la ruta completa del archivo.
 
-![Cuadro de diálogo para guardar el QR](../imagenes/Figura%2016.png)
+![Cuadro de diálogo para guardar el QR](Figura%2016.png)
 
 _Figura 15. Cuadro de diálogo para guardar el QR._
 
-![Confirmación de archivo guardado](../imagenes/Figura%2017.png)
+![Confirmación de archivo guardado](Figura%2017.png)
 
 _Figura 16. Confirmación de archivo guardado._
 
@@ -320,7 +320,7 @@ Casos especiales al guardar:
 | Cancela el cuadro de diálogo. | No se crea ningún archivo y regresa a la vista del código QR. |
 | El número de serie contiene caracteres no válidos para un nombre de archivo (como `/`). | La aplicación los sustituye por guiones bajos (`_`) para proponer un nombre seguro. |
 
-![Pregunta de reemplazo de archivo](../imagenes/Figura%2018.png)
+![Pregunta de reemplazo de archivo](Figura%2018.png)
 
 _Figura 17. Pregunta de reemplazo de archivo existente._
 
@@ -330,7 +330,7 @@ _Figura 17. Pregunta de reemplazo de archivo existente._
 - **No se pudo guardar.** Si la carpeta es de solo lectura, no permite escribir o la ruta no existe, aparece un aviso con «No se pudo guardar el archivo:» y la ruta afectada. Cierre el aviso y elija otra carpeta.
 - **No se pudo obtener el código.** Si falla la consulta de red al pedir el QR, aparece «No se pudo obtener el código QR.» con opción de reintentar (sección 10).
 
-![Error al guardar el archivo](../imagenes/Figura%2020.png)
+![Error al guardar el archivo](Figura%2020.png)
 
 _Figura 18. Error al guardar el archivo en una ruta sin permisos o inexistente._
 
@@ -352,7 +352,7 @@ La ventana muestra:
 - **Precio actual:** en pesos mexicanos.
 - Una tabla con las columnas **Fecha** y **Precio anterior**, ordenada del cambio más antiguo al más reciente. La fecha tiene el formato `dd/MM/aaaa HH:mm`.
 
-![Historial de un producto con cambios de precio](../imagenes/Figura%2021.png)
+![Historial de un producto con cambios de precio](Figura%2021.png)
 
 _Figura 19. Historial de un producto con cambios de precio._
 
@@ -360,7 +360,7 @@ _Figura 19. Historial de un producto con cambios de precio._
 
 Si el precio del producto nunca ha cambiado (o no existen registros previos), la ventana muestra solo el precio actual y el texto «Este producto no ha cambiado de precio.»
 
-![Historial de un producto sin cambios](../imagenes/Figura%2022.png)
+![Historial de un producto sin cambios](Figura%2022.png)
 
 _Figura 20. Historial de un producto sin cambios._
 
@@ -380,7 +380,7 @@ Pulse **Actualizar Listas** cuando:
 
 **Qué ocurre:** la aplicación vuelve a pedir tiendas, usuarios e inventario al sistema central. Durante la petición, el indicador de estado cambia a «Cargando...» y los botones inferiores se desactivan; al completarse (habitualmente en menos de 2 segundos), el indicador vuelve a «Listo».
 
-![Actualización de listas completada](../imagenes/Figura%2023.png)
+![Actualización de listas completada](Figura%2023.png)
 
 _Figura 21. Vista de la ventana tras pulsar Actualizar Listas._
 
@@ -418,7 +418,7 @@ Estas ventanas muestran el motivo del fallo y la pregunta «¿Desea reintentar l
 | Error del sistema central | «Ocurrió un error en el sistema central.» y detalle opcional. | Falla interna del sistema central (error E999). | Reintente; si persiste, avise al administrador. |
 | Error inesperado | «Ocurrió un problema inesperado en el sistema. Intente de nuevo.» | Falla no prevista en la comunicación. | Reintente; si persiste, avise al administrador. |
 
-![Fallo de tiempo de espera agotado](../imagenes/Figura%2035.png)
+![Fallo de tiempo de espera agotado](Figura%2035.png)
 
 _Figura 22. Ejemplo de advertencia por tiempo de espera agotado con opción de reintento._
 
@@ -444,15 +444,15 @@ La primera frase del mensaje identifica siempre la operación afectada:
 | «No se pudo obtener el código QR.» | Consulta de la imagen del código QR. |
 | «No se pudo obtener el historial de precios.» | Consulta del historial de precios del producto. |
 
-![Fallo al cargar las listas por servicio desconocido](../imagenes/Figura%20-%20Servicio%20desconocido.png)
+![Fallo al cargar las listas por servicio desconocido](Figura%20-%20Servicio%20desconocido.png)
 
 _Figura 23. Ejemplo de error al cargar las listas (servicio desconocido)._
 
-![Fallo al cargar las listas por falta de conexión](../imagenes/Figura%2034.png)
+![Fallo al cargar las listas por falta de conexión](Figura%2034.png)
 
 _Figura 24. Ejemplo de fallo al cargar las listas sin conexión con el Broker._
 
-![Fallo al obtener el historial de precios](../imagenes/Figura%2036.png)
+![Fallo al obtener el historial de precios](Figura%2036.png)
 
 _Figura 25. Ejemplo de fallo al obtener el historial de precios._
 

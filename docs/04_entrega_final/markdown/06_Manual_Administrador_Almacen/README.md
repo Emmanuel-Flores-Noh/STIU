@@ -119,7 +119,7 @@ La aplicación lee su configuración de variables de entorno. Con Docker se toma
 2. Se abre la ventana **Inventario UADY - Administrador** con la pestaña **Productos** seleccionada.
 3. Mientras se consultan los datos, la línea de estado muestra «Cargando productos…». Al terminar, la tabla muestra los productos registrados.
 
-![Ventana principal lista para usarse](../imagenes/Figura%201.png)
+![Ventana principal lista para usarse](Figura%201.png)
 
 _Figura 1. Ventana principal con la pestaña Productos cargada._
 
@@ -145,7 +145,7 @@ Si la línea de estado muestra «No se pudieron cargar los productos.» y aparec
 
 La ventana se divide en tres pestañas. La figura 2 numera sus zonas comunes y la tabla siguiente explica cada una.
 
-![Zonas de la ventana principal](../imagenes/Figura%202.png)
+![Zonas de la ventana principal](Figura%202.png)
 
 _Figura 2. Zonas de la ventana principal._
 
@@ -180,13 +180,13 @@ Escriba en el campo **Buscar por nombre**. La tabla se filtra con cada tecla. Si
 | **Descripción** | No | Texto libre. |
 | **Precio (MXN) \*** | Sí | Mayor que 0, con máximo 2 decimales y hasta 99999999.99. Acepta `$`, espacios y comas de miles, por ejemplo `$1,250.50`. |
 
-![Formulario Nuevo producto](../imagenes/Figura%203.png)
+![Formulario Nuevo producto](Figura%203.png)
 
 _Figura 3. Formulario **Nuevo producto** con los datos capturados._
 
 **Paso 3. Guarde.** Pulse **Guardar**. La ventana se cierra y el producto aparece seleccionado en la tabla. Si un dato no es válido, el mensaje aparece en rojo debajo del campo y la ventana sigue abierta para corregirlo.
 
-![Formulario con errores de validación](../imagenes/Figura%204.png)
+![Formulario con errores de validación](Figura%204.png)
 
 _Figura 4. Errores de validación debajo de los campos; son los mismos al crear y al editar._
 
@@ -229,7 +229,7 @@ La pestaña **Mercancía** tiene arriba el formulario **Registrar unidad** y aba
 
 **Paso 3. Registre.** Pulse **Registrar** o la tecla Enter. La unidad se guarda con estado «En almacén», se genera su código QR y la línea de estado muestra «Se registró <serie> (<producto>) en almacén.». La nueva unidad queda seleccionada en la tabla.
 
-![Unidad registrada](../imagenes/Figura%205.png)
+![Unidad registrada](Figura%205.png)
 
 _Figura 5. Unidad registrada y seleccionada en la tabla._
 
@@ -251,7 +251,7 @@ Los errores del número de serie aparecen en rojo debajo del campo:
 | «El número de serie contiene caracteres que no se pueden usar en el nombre del archivo del QR.» | Contiene caracteres no permitidos en nombres de archivo del sistema operativo. | Corrija el número. |
 | «El producto seleccionado ya no existe; actualiza la lista.» | El producto se eliminó mientras se capturaba. | Pulse **Actualizar** y elija otro producto. |
 
-![Error de número de serie duplicado](../imagenes/Figura%206.png)
+![Error de número de serie duplicado](Figura%206.png)
 
 _Figura 6. Error por número de serie duplicado._
 
@@ -266,7 +266,7 @@ _Figura 6. Error por número de serie duplicado._
 
 La línea de estado indica cuántas unidades se ven, por ejemplo «2 unidades»; si además escribe en la búsqueda, muestra «X de Y unidades». Si ninguna coincide, muestra «No hay unidades con los filtros elegidos.» o «Ninguna unidad coincide con «…».».
 
-![Unidades filtradas por estado](../imagenes/Figura%207.png)
+![Unidades filtradas por estado](Figura%207.png)
 
 _Figura 7. Unidades filtradas por producto y estado._
 
@@ -283,7 +283,7 @@ Cada unidad tiene un código QR en PNG que identifica su número de serie y su p
 3. Se abre la ventana **Código QR - <serie>** con el nombre del producto, el **ID del producto**, el **Número de serie** y la imagen del código.
 4. Pulse **Cerrar** para volver.
 
-![Ventana del código QR](../imagenes/Figura%208.png)
+![Ventana del código QR](Figura%208.png)
 
 _Figura 8. Ventana del código QR._
 
@@ -296,11 +296,11 @@ _Figura 8. Ventana del código QR._
 3. Elija la carpeta y pulse **Guardar** (**Save** si el equipo está en inglés; los botones de este cuadro siguen el idioma del sistema operativo).
 4. Aparece el aviso «El código QR se guardó correctamente.».
 
-![Cuadro para guardar el QR](../imagenes/Figura%209.png)
+![Cuadro para guardar el QR](Figura%209.png)
 
 _Figura 9. Cuadro **Guardar código QR como PNG**._
 
-![Confirmación de QR guardado](../imagenes/Figura%2010.png)
+![Confirmación de QR guardado](Figura%2010.png)
 
 _Figura 10. Confirmación de QR guardado._
 
@@ -312,7 +312,7 @@ Casos especiales al guardar:
 | Cancela el cuadro. | No se crea ningún archivo y regresa a la ventana del código QR. |
 | La carpeta no permite escribir o no existe. | Aparece la ventana **Error al guardar** con «No se pudo guardar el código QR: <causa>». Elija otra carpeta. |
 
-![Error al guardar el QR](../imagenes/Figura%2011.png)
+![Error al guardar el QR](Figura%2011.png)
 
 _Figura 11. Error al guardar el QR en una carpeta sin permisos._
 
@@ -332,13 +332,13 @@ En la pestaña **Ventas**, la subpestaña **Registrar venta** muestra las unidad
 
 **Paso 4. Registre.** Con los tres datos elegidos, el botón **Registrar venta** se activa. Púlselo.
 
-![Venta lista para registrarse](../imagenes/Figura%2012.png)
+![Venta lista para registrarse](Figura%2012.png)
 
 _Figura 12. Unidad, tienda y usuario elegidos._
 
 **Paso 5. Confirme.** Aparece la ventana **Confirmar** con «¿Registrar la venta de <serie> (<producto>) en <tienda> a nombre de <usuario>?». Pulse **Sí** para registrar o **No** para cancelar.
 
-![Confirmación de la venta](../imagenes/Figura%2013.png)
+![Confirmación de la venta](Figura%2013.png)
 
 _Figura 13. Ventana **Confirmar** de la venta._
 
@@ -346,7 +346,7 @@ _Figura 13. Ventana **Confirmar** de la venta._
 
 La línea de estado muestra «Venta registrada: <serie> en <tienda> (aaaa-mm-dd hh:mm).». La unidad desaparece de la lista, pasa a «Vendido» en **Mercancía** y aparece en **Historial**.
 
-![Venta registrada](../imagenes/Figura%2014.png)
+![Venta registrada](Figura%2014.png)
 
 _Figura 14. Venta registrada y lista actualizada._
 
@@ -378,11 +378,11 @@ Los filtros se aplican al instante y se pueden combinar:
 
 Si una fecha está mal escrita, la línea de estado muestra «Las fechas deben escribirse como aaaa-mm-dd, por ejemplo 2026-11-12.» y ese filtro se ignora hasta corregirla. Si ninguna venta coincide, la línea de estado muestra «Ninguna venta coincide con los filtros.».
 
-![Historial filtrado](../imagenes/Figura%2015.png)
+![Historial filtrado](Figura%2015.png)
 
 _Figura 15. Historial de ventas filtrado por rango de fechas._
 
-![Fecha mal escrita en el filtro](../imagenes/Figura%2016.png)
+![Fecha mal escrita en el filtro](Figura%2016.png)
 
 _Figura 16. Aviso por fecha con formato incorrecto._
 
@@ -447,7 +447,7 @@ La línea de estado indica qué carga falló:
 | «No se pudieron cargar los datos de ventas.» | Carga de **Registrar venta** (unidades, tiendas y usuarios). |
 | «No se pudo cargar el historial de ventas.» | Carga de **Historial**. |
 
-![Error de conexión con la base de datos](../imagenes/Figura%2017.png)
+![Error de conexión con la base de datos](Figura%2017.png)
 
 _Figura 17. Error al cargar los datos sin conexión con la base de datos._
 

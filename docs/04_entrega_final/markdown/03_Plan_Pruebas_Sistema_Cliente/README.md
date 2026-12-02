@@ -144,4 +144,4 @@ Después de ejecutar CP-58, el historial de `03_test.sql` se ajustó: solo el pr
 | Aprobados en la 1.ª ejecución             | 29                                                                                                                  |
 | Fallidos en la 1.ª ejecución              | 1 (CP-65, defecto de desplazamiento con 1,000 unidades, corregido y aprobado en la 2.ª ejecución)                   |
 | Aprobados en la versión final (`1940320`) | 30 (100% de cobertura sobre RF-25 a RF-40 y RNF-05, RNF-06, RNF-07, RNF-08, RNF-21, RNF-23, RNF-29, RNF-32, RNF-33) |
-| Documentación asociada                    | Manual del encargado de ventas (`Manual_encargado_ventas.md`) integrado con capturas en `../imagenes/`              |
+| Documentación asociada                    | Manual del encargado de ventas (`07_Manual_Encargado_Ventas/README.md`) integrado con capturas en la carpeta del manual              |
