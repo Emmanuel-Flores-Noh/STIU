@@ -128,7 +128,7 @@ La aplicación consulta tres cosas al sistema central: las tiendas, los usuarios
 
 Si alguna variable de configuración tiene un valor no válido (por ejemplo, `CLIENT_TIMEOUT_MS=-99`), aparece una ventana de error con el motivo y la aplicación se cierra. No intente repetirlo: avise al administrador y dígale lo que dice el mensaje.
 
-![Aviso de configuración inválida al iniciar](../imagenes/Figura%20-%20No%20se%20pudo%20iniciar%20sesion.png)
+![Aviso de configuración inválida al iniciar](../imagenes/Figura%20-%20Configuracion%20invalida.png)
 
 _Figura 2. Aviso de configuración de red inválida al iniciar._
 
