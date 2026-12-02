@@ -23,6 +23,8 @@ public class Modelo extends AbstractTableModel {
 
     private final List<MercanciaDTO> unidades = new ArrayList<>();
 
+    /** Crea un modelo vacío para las unidades de mercancía. */
+    public Modelo(){}
     /**
      * Reemplaza todas las unidades del modelo.
      *

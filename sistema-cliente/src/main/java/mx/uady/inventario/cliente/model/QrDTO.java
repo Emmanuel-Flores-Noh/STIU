@@ -12,7 +12,10 @@ public class QrDTO {
     private String nombreProducto;
     private String pngBase64;
 
-    public QrDTO(){}
+    /** Crea un DTO vacío para el objeto QR. */
+    public QrDTO(){
+
+    }
 
     /**
      * Crea el DTO con todos sus datos.

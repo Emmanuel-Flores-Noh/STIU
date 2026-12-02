@@ -20,10 +20,14 @@ import java.util.function.Consumer;
  *
  */
 public class MercanciaTabla extends JScrollPane{
+    /** Modelo de datos de la tabla de mercancía. */
     private final Modelo modelo = new Modelo();
+    /** Componente visual de tabla. */
     private final JTable tabla = new JTable(modelo);
-    private Runnable alCambiarSeleccion = () -> { };
-    private Consumer<MercanciaDTO> alDobleClic = unidad -> { };
+    /** Acción ejecutada al cambiar la selección. */
+    private transient Runnable alCambiarSeleccion = () -> { };
+    /** Acción ejecutada al hacer doble clic en una fila. */
+    private transient Consumer<MercanciaDTO> alDobleClic = unidad -> { };
 
     /**
      * Construye la tabla y la enlaza con el campo de búsqueda.

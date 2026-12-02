@@ -23,9 +23,13 @@ import java.util.function.Function;
  */
 public class VentaFormulario extends JPanel {
 
+    /** Selector de tiendas destino. */
     private final JComboBox<TiendaDTO> comboTiendas = new JComboBox<>();
+    /** Selector de usuarios proveedores. */
     private final JComboBox<UsuarioDTO> comboUsuarios = new JComboBox<>();
+    /** Botón para registrar la venta de la unidad seleccionada. */
     private final JButton btnRegistrarVenta = new JButton("Registrar venta de unidad seleccionada");
+    /** Botón para consultar el historial de precios. */
     private final JButton btnHistorialPrecios = new JButton("Ver historial de precios");
 
     /**

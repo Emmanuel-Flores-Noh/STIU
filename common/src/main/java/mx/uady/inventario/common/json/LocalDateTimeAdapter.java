@@ -22,6 +22,11 @@ public class LocalDateTimeAdapter extends TypeAdapter<LocalDateTime> {
     /** Formato ISO-8601 sin zona horaria, p. ej. {@code 2026-11-12T09:30:00}. */
     public static final DateTimeFormatter FORMATO_ISO = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
 
+    /** Crea el adaptador con el formato ISO-8601 predeterminado. */
+    public LocalDateTimeAdapter(){
+
+    }
+
     /**
      * Convierte una fecha y hora al formato ISO-8601 del contrato. Los segundos siempre se incluyen.
      *

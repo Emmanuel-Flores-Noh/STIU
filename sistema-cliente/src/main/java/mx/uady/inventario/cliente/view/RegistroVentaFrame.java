@@ -19,15 +19,23 @@ import java.util.List;
  */
 public class RegistroVentaFrame extends JFrame implements VistaController {
 
+    /** Campo de texto para filtrar mercancía por serie o producto. */
     private final JTextField txtBuscarMercancia = new JTextField(20);
+    /** Botón para refrescar los catálogos y el inventario. */
     private final JButton btnRefrescar = new JButton("Actualizar Listas");
+    /** Etiqueta que muestra el estado actual de carga. */
     private final JLabel lblIndicadorCarga = new JLabel("Listo");
+    /** Tabla de mercancía disponible. */
     private final MercanciaTabla tabla = new MercanciaTabla(txtBuscarMercancia);
+    /** Formulario para capturar los datos de la venta. */
     private final VentaFormulario formulario = new VentaFormulario();
-    private final OperacionDialog dialogos = new OperacionDialog(this);
+    /** Gestor de diálogos modales de la vista. */
+    private final transient OperacionDialog dialogos = new OperacionDialog(this);
 
-    private VentaOperaciones operaciones = VentaOperaciones.OPERACIONES_BASE;
-    private boolean cargando;
+    /** Controlador que atiende las acciones de venta. */
+    private transient VentaOperaciones operaciones = VentaOperaciones.OPERACIONES_BASE;
+    /** Indica si hay una operación en curso para bloquear controles. */
+    private transient boolean cargando;
 
     /**
      * Construye la ventana principal e inicializa sus paneles y gestores de eventos.

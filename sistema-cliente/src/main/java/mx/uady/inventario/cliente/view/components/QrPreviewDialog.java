@@ -38,11 +38,15 @@ public class QrPreviewDialog extends JDialog {
     /** Texto que se muestra cuando la imagen no puede mostrarse. */
     public static final String TEXTO_SIN_IMAGEN = "No se pudo mostrar la imagen del código QR.";
 
+    /** Tamaño de la imagen   */
     private static final int TAMANO_IMAGEN = 250;
 
-    private final QrDTO qr;
-    private final byte[] png;
-    private final OperacionDialog mensajes;
+    /** Datos del código QR consultado. */
+    private final transient QrDTO qr;
+    /** Bytes de la imagen PNG decodificada. */
+    private final transient byte[] png;
+    /** Gestor de diálogos informativos y de error. */
+    private final transient OperacionDialog mensajes;
 
     /**
      * Crea la ventana modal.
