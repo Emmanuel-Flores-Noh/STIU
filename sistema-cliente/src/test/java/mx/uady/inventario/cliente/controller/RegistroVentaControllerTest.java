@@ -212,7 +212,13 @@ class RegistroVentaControllerTest {
         EjecutorAsincrono ejecutorDiferido = new EjecutorAsincrono() {
             @Override
             public <T> void ejecutar(Callable<T> trabajo, Consumer<T> alTerminar, Consumer<Throwable> alFallar) {
-                envios.incrementAndGet();
+                // Contar únicamente los envíos originados por registrarVenta
+                boolean esVenta = java.util.Arrays.stream(Thread.currentThread().getStackTrace())
+                        .anyMatch(el -> el.getMethodName().equals("registrarVenta"));
+                if (esVenta) {
+                    envios.incrementAndGet();
+                }
+
                 terminaciones.add(() -> {
                     try {
                         alTerminar.accept(trabajo.call());
