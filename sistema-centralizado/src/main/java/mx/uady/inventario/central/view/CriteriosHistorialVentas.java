@@ -26,6 +26,7 @@ record CriteriosHistorialVentas(String serie, String tienda, String producto,
     static CriteriosHistorialVentas de(String serie, String tienda, String producto, String desde, String hasta) {
         LocalDate desdeFecha = fecha(desde);
         LocalDate hastaFecha = fecha(hasta);
+        // Solo es inválida una fecha escrita que no se pudo interpretar; vacía no es error.
         boolean invalida = !vacio(desde) && desdeFecha == null || !vacio(hasta) && hastaFecha == null;
         return new CriteriosHistorialVentas(serie == null ? "" : serie.strip(), tienda, producto,
                 desdeFecha, hastaFecha, invalida);
@@ -33,6 +34,7 @@ record CriteriosHistorialVentas(String serie, String tienda, String producto,
 
     /** @return {@code true} si la venta cumple todos los criterios */
     boolean cumple(VentaHistorial venta) {
+        // Se compara por día para que el rango incluya las ventas de todo el día "Hasta".
         return FiltroTexto.contiene(venta.numeroSerie(), serie)
                 && (tienda == null || tienda.equals(venta.tienda()))
                 && (producto == null || producto.equals(venta.producto()))
@@ -48,6 +50,7 @@ record CriteriosHistorialVentas(String serie, String tienda, String producto,
         if (vacio(texto)) {
             return null;
         }
+        // Una fecha mal escrita (p. ej. 2026-13-01) devuelve null: el filtro se ignora (RF-14).
         try {
             return LocalDate.parse(texto.strip());
         } catch (DateTimeParseException error) {
