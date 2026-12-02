@@ -57,24 +57,24 @@ que lo implementan y con los casos de prueba que lo verifican.
 
 | Requisito | Clase(s) | Método(s) o archivo | Casos de prueba | Estado |
 |---|---|---|---|---|
-| RF-41 | | | | |
-| RF-42 | | | | |
-| RF-43 | | | | |
-| RF-44 | | | | |
-| RF-45 | | | | |
-| RF-46 | | | | |
-| RF-47 | | | | |
-| RF-48 | | | | |
-| RF-49 | | | | |
-| RF-50 | | | | |
-| RF-51 | | | | |
-| RF-52 | | | | |
-| RF-53 | | | | |
-| RF-54 | | | | |
-| RF-55 | | | | |
-| RF-56 | | | | |
-| RF-57 | | | | |
-| RF-58 | | | | |
+| RF-41 | AdministradorRegistro, RegistroServicios, Proveedor | `AdministradorRegistro.atender`, `RegistroServicios.registrar`, `Proveedor(String, String, int)` | CP-70, CP-71, CP-72 | Cumplido |
+| RF-42 | AdministradorRegistro, RegistroServicios | `AdministradorRegistro.atender`, `RegistroServicios.sustituir` | CP-73 | Cumplido |
+| RF-43 | AdministradorRegistro, RegistroServicios | `AdministradorRegistro.atender`, `RegistroServicios.eliminar` | CP-74 | Cumplido |
+| RF-44 | RegistroServicios, BrokerServer | `RegistroServicios.getServicios`, `BrokerServer.getRegistro` | CP-75 | Cumplido |
+| RF-45 | Enrutador, ConectorProveedor, RegistroServicios | `Enrutador.enrutar`, `ConectorProveedor.enviar`, `RegistroServicios.buscar` | CP-76, CP-77 | Cumplido |
+| RF-46 | ManejadorConexion | `ManejadorConexion.run` | CP-78 | Cumplido |
+| RF-47 | ManejadorConexion, JsonBroker, Enrutador, AdministradorRegistro | `ManejadorConexion.run`, `ManejadorConexion.atenderSolicitud`, `JsonBroker.deserializarSolicitud`, `Enrutador.enrutar`, `AdministradorRegistro.atender` | CP-72, CP-79, CP-80 | Cumplido |
+| RF-48 | Enrutador, RegistroServicios | `Enrutador.enrutar`, `RegistroServicios.buscar` | CP-81 | Cumplido |
+| RF-49 | AdministradorRegistro | `AdministradorRegistro.atender` | CP-82 | Cumplido |
+| RF-50 | ConectorProveedor, ConfiguracionBroker | `ConectorProveedor.enviar`, `ConfiguracionBroker.desdeEntorno` | CP-84 | Cumplido |
+| RF-51 | PoliticaReintentos, Enrutador, ConectorProveedor | `PoliticaReintentos.ejecutar`, `PoliticaReintentos.intentosTotales`, `Enrutador.enrutar`, `ConectorProveedor.enviar` | CP-77, CP-85, CP-86 | Cumplido |
+| RF-52 | RegistroServicios, Enrutador | `RegistroServicios.estaDisponible`, `RegistroServicios.marcarFallo`, `RegistroServicios.marcarExito`, `RegistroServicios.fallos`, `Enrutador.enrutar` | CP-87, CP-88 | Cumplido |
+| RF-53 | ManejadorConexion, Enrutador | `ManejadorConexion.run`, `Enrutador.enrutar` | CP-83 | Cumplido |
+| RF-54 | BrokerServer, ConfiguracionBroker | `BrokerServer.iniciar`, `ConfiguracionBroker.desdeEntorno` | CP-89 | Cumplido |
+| RF-55 | BitacoraBroker | `BitacoraBroker.registrarSolicitud` | CP-90 | Cumplido |
+| RF-56 | BitacoraBroker, AdministradorRegistro, Enrutador | `BitacoraBroker.registrarIntentoFallido`, `BitacoraBroker.registrarCambioRegistro`, `BitacoraBroker.registrarNoDisponible` | CP-91 | Cumplido |
+| RF-57 | ConfiguracionBroker, Main | `ConfiguracionBroker.desdeEntorno`, `ConfiguracionBroker.desdeMapa`, `Main.main` | CP-92 | Cumplido |
+| RF-58 | BrokerServer, Main | `BrokerServer.detener`, `Main.main` (gancho de apagado) | CP-93 | Cumplido |
 
 ## Requisitos no funcionales
 
@@ -82,14 +82,14 @@ que lo implementan y con los casos de prueba que lo verifican.
 |---|---|---|---|---|
 | RNF-01 | ListarInventarioManejador, MercanciaRepository | `ListarInventarioManejador.ejecutar`, `MercanciaRepository.listar` | CP-31 | Cumplido |
 | RNF-02 | | | | |
-| RNF-03 | | | | |
-| RNF-04 | | | | |
+| RNF-03 | Enrutador, ConectorProveedor | `Enrutador.enrutar`, `ConectorProveedor.enviar` | CP-94 | Cumplido |
+| RNF-04 | Enrutador, ConectorProveedor | `Enrutador.enrutar`, `ConectorProveedor.enviar` | CP-95 | Cumplido |
 | RNF-05 | | | | |
 | RNF-06 | | | | |
 | RNF-07 | | | | |
 | RNF-08 | TareaAsync, UiLauncher | `TareaAsync.ejecutar`, `UiLauncher.iniciar` | CP-32 | |
 | RNF-09 | | | | |
-| RNF-10 | | | | |
+| RNF-10 | Paquetes `model`, `network`, `registry`, `routing` y `util` del Broker | Módulo `broker`; archivo `broker/pom.xml` | CP-96 | Cumplido |
 | RNF-11 | | | | |
 | RNF-12 | | | | |
 | RNF-13 | | | | |
@@ -98,8 +98,8 @@ que lo implementan y con los casos de prueba que lo verifican.
 | RNF-16 | Transacciones, ProductoServiceJdbc, MercanciaServiceJdbc, QrUnidades | `Transacciones.escribir`, `ProductoServiceJdbc.guardar`, `MercanciaServiceJdbc.registrar`, `QrUnidades.borrarSilenciosamente` | CP-35 | Cumplido |
 | RNF-17 | ServidorServicio, ManejadorConexionServicio | `ServidorServicio(int, int, int, DespachadorSolicitudes)`, `ManejadorConexionServicio.run` | CP-36 | Cumplido |
 | RNF-18 | ServidorServicio, DespachadorSolicitudes, Main | `Main.main`, `DespachadorSolicitudes.despachar` | CP-37 | Cumplido |
-| RNF-19 | | | | |
-| RNF-20 | | | | |
+| RNF-19 | Enrutador, AdministradorRegistro, RegistroServicios | `Enrutador.enrutar`, `AdministradorRegistro.atender`, `RegistroServicios.marcarFallo` | CP-97 | Cumplido |
+| RNF-20 | ManejadorConexion, JsonBroker | `ManejadorConexion.run`, `JsonBroker.deserializarSolicitud` | CP-98 | Cumplido |
 | RNF-21 | | | | |
 | RNF-22 | | | | |
 | RNF-23 | | | | |
@@ -107,10 +107,10 @@ que lo implementan y con los casos de prueba que lo verifican.
 | RNF-25 | | | | |
 | RNF-26 | QrService, MercanciaServiceJdbc | `QrService.generarCodigoQR`, `MercanciaServiceJdbc.registrar` | CP-14 | Cumplido |
 | RNF-27 | ConfiguracionBD, ListarInventarioManejador, ObtenerQrManejador, DespachadorSolicitudes | `ConfiguracionBD.desdeEntorno`, `ListarInventarioManejador.ejecutar`, `ObtenerQrManejador.ejecutar`, `DespachadorSolicitudes.despachar` | CP-38 | Cumplido |
-| RNF-28 | | | | |
+| RNF-28 | ConectorProveedor, Enrutador | `ConectorProveedor.enviar`, `Enrutador.enrutar` | CP-99 | Cumplido |
 | RNF-29 | | | | |
 | RNF-30 | ProductoDialog, ProductoValidator, MercanciaPanel, RegistroMercanciaForm, Mensajes | `ProductoValidator.errores`, `MercanciaPanel.mostrarErrorSerie`, `Mensajes.mostrarError` | CP-03, CP-09, CP-10, CP-14 | Cumplido |
-| RNF-31 | | | | |
+| RNF-31 | BitacoraBroker | `BitacoraBroker.registrarSolicitud` | CP-99 | Cumplido |
 | RNF-32 | | | | |
 | RNF-33 | | | | |
 | RNF-34 | ConexionBD | Archivo `docker/mariadb/init/02_seed.sql` | CP-33 | Cumplido |
