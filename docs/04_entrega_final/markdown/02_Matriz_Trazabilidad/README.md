@@ -35,37 +35,37 @@ que lo implementan y con los casos de prueba que lo verifican.
 | RF-08 | EstadoMercancia, MercanciaServiceJdbc, VentaRepository, MercanciaTableModel | `MercanciaServiceJdbc.registrar`, `VentaRepository.registrarVenta`, `MercanciaTableModel.texto` | CP-08, CP-11 | Cumplido |
 | RF-09 | MercanciaController, MercanciaPanel, FiltrosMercanciaBar, MercanciaTableModel, TablaFiltrable, MercanciaServiceJdbc | `MercanciaController.cargar`, `MercanciaPanel.mostrarUnidades`, `MercanciaPanel.filtroProductoSeleccionado`, `MercanciaPanel.filtroEstadoSeleccionado`, `TablaFiltrable.filtrarPorTexto`, `MercanciaServiceJdbc.listar` | CP-12 | Cumplido |
 | RF-10 | QrService, QrUtil, QrUnidades | `QrService.generarCodigoQR`, `QrUtil.escribirPng`, `QrUnidades.generar` | CP-13, CP-14 | Cumplido |
-| RF-11 | MercanciaController, MercanciaServiceJdbc, QrUnidades, QrVista, QrPreviewDialog | `MercanciaController.verQr`, `MercanciaServiceJdbc.asegurarQr`, `QrUnidades.existe`, `QrVista.mostrar` | CP-15 | Cumplido |
+| RF-11 | MercanciaController, MercanciaServiceJdbc, QrUnidades, QrVista, QrPreviewDialog | `MercanciaController.verQr`, `MercanciaServiceJdbc.asegurarQr`, `QrUnidades.existe`, `QrVista.mostrar` | CP-15, CP-120 | Cumplido |
 | RF-12 | QrPreviewDialog, QrExportador | `QrPreviewDialog(Window, String, int, String, String)`, `QrExportador.guardar` | CP-16 | Cumplido |
-| RF-13 | VentaController, VentaPanel, ConsultasVentaJdbc, CatalogoRepository | `VentaController.cargar`, `VentaPanel.mostrarTiendas`, `VentaPanel.mostrarUsuarios`, `ConsultasVentaJdbc.listarTiendas`, `ConsultasVentaJdbc.listarUsuarios`, `CatalogoRepository.listarTiendas`, `CatalogoRepository.listarUsuarios`; archivo `docker/mariadb/init/02_seed.sql` | CP-17 | Cumplido |
+| RF-13 | VentaController, VentaPanel, ConsultasVentaJdbc, CatalogoRepository | `VentaController.cargar`, `VentaPanel.mostrarTiendas`, `VentaPanel.mostrarUsuarios`, `ConsultasVentaJdbc.listarTiendas`, `ConsultasVentaJdbc.listarUsuarios`, `CatalogoRepository.listarTiendas`, `CatalogoRepository.listarUsuarios`; archivo `docker/mariadb/init/02_seed.sql` | CP-17, CP-121 | Cumplido |
 | RF-14 | VentaHistorialController, VentaHistorialPanel, VentaHistorialTableModel, CriteriosHistorialVentas, ConsultasVentaJdbc, VentaRepository | `VentaHistorialController.cargar`, `VentaHistorialController.abrirQr`, `VentaHistorialPanel.mostrarVentas`, `CriteriosHistorialVentas.de`, `CriteriosHistorialVentas.cumple`, `ConsultasVentaJdbc.listarHistorial`, `VentaRepository.listarHistorial` | CP-18, CP-19 | Cumplido |
 | RF-15 | VentaController, VentaPanel, Mensajes, VentaService, VentaRepository | `VentaController.vender`, `VentaPanel.alVender`, `Mensajes.confirmar`, `VentaService.registrarVenta`, `VentaRepository.registrarVenta` | CP-20 | Cumplido |
 | RF-16 | RegistradorBroker, ConfiguracionServicio, Main | `RegistradorBroker.registrarConReintentos`, `RegistradorBroker.registrarUnaVez`, `RegistradorBroker.iniciarEnSegundoPlano`, `RegistradorBroker.serviciosDelSistema`, `ConfiguracionServicio.desdeEntorno` | CP-21 | Cumplido |
 | RF-17 | ActualizarTiendaVentaManejador, VentaService, ParametrosSolicitud, VentaRepository | `ActualizarTiendaVentaManejador.ejecutar`, `VentaService.registrarVenta`, `ParametrosSolicitud.enteroPositivo`, `VentaRepository.registrarVenta` | CP-22, CP-23 | Cumplido |
 | RF-18 | VentaRepository, VentaService, ActualizarTiendaVentaManejador | `VentaRepository.registrarVenta` (lectura con `SELECT ... FOR UPDATE`), `VentaService.registrarVenta` | CP-24, CP-101 | Cumplido |
-| RF-19 | ListarTiendasManejador, CatalogoRepository | `ListarTiendasManejador.ejecutar`, `CatalogoRepository.listarTiendas` | CP-25 | Cumplido |
-| RF-20 | ListarUsuariosManejador, ConsultasVentaJdbc, CatalogoRepository | `ListarUsuariosManejador.ejecutar`, `ConsultasVentaJdbc.listarUsuariosProveedores`, `CatalogoRepository.listarUsuariosPorRol` | CP-26 | Cumplido |
-| RF-21 | ListarInventarioManejador, MercanciaServiceJdbc, MercanciaRepository | `ListarInventarioManejador.ejecutar`, `MercanciaServiceJdbc.listar`, `MercanciaRepository.listar` | CP-27 | Cumplido |
+| RF-19 | ListarTiendasManejador, CatalogoRepository | `ListarTiendasManejador.ejecutar`, `CatalogoRepository.listarTiendas` | CP-25, CP-122 | Cumplido |
+| RF-20 | ListarUsuariosManejador, ConsultasVentaJdbc, CatalogoRepository | `ListarUsuariosManejador.ejecutar`, `ConsultasVentaJdbc.listarUsuariosProveedores`, `CatalogoRepository.listarUsuariosPorRol` | CP-26, CP-122 | Cumplido |
+| RF-21 | ListarInventarioManejador, MercanciaServiceJdbc, MercanciaRepository | `ListarInventarioManejador.ejecutar`, `MercanciaServiceJdbc.listar`, `MercanciaRepository.listar` | CP-27, CP-122 | Cumplido |
 | RF-22 | ObtenerQrManejador, ParametrosSolicitud, MercanciaServiceJdbc, QrService | `ObtenerQrManejador.ejecutar`, `ParametrosSolicitud.textoObligatorio`, `MercanciaServiceJdbc.asegurarQr`, `QrService.obtenerImagenQRBytes` | CP-28 | Cumplido |
 | RF-23 | ListarPreciosProductoManejador, ParametrosSolicitud, ProductoServiceJdbc, HistorialPrecioRepository | `ListarPreciosProductoManejador.ejecutar`, `ParametrosSolicitud.enteroPositivo`, `ProductoServiceJdbc.listarHistorialPrecios`, `HistorialPrecioRepository.listar` | CP-29 | Cumplido |
-| RF-24 | DespachadorSolicitudes, ManejadorConexionServicio, JsonServicio | `DespachadorSolicitudes.despachar`, `ManejadorConexionServicio.run`, `JsonServicio.deserializarSolicitud`, `JsonServicio.serializarRespuesta` | CP-30 | Cumplido |
+| RF-24 | DespachadorSolicitudes, ManejadorConexionServicio, JsonServicio | `DespachadorSolicitudes.despachar`, `ManejadorConexionServicio.run`, `JsonServicio.deserializarSolicitud`, `JsonServicio.serializarRespuesta` | CP-30, CP-123 | Cumplido |
 
 ## Sistema 2 (cliente)
 
 | Requisito | Clase(s) | Método(s) o archivo | Casos de prueba | Estado |
 |---|---|---|---|---|
 | RF-25 | RegistroVentaController, VentaService, EjecutorAsincrono, RegistroVentaFrame | `RegistroVentaController.cargarListas`, `VentaService.cargarCatalogos`, `EjecutorAsincrono.ejecutar`, `RegistroVentaFrame.mostrarIndicadorCarga` | CP-40, CP-41, CP-42 | Cumplido |
-| RF-26 | MercanciaTabla, Modelo, VentaService, FormateadorTexto | `MercanciaTabla.reemplazarUnidades`, `Modelo.reemplazar`, `VentaService.listarInventarioDisponible`, `FormateadorTexto.esEnAlmacen` | CP-43 | Cumplido |
+| RF-26 | MercanciaTabla, Modelo, VentaService, FormateadorTexto | `MercanciaTabla.reemplazarUnidades`, `Modelo.reemplazar`, `VentaService.listarInventarioDisponible`, `FormateadorTexto.esEnAlmacen` | CP-43, CP-124, CP-125 | Cumplido |
 | RF-27 | MercanciaFiltro, FormateadorTexto | `MercanciaFiltro.crearFiltro`, `FormateadorTexto.normalizar` | CP-44, CP-45, CP-46 | Cumplido |
-| RF-28 | VentaFormulario, TiendaDTO, VentaService | `VentaFormulario.actualizarCatalogos`, `TiendaDTO.toString`, `VentaService.listarTiendas` | CP-43 | Cumplido |
-| RF-29 | VentaFormulario, UsuarioDTO, VentaService | `VentaFormulario.actualizarCatalogos`, `UsuarioDTO.toString`, `VentaService.listarUsuarios` | CP-43 | Cumplido |
-| RF-30 | RegistroVentaFrame, RegistroVentaController | `RegistroVentaController.cargarListas`, `RegistroVentaFrame.mostrarIndicadorCarga` | CP-43 | Cumplido |
+| RF-28 | VentaFormulario, TiendaDTO, VentaService | `VentaFormulario.actualizarCatalogos`, `TiendaDTO.toString`, `VentaService.listarTiendas` | CP-43, CP-124, CP-125 | Cumplido |
+| RF-29 | VentaFormulario, UsuarioDTO, VentaService | `VentaFormulario.actualizarCatalogos`, `UsuarioDTO.toString`, `VentaService.listarUsuarios` | CP-43, CP-124, CP-125 | Cumplido |
+| RF-30 | RegistroVentaFrame, RegistroVentaController | `RegistroVentaController.cargarListas`, `RegistroVentaFrame.mostrarIndicadorCarga` | CP-43, CP-125 | Cumplido |
 | RF-31 | RegistroVentaController, RegistroVentaFrame, VentaFormulario | `RegistroVentaController.esVentaCompleta`, `RegistroVentaFrame.actualizarHabilitacion`, `VentaFormulario.setRegistrarHabilitado` | CP-47, CP-48, CP-49 | Cumplido |
-| RF-32 | RegistroVentaController, VentaService, RegistroVentaFrame, FormateadorTexto | `RegistroVentaController.registrarVenta`, `VentaService.registrarVenta`, `RegistroVentaFrame.mostrarMensajeExito`, `RegistroVentaFrame.limpiarFormulario`, `FormateadorTexto.fecha` | CP-50, CP-51 | Cumplido |
+| RF-32 | RegistroVentaController, VentaService, RegistroVentaFrame, FormateadorTexto | `RegistroVentaController.registrarVenta`, `VentaService.registrarVenta`, `RegistroVentaFrame.mostrarMensajeExito`, `RegistroVentaFrame.limpiarFormulario`, `FormateadorTexto.fecha` | CP-50, CP-51, CP-126 | Cumplido |
 | RF-33 | PresentadorErrores, TraductorErrores, OperacionDialog | `PresentadorErrores.informar`, `TraductorErrores.esReintentable`, `OperacionDialog.error` | CP-52, CP-61 | Cumplido |
 | RF-34 | ProductoController, VentaService, QrDTO, RegistroVentaFrame, QrPreviewDialog | `ProductoController.consultarQr`, `VentaService.obtenerQr`, `QrDTO.decodificarPng`, `RegistroVentaFrame.mostrarQr` | CP-53, CP-54 | Cumplido |
 | RF-35 | QrPreviewDialog | `QrPreviewDialog.guardarComoPng` | CP-55, CP-56, CP-57 | Cumplido |
-| RF-36 | ProductoController, VentaService, PrecioHistorialDTO, HistorialPrecioDialog, RegistroVentaFrame | `ProductoController.consultarHistorialPrecios`, `VentaService.obtenerHistorialPrecios`, `RegistroVentaFrame.mostrarHistorialPrecios` | CP-58 | Cumplido |
+| RF-36 | ProductoController, VentaService, PrecioHistorialDTO, HistorialPrecioDialog, RegistroVentaFrame | `ProductoController.consultarHistorialPrecios`, `VentaService.obtenerHistorialPrecios`, `RegistroVentaFrame.mostrarHistorialPrecios` | CP-58, CP-127 | Cumplido |
 | RF-37 | TraductorErrores, DescripcionError, PresentadorErrores | `TraductorErrores.describir`, `TraductorErrores.traducir`, `PresentadorErrores.informar` | CP-42, CP-52, CP-54, CP-69 | Cumplido |
 | RF-38 | PresentadorErrores, TraductorErrores, OperacionDialog, RegistroVentaFrame | `TraductorErrores.esReintentable`, `OperacionDialog.preguntarReintento`, `RegistroVentaFrame.mostrarDialogoReintentar` | CP-42, CP-59, CP-60, CP-61, CP-67 | Cumplido |
 | RF-39 | ClienteTCP, ConfiguracionNetwork | `ClienteTCP.enviarSolicitud`, `ClienteTCP.validarCorrelacion`, `ConfiguracionNetwork.desdeEntorno` | CP-40, CP-63, CP-69 | Cumplido |
@@ -80,7 +80,7 @@ que lo implementan y con los casos de prueba que lo verifican.
 | RF-43 | AdministradorRegistro, RegistroServicios | `AdministradorRegistro.atender`, `RegistroServicios.eliminar` | CP-74 | Cumplido |
 | RF-44 | RegistroServicios, BrokerServer | `RegistroServicios.getServicios`, `BrokerServer.getRegistro` | CP-75 | Cumplido |
 | RF-45 | Enrutador, ConectorProveedor, RegistroServicios | `Enrutador.enrutar`, `ConectorProveedor.enviar`, `RegistroServicios.buscar` | CP-76, CP-77 | Cumplido |
-| RF-46 | ManejadorConexion | `ManejadorConexion.run` | CP-78 | Cumplido |
+| RF-46 | ManejadorConexion | `ManejadorConexion.run` | CP-78, CP-79 | Cumplido |
 | RF-47 | ManejadorConexion, JsonBroker, Enrutador, AdministradorRegistro | `ManejadorConexion.run`, `ManejadorConexion.atenderSolicitud`, `JsonBroker.deserializarSolicitud`, `Enrutador.enrutar`, `AdministradorRegistro.atender` | CP-72, CP-79, CP-80 | Cumplido |
 | RF-48 | Enrutador, RegistroServicios | `Enrutador.enrutar`, `RegistroServicios.buscar` | CP-81 | Cumplido |
 | RF-49 | AdministradorRegistro | `AdministradorRegistro.atender` | CP-82 | Cumplido |
@@ -132,7 +132,7 @@ que lo implementan y con los casos de prueba que lo verifican.
 | RNF-32 | RegistroVentaFrame, VentaFormulario, MercanciaTabla (Sistema 2) | `RegistroVentaFrame.actualizarHabilitacion`, `VentaFormulario.setAlRegistrar`, `MercanciaTabla.setAlCambiarSeleccion` | CP-50 | Cumplido |
 | RNF-33 | TraductorErrores, PresentadorErrores, OperacionDialog (Sistema 2) | `TraductorErrores.traducir`, `PresentadorErrores.informar`, `OperacionDialog.error` | CP-42, CP-46, CP-52, CP-57, CP-64, CP-69 | Cumplido |
 | RNF-34 | ConexionBD | Archivo `docker/mariadb/init/02_seed.sql` | CP-33 | Cumplido |
-| RNF-35 | — | Archivo `docker-compose.yml` (`depends_on` con `condition: service_healthy` y `healthcheck`) | CP-116, CP-117 | Cumplido |
+| RNF-35 | No aplica (configuración de Docker) | Archivo `docker-compose.yml` (`depends_on` con `condition: service_healthy` y `healthcheck`) | CP-116, CP-117 | Cumplido |
 | RNF-36 | AppContext, QrService | `AppContext.directorioQr`; archivo `docker-compose.yml` (volumen `qr_storage`) | CP-39 | Cumplido |
 | RNF-37 | CodigoError (Common); Enrutador, BitacoraBroker (Broker); TraductorErrores (Sistema 2) | `Enrutador.enrutar`, `BitacoraBroker.registrarSolicitud`, `TraductorErrores.traducir` | CP-111, CP-118, CP-119 | Cumplido |
 

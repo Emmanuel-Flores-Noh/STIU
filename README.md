@@ -60,6 +60,43 @@ java -jar sistema-cliente/target/sistema-cliente.jar
 
 También puede correr en Docker con `docker compose --profile client up --build` si tienes un servidor X11.
 
+### Interfaz gráfica del Sistema 1
+
+En Docker el Sistema 1 corre sin pantalla: atiende al Broker, pero no abre su ventana (en la bitácora aparece `[UI] Entorno sin pantalla: interfaz gráfica deshabilitada.`). Para usar la interfaz del administrador, ejecuta el Broker y el Sistema 1 con sus jar y deja solo MariaDB en Docker:
+
+1. Compila los jar (`mvn clean package`) y detén la pila si está encendida (`docker compose down`).
+2. Levanta solo la base: `docker compose up -d mariadb`.
+3. En una terminal, inicia el Broker:
+
+    ```bash
+    java -jar broker/target/broker.jar
+    ```
+
+4. En otra terminal, carga `.env`, apunta los hosts a tu equipo e inicia el Sistema 1. Se abre la ventana **Inventario UADY - Administrador** y el sistema se registra en el Broker.
+
+    Linux o macOS:
+
+    ```bash
+    set -a; . ./.env; set +a
+    export DB_HOST=localhost BROKER_HOST=localhost SERVICE_HOST=localhost QR_DIR=storage/qr
+    java -jar sistema-centralizado/target/sistema-centralizado.jar
+    ```
+
+    Windows (PowerShell):
+
+    ```powershell
+    Get-Content .env | Where-Object { $_ -match '^\s*[A-Z_]+=' } | ForEach-Object {
+        $nombre, $valor = $_ -split '=', 2; Set-Item "env:$nombre" $valor
+    }
+    $env:DB_HOST = "localhost"; $env:BROKER_HOST = "localhost"
+    $env:SERVICE_HOST = "localhost"; $env:QR_DIR = "storage/qr"
+    java -jar sistema-centralizado/target/sistema-centralizado.jar
+    ```
+
+5. Si también quieres el Sistema 2, ejecútalo como siempre: `java -jar sistema-cliente/target/sistema-cliente.jar`.
+
+El Broker también corre como jar porque, dentro de Docker, no puede alcanzar al Sistema 1 en `localhost`. Los QR generados se guardan en `storage/qr/`, que está en `.gitignore`.
+
 **Desde el IDE:** usa las configuraciones de [.run/](.run/) con JDK 21. Levanta solo la base con `docker compose up -d mariadb` y, como los servicios corren fuera de Docker, cambia en `.env` `DB_HOST`, `BROKER_HOST` y `SERVICE_HOST` a `localhost`, y define `QR_DIR=storage/qr`. El Sistema 1 lee `.env` desde su configuración de ejecución; si lo lanzas con `java -jar`, exporta antes `DB_HOST`, `DB_USER` y `DB_PASSWORD`.
 
 **Orden de arranque:** `docker compose up` inicia MariaDB, espera a que esté lista, inicia el Broker y por último el Sistema 1, que se registra en el Broker al arrancar. El Sistema 2 se abre cuando la pila ya está arriba; si el Sistema 1 aún no se registra, muestra un aviso con la opción de reintentar.
@@ -136,4 +173,4 @@ Dentro de cada módulo el código se separa en los paquetes `network`, `service`
 - [Documentación inicial](docs/01_documentacion_inicial/): requisitos, casos de uso, base de datos y contrato de interacciones.
 - [Entrega de arquitectura](docs/02_entrega_arquitectura/): diagramas de componentes, de secuencia y de despliegue.
 - [Entrega de construcción](docs/03_entrega_construccion/): propuesta, ERS y diagramas de clases.
-- [Entrega final](docs/04_entrega_final/): planes de pruebas de caja negra (CP-01 a CP-119) y manuales.
+- [Entrega final](docs/04_entrega_final/): planes de pruebas de caja negra (CP-01 a CP-127) y manuales.
