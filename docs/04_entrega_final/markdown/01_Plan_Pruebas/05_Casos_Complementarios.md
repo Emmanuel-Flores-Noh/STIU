@@ -25,7 +25,7 @@ En los demás requisitos uno de los tres tipos no aplica, o ya está cubierto po
 
 | Elemento | Valor |
 |---|---|
-| Versión probada | `fe60fd4` (rama `dev/adrian`) |
+| Versión probada | `fe60fd4` (rama `release/1.0.1`) |
 | Fecha de ejecución | 2026-12-02 |
 | Sistema operativo | CachyOS Linux (amd64) con escritorio KDE |
 | Java / Maven | OpenJDK 21, Maven 3.9 |
