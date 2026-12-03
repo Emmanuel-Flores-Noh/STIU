@@ -27,6 +27,12 @@ public final class MercanciaServiceJdbc implements MercanciaService {
     private final MercanciaRepository mercancia = new MercanciaRepository();
     private final ProductoRepository productos = new ProductoRepository();
 
+    /**
+     * Crea el servicio sobre MariaDB.
+     *
+     * @param conexiones proveedor de conexiones a la base de datos
+     * @param qrService  genera los PNG de los QR en su directorio de almacenamiento
+     */
     public MercanciaServiceJdbc(ProveedorConexion conexiones, QrService qrService) {
         this.transacciones = new Transacciones(conexiones);
         this.qrService = Objects.requireNonNull(qrService, "qrService");
@@ -44,12 +50,15 @@ public final class MercanciaServiceJdbc implements MercanciaService {
     @Override
     public Mercancia registrar(int idProducto, String numeroSerie) {
         String serie = MercanciaValidator.normalizarSerie(numeroSerie);
+        // El rollback no alcanza al disco: se guarda la ruta del PNG para borrarlo si la transacción falla.
         AtomicReference<String> pngGenerado = new AtomicReference<>();
         try {
             return transacciones.escribir("registrar la unidad " + serie, c -> {
                 Producto producto = productos.buscar(c, idProducto, false)
                         .orElseThrow(() -> new NegocioException(
                                 "El producto seleccionado ya no existe; actualiza la lista."));
+                // Se inserta antes de generar el PNG: una serie duplicada falla aquí y no llega a
+                // sobrescribir el PNG de la unidad que ya existe con ese nombre de archivo.
                 insertar(c, new Mercancia(serie, idProducto, EstadoMercancia.EN_ALMACEN, null));
 
                 String rutaQr = QrUnidades.generar(qrService, serie, producto);
@@ -58,6 +67,7 @@ public final class MercanciaServiceJdbc implements MercanciaService {
                 return new Mercancia(serie, idProducto, EstadoMercancia.EN_ALMACEN, rutaQr);
             });
         } catch (RuntimeException e) {
+            // Transacciones ya hizo rollback de la unidad; falta quitar el PNG para no dejarlo huérfano.
             QrUnidades.borrarSilenciosamente(pngGenerado.get());
             throw e;
         }
@@ -67,6 +77,8 @@ public final class MercanciaServiceJdbc implements MercanciaService {
     public Mercancia asegurarQr(String numeroSerie) {
         Objects.requireNonNull(numeroSerie, "numeroSerie");
         return transacciones.escribir("generar el QR de " + numeroSerie, c -> {
+            // Fila bloqueada: si dos pantallas piden el mismo QR a la vez, la segunda espera y
+            // encuentra el PNG ya generado en lugar de escribirlo de nuevo.
             Mercancia unidad = mercancia.buscar(c, numeroSerie, true)
                     .orElseThrow(() -> new NegocioException(
                             "La unidad " + numeroSerie + " ya no existe; actualiza la lista."));

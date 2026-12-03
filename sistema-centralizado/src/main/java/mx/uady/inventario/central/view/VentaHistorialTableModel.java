@@ -7,29 +7,54 @@ import java.util.List;
 
 import javax.swing.table.AbstractTableModel;
 
-/** Modelo de la tabla de ventas históricas. */
+/**
+ * Modelo de la tabla de ventas históricas.
+ *
+ * @serial exclude Modelo de una tabla de Swing que no se serializa.
+ */
 public final class VentaHistorialTableModel extends AbstractTableModel {
 
     private static final long serialVersionUID = 1L;
     private static final DateTimeFormatter FORMATO = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
+    /** Columna «ID» de la venta. */
     public static final int COL_ID = 0;
+    /** Columna «Número de serie». */
     public static final int COL_SERIE = 1;
+    /** Columna «Producto». */
     public static final int COL_PRODUCTO = 2;
+    /** Columna «Tienda». */
     public static final int COL_TIENDA = 3;
+    /** Columna «Usuario». */
     public static final int COL_USUARIO = 4;
+    /** Columna «Fecha», con formato aaaa-mm-dd hh:mm. */
     public static final int COL_FECHA = 5;
 
     private static final String[] COLUMNAS = {"ID", "Número de serie", "Producto",
         "Tienda", "Usuario", "Fecha"};
     private final List<VentaHistorial> filas = new ArrayList<>();
 
+    /** Crea el modelo sin filas. */
+    public VentaHistorialTableModel() {
+    }
+
+    /**
+     * Sustituye todas las filas.
+     *
+     * @param ventas ventas a mostrar, en el orden recibido
+     */
     public void setFilas(List<VentaHistorial> ventas) {
         filas.clear();
         filas.addAll(ventas);
         fireTableDataChanged();
     }
 
+    /**
+     * Devuelve la venta de una fila del modelo.
+     *
+     * @param fila índice en el modelo (no en la vista ordenada)
+     * @return venta de esa fila
+     */
     public VentaHistorial getFila(int fila) {
         return filas.get(fila);
     }

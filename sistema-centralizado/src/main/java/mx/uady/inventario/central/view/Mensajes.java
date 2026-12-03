@@ -46,6 +46,9 @@ public final class Mensajes {
      * Si el mismo texto ya está en pantalla o se cerró hace menos de
      * {@value #SILENCIO_TRAS_CERRAR_MS} ms (p. ej. varias pantallas que fallan sin base de datos),
      * no se repite: cada pantalla sigue indicando el fallo en su línea de estado.
+     *
+     * @param padre componente sobre el que se centra el diálogo
+     * @param error excepción a describir; el detalle técnico solo va al registro
      */
     public static void mostrarError(Component padre, Throwable error) {
         String texto = describir(error);
@@ -76,12 +79,23 @@ public final class Mensajes {
         return !ERRORES_VISIBLES.contains(texto) && (cerrado == null || ahora - cerrado >= SILENCIO_TRAS_CERRAR_MS);
     }
 
-    /** Muestra un diálogo informativo. */
+    /**
+     * Muestra un diálogo informativo.
+     *
+     * @param padre componente sobre el que se centra el diálogo
+     * @param texto mensaje en español para el administrador
+     */
     public static void mostrarInfo(Component padre, String texto) {
         enEdt(() -> JOptionPane.showMessageDialog(padre, texto, "Información", JOptionPane.INFORMATION_MESSAGE));
     }
 
-    /** Pide confirmación al usuario; debe llamarse desde el hilo de Swing. */
+    /**
+     * Pide confirmación al usuario; debe llamarse desde el hilo de Swing.
+     *
+     * @param padre    componente sobre el que se centra el diálogo
+     * @param pregunta pregunta con los datos de la acción a confirmar
+     * @return {@code true} si el usuario elige «Sí»
+     */
     public static boolean confirmar(Component padre, String pregunta) {
         // Botones explícitos: los de JOptionPane salen en el idioma de la JVM (p. ej. "Yes/No").
         Object[] opciones = {"Sí", "No"};

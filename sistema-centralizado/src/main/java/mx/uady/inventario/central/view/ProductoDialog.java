@@ -39,6 +39,8 @@ import mx.uady.inventario.common.modelo.Producto;
 /**
  * Formulario modal para crear o editar un producto.
  * Valida los datos antes de entregarlos al callback de guardado; no accede a servicios.
+ *
+ * @serial exclude Componente de Swing que no se serializa.
  */
 public class ProductoDialog extends JDialog {
 
@@ -59,7 +61,12 @@ public class ProductoDialog extends JDialog {
 
     private Consumer<Producto> alGuardar = producto -> { };
 
-    /** @param inicial producto a editar, o {@code null} para crear uno nuevo */
+    /**
+     * Crea el formulario, vacío o con los datos del producto a editar.
+     *
+     * @param propietario ventana sobre la que se abre el diálogo modal
+     * @param inicial     producto a editar, o {@code null} para crear uno nuevo
+     */
     public ProductoDialog(Window propietario, Producto inicial) {
         super(propietario, inicial == null ? "Nuevo producto" : "Editar producto", ModalityType.APPLICATION_MODAL);
         this.idProducto = inicial == null ? 0 : inicial.idProducto();
@@ -213,11 +220,20 @@ public class ProductoDialog extends JDialog {
 
     // ---- API para el controlador ----
 
+    /**
+     * Acción que recibe el producto cuando los datos son válidos.
+     *
+     * @param accion recibe el producto normalizado, con el id original si se está editando
+     */
     public void alGuardar(Consumer<Producto> accion) {
         this.alGuardar = accion;
     }
 
-    /** Controles que se bloquean mientras se guarda. */
+    /**
+     * Controles que se bloquean mientras se guarda.
+     *
+     * @return nombre, descripción, precio, Guardar y Cancelar, en ese orden
+     */
     public Component[] controles() {
         return new Component[] {nombre, descripcion, precio, guardar, cancelar};
     }

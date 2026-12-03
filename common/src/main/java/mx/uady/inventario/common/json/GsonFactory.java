@@ -8,13 +8,21 @@ import com.google.gson.GsonBuilder;
  */
 public final class GsonFactory {
 
+    /**
+     * Contructor para el Gson usado para el proyecto
+     */
     private GsonFactory() {}
 
+    /**
+     * Crea un constructor para gson que se utilizará en el proyecto
+     * @return Retorna un builder gson
+     */
     private static Gson create() {
         return new GsonBuilder()
                 .registerTypeAdapter(java.time.LocalDateTime.class, new LocalDateTimeAdapter())
                 .create();
     }
 
+    /**     Gson por defecto    */
     public static final Gson DEFAULT = create();
 }

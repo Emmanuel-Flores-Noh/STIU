@@ -4,10 +4,25 @@ import mx.uady.inventario.broker.network.BrokerServer;
 import mx.uady.inventario.broker.util.ConfiguracionBroker;
 
 /**
- * Punto de entrada para el broker
+ * Punto de entrada del servidor Broker.
+ *
+ * <p>Lee la configuracion desde variables de entorno, arranca el {@link BrokerServer},
+ * registra el apagado ordenado mediante un shutdown hook y mantiene el proceso activo
+ * hasta recibir la senal de terminacion.</p>
  */
 public class Main {
 
+    /**
+     * Constructor privado para evitar la instanciacion de la clase de arranque.
+     */
+    private Main() {
+    }
+
+    /**
+     * Inicia el servidor Broker con la configuracion leida de las variables de entorno.
+     *
+     * @param args argumentos de linea de comandos (no utilizados)
+     */
     public static void main(String[] args) {
         ConfiguracionBroker configuracion = ConfiguracionBroker.desdeEntorno();
 

@@ -20,6 +20,9 @@ import java.util.Objects;
  */
 public class VentaRepository {
 
+    // FOR UPDATE bloquea la fila de la unidad hasta el commit o el rollback. Si llegan dos ventas de
+    // la misma unidad al mismo tiempo, la segunda espera y, al continuar, ya lee el estado VENDIDO
+    // (RF-18, RNF-15).
     private static final String CONSULTAR_MERCANCIA =
             "SELECT estado FROM mercancia WHERE numero_serie = ? FOR UPDATE";
     private static final String EXISTE_TIENDA =
@@ -89,6 +92,8 @@ public class VentaRepository {
         try (Connection conexion = connectionProvider.abrir()) {
             conexion.setAutoCommit(false);
             try {
+                // La unidad se bloquea primero para que las demás validaciones, el alta de la venta y
+                // el cambio de estado ocurran sin que otra transacción pueda venderla en medio (RF-17).
                 validarMercanciaDisponible(conexion, numeroSerie);
                 validarExistencia(conexion, EXISTE_TIENDA, idTienda, "La tienda no existe");
                 validarExistencia(conexion, EXISTE_USUARIO, idUsuario, "El usuario no existe");
@@ -97,6 +102,9 @@ public class VentaRepository {
                 conexion.commit();
                 return new VentaResultado(numeroSerie, idTienda, obtenerFechaVenta(conexion, numeroSerie));
             } catch (IllegalArgumentException error) {
+                // Regla de negocio incumplida (unidad vendida, tienda o usuario inexistente): se relanza
+                // sin envolver para conservar su mensaje: DespachadorSolicitudes lo responde como
+                // PARAMETROS_INVALIDOS. Los demás errores se envuelven y terminan como ERROR_INTERNO.
                 rollback(conexion, error);
                 throw error;
             } catch (SQLException error) {
@@ -158,6 +166,8 @@ public class VentaRepository {
         }
     }
 
+    // La fecha la asigna MariaDB con CURRENT_TIMESTAMP, así que se lee después del commit. Se toma la
+    // venta de mayor id porque es la que esta transacción acaba de insertar.
     private LocalDateTime obtenerFechaVenta(Connection conexion, String numeroSerie) throws SQLException {
         String consulta = "SELECT fecha_venta FROM ventas WHERE numero_serie = ? " + "ORDER BY id_venta DESC LIMIT 1";
         try (PreparedStatement sentencia = conexion.prepareStatement(consulta)) {
@@ -191,6 +201,10 @@ public class VentaRepository {
     /**
      * Historial de ventas con el producto, la tienda y el usuario de cada una,
      * de la más reciente a la más antigua.
+     *
+     * @param conexion conexión abierta a MariaDB
+     * @return ventas registradas; lista vacía si no hay ninguna
+     * @throws SQLException si la consulta falla
      */
     public List<VentaHistorial> listarHistorial(Connection conexion) throws SQLException {
         try (PreparedStatement sentencia = conexion.prepareStatement(LISTAR_HISTORIAL);

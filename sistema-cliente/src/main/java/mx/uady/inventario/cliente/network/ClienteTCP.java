@@ -77,9 +77,18 @@ public class ClienteTCP {
         return respuesta;
     }
 
+    /**
+     * Convierte una línea JSON recibida del Broker en una instancia de {@link Respuesta}.
+     *
+     * @param linea trama JSON de respuesta sin salto de línea
+     * @return respuesta deserializada y no nula
+     * @throws ComunicacionException si el JSON es inválido o no produce una instancia válida de {@link Respuesta}
+     */
     private Respuesta interpretar(String linea) throws ComunicacionException {
         try {
             Respuesta respuesta = gson.fromJson(linea, Respuesta.class);
+            // Gson devuelve null tanto si la línea viene vacía como si el JSON es "null";
+            // en ambos casos no hay un objeto Respuesta válido y se clasifica como RESPUESTA_INVALIDA.
             if (respuesta == null) {
                 throw new ComunicacionException(ComunicacionError.RESPUESTA_INVALIDA, "El Broker envió una respuesta vacía.", null);
             }
@@ -89,10 +98,19 @@ public class ClienteTCP {
         }
     }
 
-    /** Rechaza una respuesta cuyo idSolicitud sea distinto al de la solicitud enviada. */
+    /**
+     * Valida que el identificador de solicitud de la respuesta coincida con el de la solicitud enviada.
+     *
+     * @param solicitud solicitud original enviada al Broker
+     * @param respuesta respuesta recibida desde el Broker
+     * @throws ComunicacionException si ambos identificadores están presentes y difieren
+     */
     private static void validarCorrelacion(Solicitud solicitud, Respuesta respuesta) throws ComunicacionException {
         String esperado = solicitud.getIdSolicitud();
         String recibido = respuesta.getIdSolicitud();
+        // Se omite la validación cuando cualquiera de los dos ids es null (RNF-28): permite
+        // tolerar respuestas parciales o de prueba sin idSolicitud sin rechazarlas indebidamente
+        // mientras no exista un identificador no nulo que contradiga la correlación.
         if (esperado != null && recibido != null && !esperado.equals(recibido)) {
             throw new ComunicacionException(ComunicacionError.RESPUESTA_INVALIDA,
                     "El idSolicitud de la respuesta no coincide con el de la solicitud.", null);

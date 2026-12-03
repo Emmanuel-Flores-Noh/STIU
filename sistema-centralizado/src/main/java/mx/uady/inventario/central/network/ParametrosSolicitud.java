@@ -46,8 +46,10 @@ final class ParametrosSolicitud {
         return leer(parametros, nombre, valor -> {
             int numero;
             try {
-                numero = valor.getAsInt();
-            } catch (NumberFormatException | UnsupportedOperationException e) {
+                // getAsInt() truncaría 1.5 a 1 y daría la vuelta con 4294967297; intValueExact()
+                // rechaza ambos con ArithmeticException.
+                numero = valor.getAsBigDecimal().intValueExact();
+            } catch (NumberFormatException | ArithmeticException | UnsupportedOperationException e) {
                 throw new IllegalArgumentException("El parámetro " + nombre + " debe ser un entero", e);
             }
             if (numero <= 0) {

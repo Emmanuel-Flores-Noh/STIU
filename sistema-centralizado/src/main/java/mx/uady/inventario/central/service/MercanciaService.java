@@ -18,12 +18,15 @@ public interface MercanciaService {
      *
      * @param idProducto producto a filtrar, o {@code null} para todos
      * @param estado     estado a filtrar, o {@code null} para todos
+     * @return unidades que cumplen ambos filtros
      */
     List<Mercancia> listar(Integer idProducto, EstadoMercancia estado);
 
     /**
      * Registra una unidad nueva en estado {@link EstadoMercancia#EN_ALMACEN} y genera su QR.
      *
+     * @param idProducto  producto al que pertenece la unidad; debe existir
+     * @param numeroSerie serie de la unidad; se recortan los espacios al inicio y al final
      * @return la unidad registrada, con la ruta de su QR
      */
     Mercancia registrar(int idProducto, String numeroSerie);
@@ -32,6 +35,7 @@ public interface MercanciaService {
      * Garantiza que la unidad tenga su PNG de QR: si no tiene ruta o el archivo ya no existe,
      * lo genera y guarda la nueva ruta. Si ya existe, no hace nada.
      *
+     * @param numeroSerie serie de la unidad
      * @return la unidad con una ruta de QR válida
      * @throws NegocioException si la unidad no existe
      */

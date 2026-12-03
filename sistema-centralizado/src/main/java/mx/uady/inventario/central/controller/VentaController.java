@@ -38,6 +38,14 @@ public final class VentaController {
     private boolean recargaPendiente;
     private String avisoTrasCargar;
 
+    /**
+     * Conecta la pantalla de registro de ventas con sus fuentes de datos.
+     *
+     * @param cargarMercancias obtiene las unidades en almacén y los nombres de producto
+     * @param cargarCatalogos  obtiene las tiendas y los usuarios
+     * @param ventaService     registra la venta con las mismas reglas que la operación remota
+     * @param vista            panel de ventas cuyas acciones atiende el controlador
+     */
     public VentaController(MercanciasCargador cargarMercancias, CatalogosCargador cargarCatalogos,
             VentaService ventaService, VentaPanel vista) {
         this.cargarMercancias = Objects.requireNonNull(cargarMercancias, "cargarMercancias");
@@ -50,12 +58,20 @@ public final class VentaController {
         vista.alVender(this::vender);
     }
 
-    /** Sustituye el diálogo de confirmación (p. ej. en pruebas sin pantalla). */
+    /**
+     * Sustituye el diálogo de confirmación (p. ej. en pruebas sin pantalla).
+     *
+     * @param confirmar recibe la pregunta y devuelve {@code true} si se confirma la venta
+     */
     public void setConfirmar(Predicate<String> confirmar) {
         this.confirmar = Objects.requireNonNull(confirmar, "confirmar");
     }
 
-    /** Se invoca tras registrar una venta (para refrescar Mercancía, Productos e Historial). */
+    /**
+     * Se invoca tras registrar una venta (para refrescar Mercancía, Productos e Historial).
+     *
+     * @param accion acción que se ejecuta en el hilo de Swing después de cada venta
+     */
     public void setAlRegistrarVenta(Runnable accion) {
         this.alRegistrarVenta = Objects.requireNonNull(accion, "accion");
     }
@@ -146,29 +162,55 @@ public final class VentaController {
     private record Datos(DatosMercancias mercancias, Catalogos catalogos) {
     }
 
-    /** Unidades disponibles para vender y el nombre de cada producto. */
+    /**
+     * Unidades disponibles para vender y el nombre de cada producto.
+     *
+     * @param mercancias      unidades en estado En almacén
+     * @param nombresProducto nombre de cada producto por su identificador
+     */
     public record DatosMercancias(List<Mercancia> mercancias, Map<Integer, String> nombresProducto) {
+        /** Guarda copias inmutables de las listas recibidas. */
         public DatosMercancias {
             mercancias = List.copyOf(mercancias);
             nombresProducto = Map.copyOf(nombresProducto);
         }
     }
 
-    /** Tiendas y usuarios que se pueden elegir al vender. */
+    /**
+     * Tiendas y usuarios que se pueden elegir al vender.
+     *
+     * @param tiendas  tiendas del catálogo
+     * @param usuarios usuarios del catálogo
+     */
     public record Catalogos(List<TiendaAlmacen> tiendas, List<Usuario> usuarios) {
+        /** Guarda copias inmutables de las listas recibidas. */
         public Catalogos {
             tiendas = List.copyOf(tiendas);
             usuarios = List.copyOf(usuarios);
         }
     }
 
+    /** Fuente de las unidades disponibles; se ejecuta fuera del hilo de Swing. */
     @FunctionalInterface
     public interface MercanciasCargador {
+        /**
+         * Lee las unidades en almacén y los nombres de producto.
+         *
+         * @return datos para la tabla de unidades
+         * @throws Exception si falla la consulta; se muestra al administrador
+         */
         DatosMercancias cargar() throws Exception;
     }
 
+    /** Fuente de las tiendas y los usuarios; se ejecuta fuera del hilo de Swing. */
     @FunctionalInterface
     public interface CatalogosCargador {
+        /**
+         * Lee las tiendas y los usuarios.
+         *
+         * @return datos para los combos de tienda y usuario
+         * @throws Exception si falla la consulta; se muestra al administrador
+         */
         Catalogos cargar() throws Exception;
     }
 }

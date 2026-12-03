@@ -16,6 +16,11 @@ public final class QrUnidades {
     }
 
     /**
+     * Genera el PNG del QR de la unidad en el directorio del {@link QrService}.
+     *
+     * @param qrService   servicio que codifica y escribe el PNG
+     * @param numeroSerie serie de la unidad; también es el nombre del archivo
+     * @param producto    producto de la unidad, cuyo id y nombre van en el contenido del QR
      * @return ruta del PNG generado
      * @throws ValidacionException  si el número de serie no sirve como nombre de archivo
      * @throws AccesoDatosException si no se pudo escribir el archivo
@@ -35,7 +40,12 @@ public final class QrUnidades {
         }
     }
 
-    /** {@code true} si la ruta apunta a un PNG que todavía existe. */
+    /**
+     * Indica si la ruta guardada apunta a un PNG que todavía existe.
+     *
+     * @param rutaQr ruta guardada en la base de datos, o {@code null}
+     * @return {@code true} si el archivo existe; {@code false} si es nula, inválida o no existe
+     */
     public static boolean existe(String rutaQr) {
         try {
             return rutaQr != null && Files.isRegularFile(Path.of(rutaQr));
@@ -44,7 +54,11 @@ public final class QrUnidades {
         }
     }
 
-    /** Borra el PNG si existe; se usa al deshacer un registro que ya lo había generado. */
+    /**
+     * Borra el PNG si existe; se usa al deshacer un registro que ya lo había generado.
+     *
+     * @param rutaQr ruta del PNG a borrar, o {@code null} si no llegó a generarse
+     */
     public static void borrarSilenciosamente(String rutaQr) {
         try {
             if (rutaQr != null) {

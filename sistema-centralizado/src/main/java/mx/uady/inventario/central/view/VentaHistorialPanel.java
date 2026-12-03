@@ -26,7 +26,11 @@ import mx.uady.inventario.central.view.comun.Documentos;
 import mx.uady.inventario.central.view.comun.ResumenTabla;
 import mx.uady.inventario.central.view.comun.TablaFiltrable;
 
-/** Historial de ventas con filtros por tienda, producto, rango de fechas y número de serie. */
+/**
+ * Historial de ventas con filtros por tienda, producto, rango de fechas y número de serie.
+ *
+ * @serial exclude Componente de Swing que no se serializa.
+ */
 public final class VentaHistorialPanel extends JPanel {
 
     private static final long serialVersionUID = 1L;
@@ -53,6 +57,7 @@ public final class VentaHistorialPanel extends JPanel {
     private Runnable alAbrirQr = () -> { };
     private boolean ajustandoCombos;
 
+    /** Crea la pestaña con los filtros, la tabla de ventas y el botón Abrir QR. */
     public VentaHistorialPanel() {
         super(new BorderLayout(0, 8));
         setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
@@ -161,6 +166,11 @@ public final class VentaHistorialPanel extends JPanel {
 
     // ---- API para el controlador ----
 
+    /**
+     * Muestra las ventas, rellena los combos de tienda y producto y aplica los filtros actuales.
+     *
+     * @param ventas ventas de la más reciente a la más antigua
+     */
     public void mostrarVentas(List<VentaHistorial> ventas) {
         ajustandoCombos = true;
         try {
@@ -173,26 +183,58 @@ public final class VentaHistorialPanel extends JPanel {
         aplicarFiltros();
     }
 
+    /**
+     * Venta seleccionada en la tabla.
+     *
+     * @return la venta, o vacío si no hay selección
+     */
     public Optional<VentaHistorial> seleccionada() {
         return tablaFiltrable.seleccionada();
     }
 
+    /**
+     * Muestra un texto en la línea de estado de la pestaña.
+     *
+     * @param texto mensaje para el administrador
+     */
     public void setEstado(String texto) {
         estado.setText(texto);
     }
 
+    /**
+     * Acción del botón Actualizar.
+     *
+     * @param accion acción que recarga el historial
+     */
     public void alActualizar(Runnable accion) {
         alActualizar = accion;
     }
 
+    /**
+     * Acción del botón Abrir QR y del doble clic en una venta.
+     *
+     * @param accion acción que abre el QR de la unidad vendida
+     */
     public void alAbrirQr(Runnable accion) {
         alAbrirQr = accion;
     }
 
+    /**
+     * Controles que se bloquean mientras hay una operación en curso.
+     *
+     * @return botones Actualizar y Abrir QR y la tabla
+     */
     public Componentes controles() {
         return new Componentes(actualizar, abrirQr, tabla);
     }
 
+    /**
+     * Controles de la pestaña que el controlador bloquea durante una carga.
+     *
+     * @param actualizar botón Actualizar
+     * @param abrirQr    botón Abrir QR
+     * @param tabla      tabla de ventas
+     */
     public record Componentes(JButton actualizar, JButton abrirQr, JTable tabla) {
     }
 }

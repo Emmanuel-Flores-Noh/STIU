@@ -26,14 +26,24 @@ public class MercanciaRepository {
             "INSERT INTO mercancia (numero_serie, id_producto, estado, ruta_qr) VALUES (?, ?, ?, ?)";
     private static final String ACTUALIZAR_QR = "UPDATE mercancia SET ruta_qr = ? WHERE numero_serie = ?";
 
+    /** Crea el repositorio; no guarda estado, cada método recibe la conexión a usar. */
+    public MercanciaRepository() {
+    }
+
     /**
      * Unidades ordenadas por número de serie.
      *
+     * @param conexion   conexión abierta a MariaDB
      * @param idProducto producto a filtrar, o {@code null} para todos
      * @param estado     estado a filtrar, o {@code null} para todos
+     * @return unidades que cumplen ambos filtros
+     * @throws SQLException si la consulta falla
      */
     public List<Mercancia> listar(Connection conexion, Integer idProducto, EstadoMercancia estado)
             throws SQLException {
+        // WHERE 1 = 1 permite agregar cada filtro con AND sin revisar si es el primero. Los valores van
+        // siempre como parámetros (?), nunca concatenados, y se asignan en el mismo orden en que se
+        // agregaron las condiciones.
         StringBuilder sql = new StringBuilder("SELECT " + COLUMNAS + " FROM mercancia WHERE 1 = 1");
         if (idProducto != null) {
             sql.append(" AND id_producto = ?");
@@ -61,7 +71,15 @@ public class MercanciaRepository {
         }
     }
 
-    /** Busca una unidad; con {@code bloquear} la reserva hasta el fin de la transacción. */
+    /**
+     * Busca una unidad; con {@code bloquear} la reserva hasta el fin de la transacción.
+     *
+     * @param conexion    conexión abierta; para bloquear debe estar dentro de una transacción
+     * @param numeroSerie serie de la unidad
+     * @param bloquear    {@code true} para leer con {@code SELECT ... FOR UPDATE}
+     * @return la unidad, o vacío si no existe
+     * @throws SQLException si la consulta falla
+     */
     public Optional<Mercancia> buscar(Connection conexion, String numeroSerie, boolean bloquear)
             throws SQLException {
         try (PreparedStatement sentencia = conexion.prepareStatement(bloquear ? BUSCAR + " FOR UPDATE" : BUSCAR)) {
@@ -75,6 +93,8 @@ public class MercanciaRepository {
     /**
      * Inserta la unidad.
      *
+     * @param conexion conexión de la transacción de alta
+     * @param unidad   unidad a guardar, con su serie ya normalizada
      * @throws SQLException con {@link #esClaveDuplicada} verdadero si el número de serie ya existe
      */
     public void insertar(Connection conexion, Mercancia unidad) throws SQLException {
@@ -87,7 +107,15 @@ public class MercanciaRepository {
         }
     }
 
-    /** @return {@code true} si la unidad existía y se actualizó */
+    /**
+     * Guarda la ruta del PNG del QR de la unidad.
+     *
+     * @param conexion    conexión de la transacción que generó el QR
+     * @param numeroSerie serie de la unidad
+     * @param rutaQr      ruta del PNG en el directorio de almacenamiento
+     * @return {@code true} si la unidad existía y se actualizó
+     * @throws SQLException si la actualización falla
+     */
     public boolean actualizarRutaQr(Connection conexion, String numeroSerie, String rutaQr) throws SQLException {
         try (PreparedStatement sentencia = conexion.prepareStatement(ACTUALIZAR_QR)) {
             sentencia.setString(1, rutaQr);
@@ -96,8 +124,16 @@ public class MercanciaRepository {
         }
     }
 
-    /** {@code true} si el error es una clave duplicada (el número de serie ya está registrado). */
+    /**
+     * Indica si el error es una clave duplicada (el número de serie ya está registrado).
+     *
+     * @param error excepción del driver; se revisa también su cadena de excepciones siguientes
+     * @return {@code true} si alguna lleva el código {@value #ERROR_CLAVE_DUPLICADA}
+     */
     public static boolean esClaveDuplicada(SQLException error) {
+        // numero_serie es la clave primaria y la base usa la intercalación utf8mb4_unicode_ci, que no
+        // distingue mayúsculas: por eso "sn-1" y "SN-1" chocan aquí (RF-07). El driver puede encadenar
+        // el error original detrás de otro, así que se revisa toda la cadena.
         for (SQLException actual = error; actual != null; actual = actual.getNextException()) {
             if (actual.getErrorCode() == ERROR_CLAVE_DUPLICADA) {
                 return true;

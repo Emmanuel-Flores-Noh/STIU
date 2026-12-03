@@ -10,10 +10,10 @@ public class UsuarioDTO {
     private String apellidoPaterno;
 
     /**
-     * Constructor
-     * @param idUsuario ID
-     * @param nombres Nombres
-     * @param apellidoPaterno Apellido paterno
+     * Constructor para el objeto DTO del usuario
+     * @param idUsuario id del usuario
+     * @param nombres nombre del usuario
+     * @param apellidoPaterno apellido paterno del usuario
      */
     public UsuarioDTO(Long idUsuario, String nombres, String apellidoPaterno) {
         this.idUsuario = idUsuario;
@@ -31,22 +31,20 @@ public class UsuarioDTO {
     }
 
     /**
+     * Obtiene los nombres del usuario
      * @return Los nombres del usuario.
      */
     public String getNombres() {
         return nombres;
     }
     /**
+     * Obtiene el apellido paterno del usuario
      * @return El apellido paterno.
      */
     public String getApellidoPaterno() {
         return apellidoPaterno;
     }
 
-    /**
-     *
-     * @return Nombre completo
-     */
     @Override
     public String toString() {
         return getNombres() + " " + getApellidoPaterno(); // ajusta según los nombres exactos de campos en UsuarioDTO

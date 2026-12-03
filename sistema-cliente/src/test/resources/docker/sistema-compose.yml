@@ -1,0 +1,84 @@
+# Pila completa para las pruebas de todo el sistema (SistemaCompletoDockerTest).
+#
+# Reproduce los servicios mariadb, broker y sistema-centralizado de docker-compose.yml con los
+# mismos Dockerfile, el mismo script de inicialización y el mismo orden de arranque (RNF-35),
+# pero sin container_name ni puertos fijos del host, para que Testcontainers la levante con un
+# nombre de proyecto aleatorio sin chocar con la pila local del desarrollador.
+#
+# Los puertos NO son los de por defecto (Broker 5100 y Sistema 1 6100): solo cambian las
+# variables de entorno, no el código (RNF-13). El Sistema 1 no publica su puerto: el Sistema 2
+# de la prueba solo conoce la dirección del Broker (RNF-09).
+#
+# Las contraseñas las genera la prueba en cada ejecución; no se escriben aquí (RNF-27).
+# Las rutas relativas parten de esta carpeta (sistema-cliente/src/test/resources/docker).
+services:
+  mariadb:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?la prueba define DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: almacenes_uady
+      MARIADB_USER: uady_user
+      MARIADB_PASSWORD: ${DB_PASSWORD:?la prueba define DB_PASSWORD}
+      TZ: America/Merida
+    volumes:
+      - ../../../../../docker/mariadb/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -uroot -p\"$${MARIADB_ROOT_PASSWORD}\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  broker:
+    build:
+      context: ../../../../..
+      dockerfile: broker/Dockerfile
+    environment:
+      BROKER_PORT: 5100
+      BROKER_POOL_SIZE: 16
+      BROKER_TIMEOUT_CONEXION_MS: 2000
+      BROKER_TIMEOUT_LECTURA_MS: 5000
+      BROKER_REINTENTOS: 2
+      BROKER_ESPERA_REINTENTO_MS: 200
+      BROKER_FALLOS_PARA_INDISPONIBLE: 3
+      BROKER_INDISPONIBLE_MS: 30000
+      TZ: America/Merida
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 \"$${BROKER_PORT}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+  sistema-centralizado:
+    build:
+      context: ../../../../..
+      dockerfile: sistema-centralizado/Dockerfile
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: 3306
+      DB_NAME: almacenes_uady
+      DB_USER: uady_user
+      DB_PASSWORD: ${DB_PASSWORD:?la prueba define DB_PASSWORD}
+      BROKER_HOST: broker
+      BROKER_PORT: 5100
+      SERVICE_PORT: 6100
+      SERVICE_HOST: sistema-centralizado
+      SERVICE_POOL_SIZE: 16
+      QR_DIR: /app/storage/qr
+      REGISTRO_INTENTOS: 30
+      REGISTRO_ESPERA_MS: 1000
+      TZ: America/Merida
+    volumes:
+      - qr_storage:/app/storage/qr
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      broker:
+        condition: service_healthy
+
+volumes:
+  qr_storage:

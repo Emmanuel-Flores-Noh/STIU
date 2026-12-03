@@ -9,7 +9,13 @@ public final class FiltroTexto {
     private FiltroTexto() {
     }
 
-    /** {@code true} si {@code texto} contiene {@code busqueda}; una búsqueda vacía coincide con todo. */
+    /**
+     * Indica si {@code texto} contiene {@code busqueda}; una búsqueda vacía coincide con todo.
+     *
+     * @param texto    valor de la celda o del campo donde se busca
+     * @param busqueda texto escrito en el filtro
+     * @return {@code true} si hay coincidencia parcial sin distinguir mayúsculas ni acentos
+     */
     public static boolean contiene(String texto, String busqueda) {
         String patron = normalizar(busqueda);
         return patron.isEmpty() || normalizar(texto).contains(patron);

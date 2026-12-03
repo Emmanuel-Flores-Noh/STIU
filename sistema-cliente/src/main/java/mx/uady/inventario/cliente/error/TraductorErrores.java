@@ -27,10 +27,18 @@ public final class TraductorErrores {
      */
     public static DescripcionError describir(Throwable error) {
         Throwable causa = desenvolver(error);
+        // El orden de los instanceof importa: ErrorServicioException es subclase de
+        // ComunicacionException, por lo que debe evaluarse antes para tratar los errores
+        // devueltos por el servidor remoto con describirServidor y no como fallo de red genérico.
         if (causa instanceof ErrorServicioException errorServicio) {
             return describirServidor(errorServicio.getCodigoError(), errorServicio.getMessage());
         }
         if (causa instanceof ComunicacionException comunicacion) {
+            // Si la excepción de comunicación representa un error de servidor/negocio,
+            // lo tratamos como una operación rechazada (no reintentable).
+            if (comunicacion.getTipo() == ComunicacionError.ERROR_SERVIDOR) {
+                return describirServidor(comunicacion.getCodigoError(), comunicacion.getMessage());
+            }
             return describirRed(comunicacion.getTipo());
         }
         if (causa instanceof JsonParseException) {
@@ -97,7 +105,13 @@ public final class TraductorErrores {
      * @return descripción con mensaje comprensible y reintentabilidad
      */
     private static DescripcionError describirServidor(CodigoError codigo, String mensaje) {
+        // Criterio de reintento: solo se marca reintentable=false cuando el rechazo depende de
+        // datos o recursos inválidos de la petición actual (PARAMETROS_INVALIDOS, RECURSO_NO_ENCONTRADO),
+        // donde repetir lo mismo no cambiará el resultado; en el resto (fallos transitorios, routing
+        // o estados desconocidos) se permite reintentar por si el entorno cambia o es un fallo temporal.
         if (codigo == null) {
+            // Se marca reintentable=true ante un código desconocido/nulo para no bloquear al usuario
+            // ante un error no catalogado que pudiera ser transitorio.
             return new DescripcionError("Error del servidor",
                     mensaje != null ? mensaje : "El servidor rechazó la operación.", true);
         }
@@ -107,6 +121,8 @@ public final class TraductorErrores {
             case TIMEOUT -> new DescripcionError(TITULO_TIEMPO, describirTimeoutDelBroker(codigo, mensaje), true);
             case PROVEEDOR_NO_REGISTRADO -> new DescripcionError("Sistema central no disponible",
                     "El sistema central no está disponible en este momento. Verifique que esté encendido.", true);
+            // SERVICIO_DESCONOCIDO y OPERACION_NO_SOPORTADA  pueden deberse a configuración o despliegue, pero ofrecen reintentar por si el servicio
+            // o la ruta aún se están registrando o actualizando en el Broker.
             case SERVICIO_DESCONOCIDO, OPERACION_NO_SOPORTADA -> new DescripcionError("Operación no reconocida",
                     "El sistema central no reconoce esta operación. Contacte al administrador." + detalle(mensaje), true);
             case ERROR_INTERNO -> new DescripcionError("Error del sistema central",
@@ -129,10 +145,15 @@ public final class TraductorErrores {
         return "El sistema central no respondió a tiempo (error " + codigo.getCodigo() + "): " + detalleBroker + ". Intente de nuevo en unos momentos.";
     }
 
-    /** Formatea el detalle textual si está presente. */
+    /**
+     * Formatea el detalle textual si está presente.
+     *
+     * @param mensaje detalle adicional devuelto por el servidor
+     * @return línea con el detalle precedida de salto de línea, o cadena vacía si no hay texto útil
+     */
     private static String detalle(String mensaje) {
-        boolean esMensajeVacio = mensaje != null && !mensaje.isBlank();
-        return esMensajeVacio ? "\nDetalle: " + mensaje : "";
+        boolean hayMensaje = mensaje != null && !mensaje.isBlank();
+        return hayMensaje ? "\nDetalle: " + mensaje : "";
     }
 
     /**

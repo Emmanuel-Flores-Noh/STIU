@@ -11,6 +11,7 @@ public final class MercanciaValidator {
     /**
      * Normaliza el número de serie (sin espacios al inicio o al final) y lo valida.
      *
+     * @param numeroSerie serie capturada o leída con el lector
      * @return el número de serie normalizado
      * @throws ValidacionException si está vacío o es demasiado largo
      */

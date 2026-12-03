@@ -14,7 +14,11 @@ import mx.uady.inventario.common.modelo.Producto;
  */
 public interface ProductoService {
 
-    /** Todos los productos con su número de unidades, ordenados por nombre. */
+    /**
+     * Todos los productos con su número de unidades, ordenados por nombre.
+     *
+     * @return catálogo de productos; lista vacía si no hay ninguno
+     */
     List<ProductoConUnidades> listarConUnidades();
 
     /**
@@ -22,6 +26,7 @@ public interface ProductoService {
      * Cuando cambia el precio, guarda el anterior en {@code historial_precio}
      * dentro de la misma transacción que la actualización.
      *
+     * @param producto datos capturados; se validan con {@link ProductoValidator}
      * @return el producto tal como quedó guardado (con su id asignado si es nuevo)
      */
     Producto guardar(Producto producto);

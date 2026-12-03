@@ -31,10 +31,9 @@ public final class QrUtil {
      * @throws IOException si no se puede escribir el archivo
      */
     public static void escribirPng(String contenido, Path destino, int ancho, int alto) throws WriterException, IOException{
+        // Sin este hint ZXing usa ISO-8859-1 y los acentos del nombre del producto se leerían mal.
         Map<EncodeHintType, Object> hints = Map.of(EncodeHintType.CHARACTER_SET, StandardCharsets.UTF_8.name());
         BitMatrix matriz = new MultiFormatWriter().encode(contenido, BarcodeFormat.QR_CODE, ancho, alto,hints);
         MatrixToImageWriter.writeToPath(matriz, "PNG", destino);
     }
-       
-        
 }

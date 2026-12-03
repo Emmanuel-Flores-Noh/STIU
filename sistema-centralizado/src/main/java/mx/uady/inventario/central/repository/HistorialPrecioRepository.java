@@ -15,11 +15,24 @@ public class HistorialPrecioRepository {
 
     private static final String INSERTAR =
             "INSERT INTO historial_precio (id_producto, precio_historico) VALUES (?, ?)";
+    // fecha_cambio tiene precisión de segundos; id_historial desempata dos cambios en el mismo segundo
+    // para conservar el orden en que ocurrieron (RF-05).
     private static final String LISTAR =
             "SELECT id_historial, id_producto, precio_historico, fecha_cambio FROM historial_precio "
                     + "WHERE id_producto = ? ORDER BY fecha_cambio, id_historial";
 
-    /** Guarda el precio que tenía el producto antes de cambiarlo; la fecha la asigna la base de datos. */
+    /** Crea el repositorio; no guarda estado, cada método recibe la conexión a usar. */
+    public HistorialPrecioRepository() {
+    }
+
+    /**
+     * Guarda el precio que tenía el producto antes de cambiarlo; la fecha la asigna la base de datos.
+     *
+     * @param conexion       conexión de la transacción que edita el producto
+     * @param idProducto     producto cuyo precio cambia
+     * @param precioAnterior precio vigente antes del cambio
+     * @throws SQLException si la inserción falla
+     */
     public void insertar(Connection conexion, int idProducto, BigDecimal precioAnterior) throws SQLException {
         try (PreparedStatement sentencia = conexion.prepareStatement(INSERTAR)) {
             sentencia.setInt(1, idProducto);
@@ -28,7 +41,14 @@ public class HistorialPrecioRepository {
         }
     }
 
-    /** Historial de un producto, del cambio más antiguo al más reciente. */
+    /**
+     * Historial de un producto, del cambio más antiguo al más reciente.
+     *
+     * @param conexion   conexión abierta a MariaDB
+     * @param idProducto producto a consultar
+     * @return precios anteriores; lista vacía si nunca cambió de precio
+     * @throws SQLException si la consulta falla
+     */
     public List<HistorialPrecio> listar(Connection conexion, int idProducto) throws SQLException {
         try (PreparedStatement sentencia = conexion.prepareStatement(LISTAR)) {
             sentencia.setInt(1, idProducto);

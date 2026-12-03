@@ -80,6 +80,78 @@ class TraductorErroresTest {
     }
 
     @Test
+    @Tag("RF-33")
+    @Tag("RF-37")
+    @DisplayName("RF-33 · Caso Error: Rechazo del servidor (ComunicacionException.servidor) por PARAMETROS_INVALIDOS no es reintentable")
+    void traducirError_CasoError_ServidorParametrosInvalidosNoReintentable() {
+        ComunicacionException rechazo = ComunicacionException.servidor(
+                CodigoError.PARAMETROS_INVALIDOS, "La mercancía ya fue vendida");
+
+        DescripcionError descripcion = TraductorErrores.describir(rechazo);
+
+        assertEquals(ComunicacionError.ERROR_SERVIDOR, rechazo.getTipo());
+        assertEquals("Operación rechazada", descripcion.titulo());
+        assertEquals("La mercancía ya fue vendida", descripcion.mensaje());
+        assertFalse(descripcion.reintentable(), "RF-33 exige que no se ofrezca reintentar");
+        assertFalse(TraductorErrores.esReintentable(rechazo));
+        assertEquals("La mercancía ya fue vendida", TraductorErrores.traducir(rechazo));
+    }
+
+    @Test
+    @Tag("RF-33")
+    @Tag("RF-37")
+    @DisplayName("RF-33 · Caso Error: Rechazo del servidor (ComunicacionException.servidor) por RECURSO_NO_ENCONTRADO no es reintentable")
+    void traducirError_CasoError_ServidorRecursoNoEncontradoNoReintentable() {
+        ComunicacionException rechazo = ComunicacionException.servidor(
+                CodigoError.RECURSO_NO_ENCONTRADO, "La tienda indicada no existe");
+
+        DescripcionError descripcion = TraductorErrores.describir(rechazo);
+
+        assertEquals("Operación rechazada", descripcion.titulo());
+        assertEquals("La tienda indicada no existe", descripcion.mensaje());
+        assertFalse(descripcion.reintentable());
+    }
+
+    @Test
+    @Tag("RF-38")
+    @DisplayName("RF-38 · Caso Normal: Error de servidor con código técnico (ComunicacionException.servidor) es reintentable")
+    void traducirError_CasoNormal_ServidorErrorInternoReintentable() {
+        ComunicacionException rechazo = ComunicacionException.servidor(
+                CodigoError.ERROR_INTERNO, "Falla en base de datos central");
+
+        DescripcionError descripcion = TraductorErrores.describir(rechazo);
+
+        assertEquals("Error del sistema central", descripcion.titulo());
+        assertTrue(descripcion.mensaje().contains("Falla en base de datos central"));
+        assertTrue(descripcion.reintentable());
+    }
+
+    @Test
+    @Tag("RF-37")
+    @DisplayName("RF-37 · Caso Límite: Error de servidor sin código ni mensaje (ComunicacionException.servidor) usa valores por defecto y es reintentable")
+    void traducirError_CasoLimite_ServidorSinCodigoNiMensaje() {
+        ComunicacionException sinDatos = ComunicacionException.servidor(null, null);
+
+        DescripcionError descripcion = TraductorErrores.describir(sinDatos);
+
+        assertEquals("Error del servidor", descripcion.titulo());
+        assertEquals("El servidor rechazó la operación.", descripcion.mensaje());
+        assertTrue(descripcion.reintentable());
+    }
+
+    @Test
+    @Tag("RF-33")
+    @DisplayName("RF-33 · Caso Error: Rechazo del servidor envuelto en ExecutionException tampoco permite reintentar")
+    void traducirError_CasoError_ServidorEnvueltoNoReintentable() {
+        ComunicacionException rechazo = ComunicacionException.servidor(
+                CodigoError.PARAMETROS_INVALIDOS, "La mercancía ya fue vendida");
+        ExecutionException envuelta = new ExecutionException("Fallo en tarea asíncrona", rechazo);
+
+        assertFalse(TraductorErrores.esReintentable(envuelta));
+        assertEquals("La mercancía ya fue vendida", TraductorErrores.traducir(envuelta));
+    }
+
+    @Test
     @Tag("RF-38")
     @DisplayName("RF-38 · Caso Normal: Fallos de red o servidor interno son reintentables")
     void traducirError_CasoNormal_FalloServidorReintentable() {

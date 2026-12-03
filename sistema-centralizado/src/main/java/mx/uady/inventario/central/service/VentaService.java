@@ -86,18 +86,30 @@ public class VentaService {
             throw new IllegalArgumentException("Falta el parámetro " + nombre);
         }
         try {
-            int valor = parametros.get(nombre).getAsInt();
+            // getAsInt() truncaría 1.5 a 1 y daría la vuelta con 4294967297; intValueExact()
+            // rechaza ambos con ArithmeticException.
+            int valor = parametros.get(nombre).getAsBigDecimal().intValueExact();
             if (valor <= 0) {
                 throw new IllegalArgumentException("El parámetro " + nombre + " debe ser positivo");
             }
             return valor;
-        } catch (NumberFormatException | UnsupportedOperationException error) {
+        } catch (NumberFormatException | ArithmeticException | UnsupportedOperationException error) {
             throw new IllegalArgumentException("El parámetro " + nombre + " debe ser un entero", error);
         }
     }
 
+    /** Componente que persiste la venta; en producción, {@code VentaRepository::registrarVenta}. */
     @FunctionalInterface
     public interface VentaRegistrador {
+        /**
+         * Registra la venta de la unidad y la marca como vendida.
+         *
+         * @param numeroSerie serie de la unidad, que debe estar en almacén
+         * @param idTienda    tienda donde se vende
+         * @param idUsuario   encargado que registra la venta
+         * @return serie, tienda y fecha de la venta registrada
+         * @throws VentaRepositoryException si falla la base de datos
+         */
         VentaResultado registrar(String numeroSerie, int idTienda, int idUsuario)
                 throws VentaRepositoryException;
     }

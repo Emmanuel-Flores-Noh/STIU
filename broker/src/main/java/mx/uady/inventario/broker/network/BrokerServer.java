@@ -118,16 +118,21 @@ public class BrokerServer {
     }
 
     /**
-     * Metodo que maneja las peticiones
-     * Las ingresa a una pool de peticiones.
+     * Bucle aceptor de conexiones TCP entrantes.
+     *
+     * <p>Cada conexion aceptada se envia al pool fijo de hilos ({@link #pool}). Si todos
+     * los hilos estan ocupados, la tarea queda en la cola interna del ejecutor en espera
+     * de un hilo libre sin rechazar la conexion (RF-54).</p>
      */
     private void aceptarConexiones() {
         while (activo) {
             try {
                 Socket cliente = serverSocket.accept();
-                // Sube las peticiones a la pool. Si un threads esta disponible manejara esa peticion
+                // Cada conexion se encola en el pool fijo para atenderse en paralelo.
                 pool.submit(new ManejadorConexion(cliente, registro, enrutador, timeoutMillis, bitacora));
             } catch (IOException e) {
+                // Al llamar a detener() se cierra el ServerSocket y accept() lanza IOException;
+                // si activo ya es false, es la salida esperada del bucle.
                 if (!activo) {
                     break;
                 }
@@ -136,8 +141,9 @@ public class BrokerServer {
     }
 
     /**
-     * Detiene el broker de manera segura
-     * Cierra el server socket y finaliza las transacciones
+     * Detiene el broker de forma ordenada: cierra el {@link ServerSocket} para dejar de
+     * aceptar nuevas conexiones y concede hasta 5 segundos a las solicitudes en curso antes
+     * de interrumpir los hilos restantes (RF-58).
      */
     public void detener() {
         activo = false;
@@ -149,10 +155,7 @@ public class BrokerServer {
         }
         pool.shutdown();
 
-        /*
-        // Le da 5 segundo a los threads para que terminen sus operaciones.
-        // Si no han terminado despues de 5 segundos el broker fuerza su apagado
-         */
+        // Concede hasta 5 s para concluir solicitudes en curso; si vencen, fuerza la interrupcion.
         try {
             if (!pool.awaitTermination(5, TimeUnit.SECONDS)) {
                 pool.shutdownNow();
@@ -163,26 +166,48 @@ public class BrokerServer {
         }
     }
 
+    /**
+     * Devuelve el registro en memoria de proveedores del broker.
+     *
+     * @return el registro de servicios
+     */
     public RegistroServicios getRegistro() {
         return registro;
     }
 
+    /**
+     * Devuelve el enrutador encargado de reenviar solicitudes a los proveedores.
+     *
+     * @return el enrutador del broker
+     */
     public Enrutador getEnrutador() {
         return enrutador;
     }
 
+    /**
+     * Devuelve la configuracion de red y resiliencia con la que se creo el broker.
+     *
+     * @return la configuracion del broker
+     */
     public ConfiguracionBroker getConfiguracion() {
         return configuracion;
     }
 
     /**
      * Bitacora donde el broker anota las solicitudes atendidas y los cambios del registro.
+     *
      * @return la bitacora del broker
      */
     public BitacoraBroker getBitacora() {
         return bitacora;
     }
 
+    /**
+     * Devuelve el puerto TCP en el que escucha el broker.
+     * Si el servidor ya inicio con puerto efimero ({@code 0}), retorna el puerto asignado por el sistema operativo.
+     *
+     * @return puerto de escucha activo o configurado
+     */
     public int getPuerto() {
         if (serverSocket != null && serverSocket.isBound() && !serverSocket.isClosed()) {
             return serverSocket.getLocalPort();
@@ -190,14 +215,29 @@ public class BrokerServer {
         return puerto;
     }
 
+    /**
+     * Indica si el servidor esta aceptando conexiones TCP.
+     *
+     * @return {@code true} si el broker se encuentra iniciado y activo
+     */
     public boolean isActivo() {
         return activo;
     }
 
+    /**
+     * Alias de {@link #getRegistro()} mantenido por compatibilidad.
+     *
+     * @return el registro de servicios del broker
+     */
     public RegistroServicios getRegistry() {
         return getRegistro();
     }
 
+    /**
+     * Alias de {@link #getEnrutador()} mantenido por compatibilidad.
+     *
+     * @return el enrutador del broker
+     */
     public Enrutador getRouter() {
         return getEnrutador();
     }
